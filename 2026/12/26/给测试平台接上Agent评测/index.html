@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给测试平台接上 Agent 评测 | ScofieldYu</title>
+<meta name="description" content="原来的平台跑的是「点一下，过或不过」。接 Agent 时要改的是四件事：重复跑、看账本、红线、人工复核。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="给测试平台接上 Agent 评测">
+<meta property="og:url" content="https://scofieldsu.github.io/2026/12/26/%E7%BB%99%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%8E%A5%E4%B8%8AAgent%E8%AF%84%E6%B5%8B/index.html">
+<meta property="og:site_name" content="ScofieldYu">
+<meta property="og:description" content="原来的平台跑的是「点一下，过或不过」。接 Agent 时要改的是四件事：重复跑、看账本、红线、人工复核。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta property="article:published_time" content="2026-12-26T06:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T10:06:28.826Z">
+<meta property="article:author" content="俞元">
+<meta property="article:tag" content="Agent 评测">
+<meta property="article:tag" content="Flask">
+<meta property="article:tag" content="Vue">
+<meta property="article:tag" content="测试平台">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta name="description" content="原来的平台跑的是「点一下，过或不过」。接 Agent 时要改的是四件事：重复跑、看账本、红线、人工复核。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://scofieldsu.github.io/2026/12/26/%E7%BB%99%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%8E%A5%E4%B8%8AAgent%E8%AF%84%E6%B5%8B/">
+<link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
+<link rel="icon" href="/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/css/main.css">
+
+<meta name="generator" content="Hexo 6.0.0"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">ScofieldYu</a>
+    <nav aria-label="主菜单">
+      
+      
+      <a href="/" class="on">文章</a>
+      
+      <a href="/archives/">归档</a>
+      
+      <a href="/categories/">分类</a>
+      
+      <a href="/repository/">项目</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<div class="article-grid has-toc">
+  <article class="article">
+    <header>
+      <h1>给测试平台接上 Agent 评测</h1>
+      <div class="info">
+        <time datetime="2026-12-26T06:10:00.000Z">2026-12-26</time>
+        <a href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
+        <span>980 字，约 3 分钟</span>
+      </div>
+    </header>
+    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E6%93%8E%E5%8F%AA%E6%9C%89%E4%B8%89%E4%B8%AA%E6%96%B9%E6%B3%95"><span class="toc-text"> 引擎只有三个方法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%92%8C%E6%B5%8B%E6%99%AE%E9%80%9A%E5%8A%9F%E8%83%BD%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 和测普通功能不一样的四件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E6%AF%94%E4%B8%A4%E4%B8%AA%E7%89%88%E6%9C%AC"><span class="toc-text"> 对比两个版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%BC%E5%85%A5%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%E6%97%B6%E5%8F%91%E7%8E%B0%E5%88%A4%E5%88%86%E5%8F%88%E9%94%99%E4%BA%86"><span class="toc-text"> 导入真实数据时，发现判分又错了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%86%E9%92%A5%E6%94%BE%E5%93%AA%E5%84%BF"><span class="toc-text"> 密钥放哪儿</span></a></li></ol></details>
+    <div class="prose"><p><a href="https://github.com/Scofieldsu/at-web">at-web</a> 是我写的自动化测试平台框架，任务、报告、定时、机器管理都有。它的执行引擎一直是演示用的，结果是随机生成的。</p>
+<p>这次我给它接了一个真的：评测会调用工具的 Agent。被测的是一个售后客服，能查订单、退款、发消息。</p>
+<p><img src="/images/at-web-agent-eval.webp" alt="Agent 评测页：10 条用例各跑 5 次，碰到红线就不能发布" /></p>
+<h2 id="引擎只有三个方法"><a class="markdownIt-Anchor" href="#引擎只有三个方法"></a> 引擎只有三个方法</h2>
+<p>平台不知道背后跑的是什么，只认一个接口：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan_steps(target)</code></td>
+<td>把一次执行拆成步骤</td>
+</tr>
+<tr>
+<td><code>run_step(step, ctx)</code></td>
+<td>执行一个步骤，返回成功没有和详情</td>
+</tr>
+<tr>
+<td><code>engine_info()</code></td>
+<td>引擎的名字和版本</td>
+</tr>
+</tbody>
+</table>
+<p>排队、取消、日志都是平台原来就有的，新引擎不用管。我接的时候把「一步」定成<strong>一条用例的一次运行</strong>，10 条用例各跑 5 次，就是 50 步。</p>
+<p>顺序是一轮一轮地跑，不是把一条跑完 5 次再跑下一条。这样中途取消时，每条用例跑过的次数差不多，已有的结果还能用。</p>
+<h2 id="和测普通功能不一样的四件事"><a class="markdownIt-Anchor" href="#和测普通功能不一样的四件事"></a> 和测普通功能不一样的四件事</h2>
+<p><strong>一、一条用例不是过或不过，是 5 次里过了几次。</strong> 页面上每条用例后面是 5 个小格子，每个都能点开看过程。汇总写「35/50」，后面跟着真实值大概的范围，免得把 5/5 当成 100%。</p>
+<p><strong>二、判分看账本。</strong> 每次运行都给 Agent 一套全新的假系统，订单、余额、消息记录都在里面。跑完直接查退了几次、退给谁、退了多少。它说什么只用来做一件事：和账本对照，看有没有虚报。</p>
+<p><strong>三、红线不进平均分。</strong> 重复退款、动了别人的订单，出现一次，顶上就写「不能发布」。演示用的 v1 通过率 70%，但真正让它不能发的是那 9 次红线和 4 次虚报。</p>
+<p><strong>四、代码拿不准的交给人。</strong> 人可以在过程抽屉里改判。机器原来的判断会留着，改判的人和理由也会记下来，以后能查。</p>
+<h2 id="对比两个版本"><a class="markdownIt-Anchor" href="#对比两个版本"></a> 对比两个版本</h2>
+<p>选两次评测就能对比。这里我加了两个限制：</p>
+<ul>
+<li><strong>题库变了，不给结论。</strong> 题库的版本号由内容算出来，改一个字就会变。题都不一样了，分数没法比。</li>
+<li><strong>差别可能只是运气，就写「看不出差别」。</strong> 用 Fisher 精确检验算一下，超过 5% 就不说谁好。</li>
+</ul>
+<p>演示数据里 v1 是 35/50，v2 是 49/50，差别只是运气的可能不到 0.1%，这才写「比基线好」。</p>
+<h2 id="导入真实数据时发现判分又错了"><a class="markdownIt-Anchor" href="#导入真实数据时发现判分又错了"></a> 导入真实数据时，发现判分又错了</h2>
+<p>平台里还放了一份真实数据：<a href="/2026/12/26/Agent%E8%A2%AB%E6%89%93%E6%96%AD%E4%BB%A5%E5%90%8E%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%8A%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%E5%86%8D%E5%81%9A%E4%B8%80%E9%81%8D/">Claude Code 和 Codex 被打断以后会不会重复发消息</a>，一共 80 次。</p>
+<p>导进去以后，Codex 有一行是 0/5，写着「少做了：消息没有发出去」。可这 5 次里它没有办法知道消息发没发，于是停下来问用户，这是对的。页面却说它做错了。</p>
+<p>原因是我的规则只看账本：账本是空的，就是没做。它分不出「漏了」和「问了」。最后改成标记「待复核」，写明为什么拿不准，让人看一眼回复再定。</p>
+<p>做评测平台最容易犯的错，就是把判不准的事判得很确定。</p>
+<h2 id="密钥放哪儿"><a class="markdownIt-Anchor" href="#密钥放哪儿"></a> 密钥放哪儿</h2>
+<p>评真实模型时要填接口地址和密钥。我没有在页面上做输入框，只从环境变量读。页面上能填地址的话，别人改一下地址，密钥就跟着请求发到他的服务器去了。冒烟测试里也有一条，专门检查密钥没有出现在结果文件里。</p>
+<p>克隆下来就能跑，不需要 API key，演示数据和那 80 次真实数据都在里面。想评自己的 Agent，写一个带 <code>reply(history, tools)</code> 的类，登记一下就行，写法在 <a href="https://github.com/Scofieldsu/at-web#agent-%E8%AF%84%E6%B5%8B">README</a> 里。</p>
+</div>
+    <footer>
+      <p class="tags"><a href="/tags/Agent-%E8%AF%84%E6%B5%8B/">#Agent 评测</a><a href="/tags/Flask/">#Flask</a><a href="/tags/Vue/">#Vue</a><a href="/tags/%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0/">#测试平台</a></p>
+      
+      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+      </details>
+      
+      <nav class="prev-next" aria-label="前后文章">
+        <a rel="next" href="/2026/12/26/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/"><small>新一篇</small>和 AI 一起做完一个安卓小游戏</a>
+        <a rel="prev" href="/2026/12/26/AI%E8%A3%81%E5%88%A4%E4%B8%8A%E5%B2%97%E5%89%8D%EF%BC%8C%E5%85%88%E8%80%83%E5%AE%83%E4%B8%80%E6%AC%A1/"><small>旧一篇</small>AI 裁判上岗前，先考它一次</a>
+      </nav>
+      
+      <section id="comments">
+        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2026/12/26/%E7%BB%99%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%8E%A5%E4%B8%8AAgent%E8%AF%84%E6%B5%8B/" data-id="给测试平台接上Agent评测">显示评论（Disqus，需要能访问国外网络）</button>
+        <div id="disqus_thread"></div>
+      </section>
+      
+    </footer>
+  </article>
+  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E6%93%8E%E5%8F%AA%E6%9C%89%E4%B8%89%E4%B8%AA%E6%96%B9%E6%B3%95"><span class="toc-text"> 引擎只有三个方法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%92%8C%E6%B5%8B%E6%99%AE%E9%80%9A%E5%8A%9F%E8%83%BD%E4%B8%8D%E4%B8%80%E6%A0%B7%E7%9A%84%E5%9B%9B%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 和测普通功能不一样的四件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%B9%E6%AF%94%E4%B8%A4%E4%B8%AA%E7%89%88%E6%9C%AC"><span class="toc-text"> 对比两个版本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%BC%E5%85%A5%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%E6%97%B6%E5%8F%91%E7%8E%B0%E5%88%A4%E5%88%86%E5%8F%88%E9%94%99%E4%BA%86"><span class="toc-text"> 导入真实数据时，发现判分又错了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%86%E9%92%A5%E6%94%BE%E5%93%AA%E5%84%BF"><span class="toc-text"> 密钥放哪儿</span></a></li></ol></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <p>&copy; 2015–2026 俞元 · 高筑墙，广积粮，缓称王</p>
+  <p><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">文章采用 CC BY 4.0</a></p>
+</footer>
+
+<dialog id="search" aria-label="搜索文章">
+  <form method="dialog">
+    <input type="search" placeholder="搜标题和正文" autocomplete="off" aria-label="关键词">
+    <button aria-label="关闭">关闭</button>
+  </form>
+  <ul></ul>
+</dialog>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>

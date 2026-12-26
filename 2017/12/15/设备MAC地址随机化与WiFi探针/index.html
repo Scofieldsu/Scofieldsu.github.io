@@ -1,283 +1,99 @@
 <!DOCTYPE html>
-<html lang=zh>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
-  <meta name="referrer" content="never">
-  <meta http-equiv="Cache-Control" content="no-transform" />
-  <meta http-equiv="Cache-Control" content="no-siteapp" />
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="format-detection" content="telephone=no,email=no,adress=no">
-  <!-- Color theme for statusbar -->
-  <meta name="theme-color" content="#000000" />
-  <!-- 强制页面在当前窗口以独立页面显示,防止别人在框架里调用页面 -->
-  <meta http-equiv="window-target" content="_top" />
-  
-  
-  <title>设备MAC地址随机化与WiFi探针 | ScofieldYu</title>
-  <meta name="description" content="关于MAC 地址（Media Access Control Address）   1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。  图片来源  wikipedia链接：https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;MAC_address   区分方法  通过B1位区分一些修改过的MAC地址 这个6个">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设备MAC地址随机化与WiFi探针 | ScofieldYu</title>
+<meta name="description" content="关于MAC 地址（Media Access Control Address） 1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。 图片来源 wikipedia链…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="设备MAC地址随机化与WiFi探针">
 <meta property="og:url" content="https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/index.html">
-<meta property="og:site_name" content="Scofieldyu">
-<meta property="og:description" content="关于MAC 地址（Media Access Control Address）   1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。  图片来源  wikipedia链接：https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;MAC_address   区分方法  通过B1位区分一些修改过的MAC地址 这个6个">
-<meta property="og:locale">
-<meta property="og:image" content="https://github.com/Scofieldsu/blog-source/blob/main/source/images/MACadress.png?raw=true">
-<meta property="og:image" content="https://github.com/Scofieldsu/blog-source/blob/main/source/images/beaconframe.png?raw=true">
-<meta property="og:image" content="https://github.com/Scofieldsu/blog-source/blob/main/source/images/probe.png?raw=true">
-<meta property="og:image" content="https://github.com/Scofieldsu/blog-source/blob/main/source/images/wifi-run.png?raw=true">
-<meta property="article:published_time" content="2017-12-15T20:47:23.000Z">
-<meta property="article:modified_time" content="2026-09-06T14:25:05.896Z">
-<meta property="article:author" content="俞 元">
+<meta property="og:site_name" content="ScofieldYu">
+<meta property="og:description" content="关于MAC 地址（Media Access Control Address） 1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。 图片来源 wikipedia链…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta property="article:published_time" content="2017-12-15T12:47:23.000Z">
+<meta property="article:modified_time" content="2026-12-26T10:06:28.826Z">
+<meta property="article:author" content="俞元">
 <meta property="article:tag" content="伪MAC">
 <meta property="article:tag" content="探针">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://github.com/Scofieldsu/blog-source/blob/main/source/images/MACadress.png?raw=true">
-  <!-- Canonical links -->
-  <link rel="canonical" href="https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/index.html">
-  
-    <link rel="alternate" href="/atom.xml" title="Scofieldyu" type="application/atom+xml">
-  
-  
-    <link rel="icon" href="/favicon.png" type="image/x-icon">
-  
-  <!-- font-awesome CSS -->
-  <!-- <link href="https://cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"> -->
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  
-  <link rel="stylesheet" href="/css/theme-monokai.css">
-  
-  
-    
-    
+<meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta name="description" content="关于MAC 地址（Media Access Control Address） 1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。 图片来源 wikipedia链…">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/">
+<link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
+<link rel="icon" href="/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-
-
-<body class="main-center theme-monokai" itemscope itemtype="http://schema.org/WebPage">
-  <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-  <div class="slimContent">
-    <div class="navbar-header">
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">ScofieldYu</a>
+    <nav aria-label="主菜单">
       
       
-      <div class="topbar-profile">
-        <a id="avatar" class="topbar-avatar" href="https://github.com/Scofieldsu" target="_blank">
-          <img class="img-circle img-rotate" src="/images/avatar.jpg" width="64" height="64">
-        </a>
-        <div class="topbar-meta">
-          <h2 id="name">ScofieldYu</h2>
-          <small id="title" class="topbar-motto">高筑墙｜广积粮｜缓称王</small>
-        </div>
-      </div>
+      <a href="/" class="on">文章</a>
       
-      <nav id="main-navbar" class="collapse navbar-collapse" itemscope itemtype="http://schema.org/SiteNavigationElement" role="navigation">
-        <ul class="nav navbar-nav main-nav">
-          
-          
-          
-          <li class="menu-item menu-item-home">
-            <a href="/.">
-              
-              <i class="icon icon-home-fill"></i>
-              
-              <span class="menu-title">首页</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-archives">
-            <a href="/archives">
-              
-              <i class="icon icon-archives-fill"></i>
-              
-              <span class="menu-title">归档</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-categories">
-            <a href="/categories">
-              
-              <i class="icon icon-folder"></i>
-              
-              <span class="menu-title">分类</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-repository">
-            <a href="/repository">
-              
-              <i class="icon icon-project"></i>
-              
-              <span class="menu-title">码仓</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-about active">
-            <a href="/about">
-              
-              <i class="icon icon-cup-fill"></i>
-              
-              <span class="menu-title">关于</span>
-            </a>
-          </li>
-          
-        </ul>
-      </nav>
-      <div class="search" id="search-form-wrap">
-
-    <form class="search-form sidebar-form">
-        <div class="input-group">
-            <input type="text" class="search-form-input form-control" placeholder="搜索" />
-            <span class="input-group-btn">
-                <button type="submit" class="search-form-submit btn btn-flat" onclick="return false;"><i class="icon icon-search"></i></button>
-            </span>
-        </div>
-    </form>
-    <div class="ins-search">
-  <div class="ins-search-mask"></div>
-  <div class="ins-search-container">
-    <div class="ins-input-wrapper">
-      <input type="text" class="ins-search-input" placeholder="想要查找什么..." x-webkit-speech />
-      <button type="button" class="close ins-close ins-selectable" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
-    </div>
-    <div class="ins-section-wrapper">
-      <div class="ins-section-container"></div>
-    </div>
-  </div>
-</div>
-
-
-</div>
-      <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
+      <a href="/archives/">归档</a>
+      
+      <a href="/categories/">分类</a>
+      
+      <a href="/repository/">项目</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
 </header>
 
-  <div class="page-wrap">
-    <aside class="sidebar sidebar-left" itemscope itemtype="http://schema.org/WPSideBar">
-      <div class="slimContent">
-  
-  <div class="widget">
-    <h3 class="widget-title"><i class="icon icon-user"></i> 关于这个博客</h3>
-    <div class="widget-body">
-      <p class="side-about-text">一个测试自动化与工程质量的小站。写自动化测试、CI 流水线、性能与稳定性工程，也记录一些踩坑和解法。</p>
-      <a class="btn btn-github btn-github-logo" href="https://github.com/Scofieldsu" target="_blank" title="GitHub"><i class="icon icon-github"></i></a>
-    </div>
-  </div>
-  
-  
-  <div class="widget">
-    <h3 class="widget-title">分类</h3>
-    <div class="widget-body">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/App%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">App自动化测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/PC%E7%AB%AF%E8%87%AA%E5%8A%A8%E5%8C%96/">PC端自动化</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/RPA/">RPA</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Web%E8%87%AA%E5%8A%A8%E5%8C%96/">Web自动化</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/iOS%E6%B5%8B%E8%AF%95/">iOS测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%B9%A6%E5%92%8C%E7%94%B5%E5%BD%B1/">书和电影</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BD%93%E9%AA%8C%E6%B5%8B%E8%AF%95/">体验测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%86%99%E4%BD%9C/">写作</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%88%86%E4%BA%AB/">分享</a><span class="category-list-count">11</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%88%86%E5%B8%83%E5%BC%8F/">分布式</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B/">发布工程</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8F%91%E5%B8%83%E6%B5%8B%E8%AF%95/">发布测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95/">安全测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/">性能测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/">持续集成</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%8E%A2%E7%B4%A2/">探索</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/">接口测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a><span class="category-list-count">5</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB/">测试左移</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F/">测试度量</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1/">测试设计</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B7%B7%E6%B2%8C%E5%B7%A5%E7%A8%8B/">混沌工程</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95/">稳定性测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a><span class="category-list-count">14</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a><span class="category-list-count">10</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86/">设备管理</a><span class="category-list-count">1</span></li></ul>
-    </div>
-  </div>
+<main id="main">
 
 
-  <div class="widget">
-    <h3 class="widget-title"><i class="icon icon-tag"></i> 标签云</h3>
-    <div class="widget-body">
-      <div class="tagcloud">
-        <a class="tag-none-link" href="/tags/Appium/" rel="tag">Appium<span class="tag-none-count">3</span></a>, <a class="tag-none-link" href="/tags/CI/" rel="tag">CI<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Centos/" rel="tag">Centos<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Docker/" rel="tag">Docker<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/ElementUI/" rel="tag">ElementUI<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Flask/" rel="tag">Flask<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Git/" rel="tag">Git<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Gitlab/" rel="tag">Gitlab<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Jenkins/" rel="tag">Jenkins<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Linux/" rel="tag">Linux<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Locust/" rel="tag">Locust<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Mock/" rel="tag">Mock<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Monkey/" rel="tag">Monkey<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Odoo/" rel="tag">Odoo<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/OpenSTF/" rel="tag">OpenSTF<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Playwright/" rel="tag">Playwright<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Python/" rel="tag">Python<span class="tag-none-count">11</span></a>, <a class="tag-none-link" href="/tags/Python%E6%BA%90%E7%A0%81/" rel="tag">Python源码<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/RPA/" rel="tag">RPA<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Rancher/" rel="tag">Rancher<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/SSE/" rel="tag">SSE<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Selenium/" rel="tag">Selenium<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Shell/" rel="tag">Shell<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Ubuntu/" rel="tag">Ubuntu<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Vue/" rel="tag">Vue<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/WebDriverAgent/" rel="tag">WebDriverAgent<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/WebSocket/" rel="tag">WebSocket<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Windows/" rel="tag">Windows<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/XCUITest/" rel="tag">XCUITest<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/asyncio/" rel="tag">asyncio<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/flaky/" rel="tag">flaky<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/i18n/" rel="tag">i18n<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/iOS/" rel="tag">iOS<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/mitmproxy/" rel="tag">mitmproxy<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/pytest/" rel="tag">pytest<span class="tag-none-count">3</span></a>, <a class="tag-none-link" href="/tags/pywinauto/" rel="tag">pywinauto<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E4%B9%A6/" rel="tag">书<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E4%BB%BB%E5%8A%A1%E8%B0%83%E5%BA%A6/" rel="tag">任务调度<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E4%BC%AAMAC/" rel="tag">伪MAC<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D/" rel="tag">元素定位<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F/" rel="tag">分布式<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%89%8D%E7%AB%AF%E6%B5%8B%E8%AF%95/" rel="tag">前端测试<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E5%8F%91%E5%B8%83/" rel="tag">发布<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86/" rel="tag">发布管理<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7/" rel="tag">可访问性<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AD%97%E8%8A%82%E5%BA%8F/" rel="tag">字节序<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95/" rel="tag">安全测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AE%9A%E4%BD%8D%E7%AD%96%E7%95%A5/" rel="tag">定位策略<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81/" rel="tag">实时推送<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%B7%A5%E5%85%B7/" rel="tag">工具<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/" rel="tag">工程化<span class="tag-none-count">7</span></a>, <a class="tag-none-link" href="/tags/%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1/" rel="tag">平台设计<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%B9%B6%E5%8F%91/" rel="tag">并发<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%BA%A6%E9%87%8F/" rel="tag">度量<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E5%BC%80%E5%8F%91%E8%80%85%E6%95%88%E7%8E%87/" rel="tag">开发者效率<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%BC%B1%E7%BD%91%E6%B5%8B%E8%AF%95/" rel="tag">弱网测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/" rel="tag">性能测试<span class="tag-none-count">3</span></a>, <a class="tag-none-link" href="/tags/%E6%89%A7%E8%A1%8C%E6%9C%BA/" rel="tag">执行机<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%8A%93%E5%8C%85/" rel="tag">抓包<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%8E%A2%E9%92%88/" rel="tag">探针<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/" rel="tag">接口测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%85%E9%9A%9C%E6%B3%A8%E5%85%A5/" rel="tag">故障注入<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" rel="tag">数据可视化<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%8E%82/" rel="tag">数据工厂<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8/" rel="tag">数据驱动<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%9E%B6%E6%9E%84/" rel="tag">架构<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%A1%8C%E9%9D%A2%E8%87%AA%E5%8A%A8%E5%8C%96/" rel="tag">桌面自动化<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E6%B3%84%E6%BC%8F%E6%A3%80%E6%B5%8B/" rel="tag">泄漏检测<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%81%E7%A8%8B/" rel="tag">流程<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/" rel="tag">测试工程<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB/" rel="tag">测试左移<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A/" rel="tag">测试报告<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE/" rel="tag">测试数据<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B7%B7%E6%B2%8C%E5%B7%A5%E7%A8%8B/" rel="tag">混沌工程<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%81%B0%E5%BA%A6/" rel="tag">灰度<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">环境管理<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1/" rel="tag">用例设计<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%94%B5%E5%BD%B1/" rel="tag">电影<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%9B%91%E6%8E%A7/" rel="tag">监控<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/" rel="tag">稳定性<span class="tag-none-count">4</span></a>, <a class="tag-none-link" href="/tags/%E7%AD%89%E4%BB%B7%E7%B1%BB/" rel="tag">等价类<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%BC%BA%E9%99%B7%E7%AE%A1%E7%90%86/" rel="tag">缺陷管理<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%BD%91%E7%BB%9C%E6%A8%A1%E6%8B%9F/" rel="tag">网络模拟<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%81%94%E8%B0%83/" rel="tag">联调<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/" rel="tag">自动化<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/" rel="tag">自动化测试<span class="tag-none-count">7</span></a>, <a class="tag-none-link" href="/tags/%E8%87%AA%E6%84%88%E9%80%89%E6%8B%A9%E5%99%A8/" rel="tag">自愈选择器<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%A6%86%E7%9B%96%E7%8E%87/" rel="tag">覆盖率<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA/" rel="tag">设备农场<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%AF%97%E8%AF%8D%E6%96%87%E7%AB%A0/" rel="tag">诗词文章<span class="tag-none-count">11</span></a>, <a class="tag-none-link" href="/tags/%E8%B0%83%E5%BA%A6/" rel="tag">调度<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%B4%A8%E9%87%8F%E5%B7%A5%E7%A8%8B/" rel="tag">质量工程<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E8%B7%A8%E5%B9%B3%E5%8F%B0/" rel="tag">跨平台<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95/" rel="tag">长稳测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/" rel="tag">风险驱动<span class="tag-none-count">1</span></a>
+<div class="article-grid has-toc">
+  <article class="article">
+    <header>
+      <h1>设备MAC地址随机化与WiFi探针</h1>
+      <div class="info">
+        <time datetime="2017-12-15T12:47:23.000Z">2017-12-15</time>
+        <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+        <span>2.6k 字，约 9 分钟</span>
       </div>
-    </div>
-  </div>
-  <div class="widget widget-copyright">
-    <div class="copyright-text">&copy; 2026 ScofieldYu · 记录，分享，认真生活</div>
-  </div>
-</div>
-
-    </aside>
-    <div class="col-main">
-      <main class="main" role="main">
-  <div class="content">
-  <article id="post-设备MAC地址随机化与WiFi探针" class="article article-type-post" itemscope itemtype="http://schema.org/BlogPosting">
-    
-    <div class="article-header">
-      
-        
-  
-    <h1 class="article-title" itemprop="name">
-      设备MAC地址随机化与WiFi探针
-    </h1>
-  
-
-      
-      <div class="article-meta">
-        <span class="article-date">
-    <i class="icon icon-calendar-check"></i>
-	<a href="/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/" class="article-date">
-	  <time datetime="2017-12-15T20:47:23.000Z" itemprop="datePublished">2017-12-15</time>
-	</a>
-</span>
-        
-  <span class="article-category">
-    <i class="icon icon-folder"></i>
-    <a class="article-category-link" href="/categories/%E6%8E%A2%E7%B4%A2/">探索</a>
-  </span>
-
-        
-  <span class="article-tag">
-    <i class="icon icon-tags"></i>
-	<a class="article-tag-link-link" href="/tags/%E4%BC%AAMAC/" rel="tag">伪MAC</a>, <a class="article-tag-link-link" href="/tags/%E6%8E%A2%E9%92%88/" rel="tag">探针</a>
-  </span>
-
-
-        
-
-        <span class="post-comment"><i class="icon icon-comment"></i> <a href="/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/#comments" class="article-comment-link">评论</a></span>
-        
-	
-		<span class="post-wordcount hidden-xs" itemprop="wordCount">字数统计: 2.6k(字)</span>
-	
-	
-		<span class="post-readcount hidden-xs" itemprop="timeRequired">阅读时长: 9(分)</span>
-	
-
-      </div>
-    </div>
-    <div class="article-entry markdown-body" itemprop="articleBody">
-      
-        <h1 id="关于mac-地址media-access-control-address"><a class="markdownIt-Anchor" href="#关于mac-地址media-access-control-address"></a> 关于MAC 地址（Media Access Control Address）</h1>
+    </header>
+    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B3%E4%BA%8Emac-%E5%9C%B0%E5%9D%80media-access-control-address"><span class="toc-text"> 关于MAC 地址（Media Access Control Address）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-mac%E5%9C%B0%E5%9D%80%E5%85%B148%E4%BD%8D6%E4%B8%AA%E5%AD%97%E8%8A%82%E4%BB%A5%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E8%A1%A8%E7%A4%BA-%E5%89%8D24%E4%BD%8D%E7%94%B1ieee%E5%86%B3%E5%AE%9A%E5%A6%82%E4%BD%95%E5%88%86%E9%85%8D%E5%90%8E24%E4%BD%8D%E7%94%B1%E5%AE%9E%E9%99%85%E7%94%9F%E4%BA%A7%E8%AF%A5%E7%BD%91%E7%BB%9C%E8%AE%BE%E5%A4%87%E7%9A%84%E5%8E%82%E5%95%86%E8%87%AA%E8%A1%8C%E6%8C%87%E5%AE%9A"><span class="toc-text"> 1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8C%BA%E5%88%86%E6%96%B9%E6%B3%95"><span class="toc-text"> 区分方法</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#ios8-mac%E9%9A%8F%E6%9C%BA%E5%8C%96%E5%88%86%E6%9E%90"><span class="toc-text"> ios8 MAC随机化分析</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text"> 结论</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B3%E4%BA%8E%E6%8E%A2%E9%92%88"><span class="toc-text"> 关于探针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#wifi%E4%BD%BF%E7%94%A8%E7%9A%84%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AEwifi%E9%87%87%E7%94%A8%E7%9A%84%E6%98%AFieee80211%E5%8D%8F%E8%AE%AE%E9%9B%86%E6%AD%A4%E5%8D%8F%E8%AE%AE%E9%9B%86%E5%8C%85%E5%90%AB%E8%AE%B8%E5%A4%9A%E5%AD%90%E5%8D%8F%E8%AE%AE-%E5%85%B6%E4%B8%AD%E6%8C%89%E7%85%A7%E6%97%B6%E9%97%B4%E9%A1%BA%E5%BA%8F%E5%8F%91%E5%B1%95%E4%B8%BB%E8%A6%81%E6%9C%89"><span class="toc-text"> WiFi使用的网络协议，WiFi采用的是IEEE802.11协议集，此协议集包含许多子协议。其中按照时间顺序发展，主要有：</span></a></li></ol></li></ol></li></ol></details>
+    <div class="prose"><h1 id="关于mac-地址media-access-control-address"><a class="markdownIt-Anchor" href="#关于mac-地址media-access-control-address"></a> 关于MAC 地址（Media Access Control Address）</h1>
 <hr />
 <h2 id="1-mac地址共48位6个字节以十六进制表示-前24位由ieee决定如何分配后24位由实际生产该网络设备的厂商自行指定"><a class="markdownIt-Anchor" href="#1-mac地址共48位6个字节以十六进制表示-前24位由ieee决定如何分配后24位由实际生产该网络设备的厂商自行指定"></a> 1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。</h2>
-<p><img src="https://github.com/Scofieldsu/blog-source/blob/main/source/images/MACadress.png?raw=true" alt="mac" /></p>
-<p>图片来源  wikipedia链接：<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/MAC_address">https://en.wikipedia.org/wiki/MAC_address</a></p>
+<p><img src="/images/MACadress.png" alt="mac" /></p>
+<p>图片来源  wikipedia链接：<a href="https://en.wikipedia.org/wiki/MAC_address">https://en.wikipedia.org/wiki/MAC_address</a></p>
 <hr />
 <h2 id="区分方法"><a class="markdownIt-Anchor" href="#区分方法"></a> 区分方法</h2>
 <h4 id="通过b1位区分一些修改过的mac地址"><a class="markdownIt-Anchor" href="#通过b1位区分一些修改过的mac地址"></a> 通过B1位区分一些修改过的MAC地址</h4>
 <p>这个6个字节中的最高有效字节中的最低有效位（b0）用来标识 unicast,和mulcast，即单播 和多播  而<strong>次最低有效位（b1）则用来标识 universally administered address 和  locally administered address</strong>  其中：universally administered address 是指烧录在固件中由厂商指定的地址，也也即大家通常所理解的MAC地址，  而 locally administered address 则是指由网络管理员为了加强自己对网络管理而指定的地址，由定义可知， locally administered address的U/L位要设置成1.所以 要表示 locally administered address的话，那 MAC 地址的第一个字节应该是 0x02, 因此不能够把MAC地址改成其它已经被厂商占用的 universally administered address了。</p>
 <p>但是通常情况下，很多人都不会遵守上面的约定。因为 MAC地址通常只能在局域网里发挥作用，因为在网络上传输，MAC地址是会被不断的替换掉的。所以即使你用了 已经被厂商占用的 universally administered address也不用担心会产生冲突。  说到着就更清楚了吧。说到底， <strong>locally administered address 和 universally administered address的区别在于是直接由生产的时候确定的还是由你自己修改过的。</strong></p>
-<p>原文链接：<a target="_blank" rel="noopener" href="http://blog.sina.com.cn/s/blog_9950926401019kzx.html">http://blog.sina.com.cn/s/blog_9950926401019kzx.html</a></p>
+<p>原文链接：<a href="http://blog.sina.com.cn/s/blog_9950926401019kzx.html">http://blog.sina.com.cn/s/blog_9950926401019kzx.html</a></p>
 <h4 id="通过前3个字节查询对应注册厂商"><a class="markdownIt-Anchor" href="#通过前3个字节查询对应注册厂商"></a> 通过前3个字节查询对应注册厂商</h4>
 <p>IEEE注册厂商查询，通过匹配MAC的前3个字节查找对应厂商，如无对应则可认为是一些低级的伪MAC地址。但这个注册厂商列表是公开的，一般的模拟MAC地址时，前3个字节从列表中取即可，而且这样伪造的MAC地址也不存在上面通过B2位判断的问题。</p>
-<p>IEEE官网查询地址（可以下载oui.csv）：<a target="_blank" rel="noopener" href="https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries">https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries</a></p>
-<p>在线oui对应列表：<a target="_blank" rel="noopener" href="http://standards-oui.ieee.org/oui/oui.txt">http://standards-oui.ieee.org/oui/oui.txt</a></p>
+<p>IEEE官网查询地址（可以下载oui.csv）：<a href="https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries">https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries</a></p>
+<p>在线oui对应列表：<a href="http://standards-oui.ieee.org/oui/oui.txt">http://standards-oui.ieee.org/oui/oui.txt</a></p>
 <h4 id="通过流量判断"><a class="markdownIt-Anchor" href="#通过流量判断"></a> 通过流量判断</h4>
 <p>CSNA网络分析论坛有一种说法是 通过流量判断：伪造的IP或MAC地址，一般都只有单向流量，而且你可以看到其接收或发送的数据包都非常的少。</p>
-<p>原文链接：<a target="_blank" rel="noopener" href="http://www.csna.cn/archiver/tid-2040.html">http://www.csna.cn/archiver/tid-2040.html</a></p>
+<p>原文链接：<a href="http://www.csna.cn/archiver/tid-2040.html">http://www.csna.cn/archiver/tid-2040.html</a></p>
 <h4 id="通过mac地址前3字节后3字节"><a class="markdownIt-Anchor" href="#通过mac地址前3字节后3字节"></a> 通过MAC地址前3字节+后3字节</h4>
 <p>这种整体判断MAC真伪方式暂时还没找到。</p>
 <hr />
 <h5 id="其他相关链接"><a class="markdownIt-Anchor" href="#其他相关链接"></a> 其他相关链接</h5>
 <ul>
-<li>知乎问题《iOS 8 设备随机 MAC 地址躲避 Wi-Fi 热点的记录追踪，技术上是怎么实现，有何影响？》<a target="_blank" rel="noopener" href="https://www.zhihu.com/question/24094236">https://www.zhihu.com/question/24094236</a></li>
+<li>知乎问题《iOS 8 设备随机 MAC 地址躲避 Wi-Fi 热点的记录追踪，技术上是怎么实现，有何影响？》<a href="https://www.zhihu.com/question/24094236">https://www.zhihu.com/question/24094236</a></li>
 </ul>
 <h1 id="ios8-mac随机化分析"><a class="markdownIt-Anchor" href="#ios8-mac随机化分析"></a> ios8 MAC随机化分析</h1>
 <p>在iPhone 5s中发现了MAC随机化（细节如下），但在iPhone 5和iPad Mini中却没有。我怀疑这与新一代iPhone的操作系统架构差异有关。</p>
@@ -316,10 +132,10 @@
 </ul>
 <h2 id="结论"><a class="markdownIt-Anchor" href="#结论"></a> 结论</h2>
 <p><strong>测请求中使用的随机MAC地址在每次手机被激活并随后进入睡眠模式时都会更改。意味着每个新的睡眠周期都使用一个新的随机MAC</strong>。</p>
-<p>原文地址：<a target="_blank" rel="noopener" href="https://blog.mojonetworks.com/ios8-mac-randomization-analyzed/">https://blog.mojonetworks.com/ios8-mac-randomization-analyzed/</a></p>
+<p>原文地址：<a href="https://blog.mojonetworks.com/ios8-mac-randomization-analyzed/">https://blog.mojonetworks.com/ios8-mac-randomization-analyzed/</a></p>
 <hr />
-<p>相关：<a target="_blank" rel="noopener" href="https://blog.mojonetworks.com/ios8-mac-randomgate/">https://blog.mojonetworks.com/ios8-mac-randomgate/</a></p>
-<p>专利《一种获取WiFi终端真实MAC地址的装置及方法》：   <a target="_blank" rel="noopener" href="https://www.google.com/patents/CN107094293A?cl=zh">https://www.google.com/patents/CN107094293A?cl=zh</a></p>
+<p>相关：<a href="https://blog.mojonetworks.com/ios8-mac-randomgate/">https://blog.mojonetworks.com/ios8-mac-randomgate/</a></p>
+<p>专利《一种获取WiFi终端真实MAC地址的装置及方法》：   <a href="https://www.google.com/patents/CN107094293A?cl=zh">https://www.google.com/patents/CN107094293A?cl=zh</a></p>
 <hr />
 <h1 id="关于探针"><a class="markdownIt-Anchor" href="#关于探针"></a> 关于探针</h1>
 <h3 id="wifi使用的网络协议wifi采用的是ieee80211协议集此协议集包含许多子协议-其中按照时间顺序发展主要有"><a class="markdownIt-Anchor" href="#wifi使用的网络协议wifi采用的是ieee80211协议集此协议集包含许多子协议-其中按照时间顺序发展主要有"></a> WiFi使用的网络协议，WiFi采用的是IEEE802.11协议集，此协议集包含许多子协议。其中按照时间顺序发展，主要有：</h3>
@@ -339,19 +155,19 @@
 <li>
 <p><em>BeaconFrame</em>：信标帧，是相当重要的维护机制，主要来宣告某个AP网络的存在。定期发送的信标，可让移动WiFi设备得知该网络的存在，从而调整加入该网络所必要的参数。在基础网络里，AP必须负责发送Beacon帧，Beacon帧所及范围即为基本服务区域。  在基础型网络里，所有沟通都必须通过接入点，因此WiFi设备不能距离太远，否则无法接收到信标。</p>
 <p>下图是帧格式：</p>
-<p><img src="https://github.com/Scofieldsu/blog-source/blob/main/source/images/beaconframe.png?raw=true" alt="BeaconFrame" /></p>
+<p><img src="/images/beaconframe.png" alt="BeaconFrame" /></p>
 </li>
 <li>
 <p><em>Probe Request</em>：探测请求帧，WiFi设备将会利用Probe Request帧，扫描所在区域内目前有哪些802.11网络。</p>
 <p>下图是帧格式：<br />
-<img src="https://github.com/Scofieldsu/blog-source/blob/main/source/images/probe.png?raw=true" alt="probe" /></p>
+<img src="/images/probe.png" alt="probe" /></p>
 </li>
 </ul>
 <p><strong>2.数据帧</strong>：</p>
 <ul>
 <li><em>Data</em>：数据帧，当接入点要送出一个帧给WiFi设备但是不必确认之前所传送的信息时，就会使用标准的数据帧。标准的数据帧并不会征询对方是否有数据待传，因此不允许接收端传送任何数据。无竞争周期所使用的纯数据（Data-Only)帧和无竞争周期所使用的数据帧完全相同。</li>
 </ul>
-<p><img src="https://github.com/Scofieldsu/blog-source/blob/main/source/images/wifi-run.png?raw=true" alt="wifi-run" /></p>
+<p><img src="/images/wifi-run.png" alt="wifi-run" /></p>
 <p>就像图中描述的一样，我们的WiFi探针其实就是一个AP，它定时的向自己的四周广播发送Beacon帧，用来通知附近的WiFi设备，AP是存在的，（好比它一直在向周围喊着，我在这里，大家快来连接我啊）。</p>
 <p>我们的WiFi设备，手机，平板电脑等，也不停的发送着probe帧，去寻找附近可用的AP。在probe帧的介绍中就我们可以看到probe帧包含了设备的mac地址，当我们的AP接收到probe帧之后就获取了这个设备的MAC地址，而这个AP就是我们的WIFI探针。因此只要在WiFi探针覆盖区域内的设备打开着WiFi，探针就能收集到他的MAC地址。</p>
 <hr />
@@ -376,294 +192,44 @@
 </blockquote>
 </li>
 </ul>
-<p>原文链接：<a target="_blank" rel="noopener" href="http://blog.51cto.com/11926581/1834693">http://blog.51cto.com/11926581/1834693</a></p>
-
+<p>原文链接：<a href="http://blog.51cto.com/11926581/1834693">http://blog.51cto.com/11926581/1834693</a></p>
+</div>
+    <footer>
+      <p class="tags"><a href="/tags/%E4%BC%AAMAC/">#伪MAC</a><a href="/tags/%E6%8E%A2%E9%92%88/">#探针</a></p>
       
-    </div>
-    <div class="article-footer">
-      <blockquote class="mt-2x">
-  <ul class="post-copyright list-unstyled">
-    
-    <li class="post-copyright-link hidden-xs">
-      <strong>本文链接：</strong>
-      <a href="https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/" title="设备MAC地址随机化与WiFi探针" target="_blank" rel="external">https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/</a>
-    </li>
-    
-    <li class="post-copyright-license">
-      <strong>版权声明： </strong> 本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="external">CC BY 4.0 CN协议</a> 许可协议。转载请注明出处！
-    </li>
-  </ul>
-</blockquote>
-
-
-<div class="panel panel-default panel-badger">
-  <div class="panel-body">
-    <figure class="media">
-      <div class="media-left">
-        <a href="https://github.com/Scofieldsu" target="_blank" class="img-burn thumb-sm visible-lg">
-          <img src="/images/avatar.jpg" class="img-rounded w-full" alt="">
-        </a>
-      </div>
-      <div class="media-body">
-        <h3 class="media-heading"><a href="https://github.com/Scofieldsu" target="_blank"><span class="text-dark">ScofieldYu</span><small class="ml-1x">高筑墙｜广积粮｜缓称王</small></a></h3>
-        <div>Coder</div>
-      </div>
-    </figure>
-  </div>
-</div>
-
-
-    </div>
+      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+      </details>
+      
+      <nav class="prev-next" aria-label="前后文章">
+        <a rel="next" href="/2017/06/20/%E7%83%9F%E7%81%AB%E9%87%8C%E7%9A%84%E5%B0%98%E5%9F%83/"><small>新一篇</small>烟火里的尘埃</a>
+        <a rel="prev" href="/2017/12/18/linux%E5%91%BD%E4%BB%A4&shell%E4%BD%BF%E7%94%A8/"><small>旧一篇</small>linux命令&amp;shell使用</a>
+      </nav>
+      
+      <section id="comments">
+        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/" data-id="设备MAC地址随机化与WiFi探针">显示评论（Disqus，需要能访问国外网络）</button>
+        <div id="disqus_thread"></div>
+      </section>
+      
+    </footer>
   </article>
-  
-    
-  <section id="comments">
-  	
-       
-    <div id="disqus_thread">
-        <noscript>Please enable JavaScript to view the <a target="_blank" rel="noopener" href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-    </div>
-
-    
-  </section>
-
-
-  
+  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B3%E4%BA%8Emac-%E5%9C%B0%E5%9D%80media-access-control-address"><span class="toc-text"> 关于MAC 地址（Media Access Control Address）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-mac%E5%9C%B0%E5%9D%80%E5%85%B148%E4%BD%8D6%E4%B8%AA%E5%AD%97%E8%8A%82%E4%BB%A5%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E8%A1%A8%E7%A4%BA-%E5%89%8D24%E4%BD%8D%E7%94%B1ieee%E5%86%B3%E5%AE%9A%E5%A6%82%E4%BD%95%E5%88%86%E9%85%8D%E5%90%8E24%E4%BD%8D%E7%94%B1%E5%AE%9E%E9%99%85%E7%94%9F%E4%BA%A7%E8%AF%A5%E7%BD%91%E7%BB%9C%E8%AE%BE%E5%A4%87%E7%9A%84%E5%8E%82%E5%95%86%E8%87%AA%E8%A1%8C%E6%8C%87%E5%AE%9A"><span class="toc-text"> 1. MAC地址共48位（6个字节），以十六进制表示。前24位由IEEE决定如何分配，后24位由实际生产该网络设备的厂商自行指定。</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8C%BA%E5%88%86%E6%96%B9%E6%B3%95"><span class="toc-text"> 区分方法</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#ios8-mac%E9%9A%8F%E6%9C%BA%E5%8C%96%E5%88%86%E6%9E%90"><span class="toc-text"> ios8 MAC随机化分析</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA"><span class="toc-text"> 结论</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%B3%E4%BA%8E%E6%8E%A2%E9%92%88"><span class="toc-text"> 关于探针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#wifi%E4%BD%BF%E7%94%A8%E7%9A%84%E7%BD%91%E7%BB%9C%E5%8D%8F%E8%AE%AEwifi%E9%87%87%E7%94%A8%E7%9A%84%E6%98%AFieee80211%E5%8D%8F%E8%AE%AE%E9%9B%86%E6%AD%A4%E5%8D%8F%E8%AE%AE%E9%9B%86%E5%8C%85%E5%90%AB%E8%AE%B8%E5%A4%9A%E5%AD%90%E5%8D%8F%E8%AE%AE-%E5%85%B6%E4%B8%AD%E6%8C%89%E7%85%A7%E6%97%B6%E9%97%B4%E9%A1%BA%E5%BA%8F%E5%8F%91%E5%B1%95%E4%B8%BB%E8%A6%81%E6%9C%89"><span class="toc-text"> WiFi使用的网络协议，WiFi采用的是IEEE802.11协议集，此协议集包含许多子协议。其中按照时间顺序发展，主要有：</span></a></li></ol></li></ol></li></ol></aside>
 </div>
-
-  <nav class="bar bar-footer clearfix" data-stick-bottom>
-  <div class="bar-inner">
-  
-  <ul class="pager pull-left">
-    
-    <li class="prev">
-      <a href="/2017/12/18/linux%E5%91%BD%E4%BB%A4&shell%E4%BD%BF%E7%94%A8/" title="linux命令&amp;shell使用"><i class="icon icon-angle-left" aria-hidden="true"></i>&nbsp;&nbsp;上一篇</a>
-    </li>
-    
-    
-    <li class="next">
-      <a href="/2017/06/20/%E7%83%9F%E7%81%AB%E9%87%8C%E7%9A%84%E5%B0%98%E5%9F%83/" title="烟火里的尘埃">下一篇&nbsp;&nbsp;<i class="icon icon-angle-right" aria-hidden="true"></i></a>
-    </li>
-    
-  </ul>
-  
-  
-  <!-- Button trigger modal -->
-  <button type="button" class="btn btn-fancy btn-donate pop-onhover bg-gradient-warning hidden-xs" data-toggle="modal" data-target="#donateModal"><span>赏</span></button>
-  
-  
-  <div class="bar-right">
-    
-    <div class="share-component" data-sites="weibo,qq,wechat,facebook,twitter" data-mobile-sites="weibo,qq,qzone"></div>
-    
-    
-  </div>
-  </div>
-</nav>
-  
-<!-- Modal -->
-<div class="modal modal-center modal-xs-full fade" id="donateModal" tabindex="-1" role="dialog">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-      <div class="modal-body">
-        <div class="donate-box">
-          <div class="donate-tit">
-            <p>感谢您的支持，我会继续努力的!</p>
-          </div>
-          <div class="donate-payimg">
-            <img src="/images/donate/alipayimg.png" alt="扫码支持" title="扫一扫" />
-          </div>
-          <p class="text-muted mv">扫码打赏,多少随意。</p>
-          <div class="donate-payselect">
-            <div class="pay_item checked" data-id="alipay" data-src="/images/donate/alipayimg.png">
-              <div class="radio">
-                <input type="radio" name="payment" id="input-alipay" value="alipay" checked>
-                <label class="pay_logo clickable" for="input-alipay"><img src="/images/donate/alipay.jpg" alt="支付宝" /></label>
-              </div>
-            </div>
-            <div class="pay_item" data-id="weipay" data-src="/images/donate/weipayimg.png">
-              <div class="radio">
-                <input type="radio" name="payment" id="input-weipay" value="weipay">
-                <label class="pay_logo clickable" for="input-weipay"><img src="/images/donate/weipay.jpg" alt="微信支付" /></label>
-              </div>
-            </div>
-          </div>
-          <div class="text-grey">
-            <p>扫一扫，即可进行扫码打赏哦🌟</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
 
 </main>
+<footer class="site-footer">
+  <p>&copy; 2015–2026 俞元 · 高筑墙，广积粮，缓称王</p>
+  <p><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">文章采用 CC BY 4.0</a></p>
+</footer>
 
-    </div>
-    <aside class="sidebar sidebar-right" itemscope itemtype="http://schema.org/WPSideBar">
-      
-      <aside class="sidebar" itemscope itemtype="http://schema.org/WPSideBar">
-  <div class="slimContent">
-    
-    
-  <div class="widget">
-    <h3 class="widget-title">最新文章</h3>
-    <div class="widget-body">
-      <ul class="recent-post-list list-unstyled no-thumbnail">
-        
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F/">测试度量</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/" class="title">测试度量体系：用数据回答&#34;质量到底好不好&#34;</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-08-20T20:00:00.000Z" itemprop="datePublished">2026-08-20</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/07/10/%E5%A4%9A%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86%EF%BC%9Adev/staging/prod%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86/" class="title">多环境管理：dev/staging/prod 的测试环境治理</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-07-10T19:50:00.000Z" itemprop="datePublished">2026-07-10</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B/">发布工程</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/05/15/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86%EF%BC%9A%E4%BB%8E%E5%8F%91%E7%89%88%E9%9D%A0%E5%90%BC%E5%88%B0%E5%8F%AF%E5%AE%A1%E8%AE%A1%E7%9A%84%E5%8F%91%E5%B8%83%E6%B5%81%E6%B0%B4%E7%BA%BF/" class="title">发布管理：从&#34;发版靠吼&#34;到&#34;可审计的发布流水线&#34;</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-05-15T20:20:00.000Z" itemprop="datePublished">2026-05-15</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95/">稳定性测试</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/04/22/7x24%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%AE%A9%E7%B3%BB%E7%BB%9F%E5%9C%A8%E6%97%B6%E9%97%B4%E9%87%8C%E6%9A%B4%E9%9C%B2%E9%97%AE%E9%A2%98/" class="title">7×24 长稳测试：让系统在时间里暴露问题</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-04-22T20:20:00.000Z" itemprop="datePublished">2026-04-22</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB/">测试左移</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/02/20/K%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%1A(%EF%BF%BD%01%08vM%EF%BF%BDm60%25%EF%BF%BD:w/" class="title">测试左移实践：在代码合并前消灭 60% 的缺陷</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-02-20T20:00:00.000Z" itemprop="datePublished">2026-02-20</time>
-              </p>
-            </div>
-          </li>
-          
-      </ul>
-    </div>
-  </div>
-  
+<dialog id="search" aria-label="搜索文章">
+  <form method="dialog">
+    <input type="search" placeholder="搜标题和正文" autocomplete="off" aria-label="关键词">
+    <button aria-label="关闭">关闭</button>
+  </form>
+  <ul></ul>
+</dialog>
 
-  </div>
-</aside>
-
-    </aside>
-  </div>
-  <!-- 版权 / GitHub 已移入左侧栏（layout/_partial/sidebar-left.ejs），此处不再输出页脚 -->
-
-  <script src="https://cdn.bootcss.com/jquery/1.12.4/jquery.min.js"></script>
-<script>
-window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')
-</script>
-
-<script src="/js/plugin.min.js"></script>
-
-
-<script src="/js/application.js"></script>
-
-  
-    
-    
-    
-        <script>
-(function (window) {
-    var INSIGHT_CONFIG = {
-        TRANSLATION: {
-            POSTS: '文章',
-            PAGES: '页面',
-            CATEGORIES: '分类',
-            TAGS: '标签',
-            UNTITLED: '(未命名)',
-        },
-        ROOT_URL: '/',
-        CONTENT_URL: '/content.json',
-    };
-    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
-})(window);
-</script>
-
-<script src="/js/insight.js"></script>
-
-    
-    
-    
-        
-
-
-    
-    
-        
-    
-    <script defer>
-    var disqus_config = function () {
-        
-            this.page.url = 'https://scofieldsu.github.io/2017/12/15/%E8%AE%BE%E5%A4%87MAC%E5%9C%B0%E5%9D%80%E9%9A%8F%E6%9C%BA%E5%8C%96%E4%B8%8EWiFi%E6%8E%A2%E9%92%88/';
-        
-        this.page.identifier = '设备MAC地址随机化与WiFi探针';
-    };
-    (function() { 
-        var d = document, s = d.createElement('script');  
-        s.src = '//' + 'hush-1' + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-
-
-    
-    
-
-
-
+<script src="/js/main.js" defer></script>
 </body>
 </html>

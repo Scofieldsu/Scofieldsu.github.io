@@ -1,256 +1,77 @@
 <!DOCTYPE html>
-<html lang=zh>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
-  <meta name="referrer" content="never">
-  <meta http-equiv="Cache-Control" content="no-transform" />
-  <meta http-equiv="Cache-Control" content="no-siteapp" />
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="format-detection" content="telephone=no,email=no,adress=no">
-  <!-- Color theme for statusbar -->
-  <meta name="theme-color" content="#000000" />
-  <!-- 强制页面在当前窗口以独立页面显示,防止别人在框架里调用页面 -->
-  <meta http-equiv="window-target" content="_top" />
-  
-  
-  <title>SSE 实时推流：测试平台日志与状态推送的完整实践 | ScofieldYu</title>
-  <meta name="description" content="测试平台的实时性需求很朴素：任务在跑，浏览器要现在看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事件设计到断线重连到性能边界。  一、为什么选 SSE 而不是 WebSocket    维度 SSE WebSocket     方向 单向（服务端→客户端）✅">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSE 实时推流：测试平台日志与状态推送的完整实践 | ScofieldYu</title>
+<meta name="description" content="测试平台的实时性需求很朴素：任务在跑，浏览器要现在看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SSE 实时推流：测试平台日志与状态推送的完整实践">
 <meta property="og:url" content="https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/index.html">
-<meta property="og:site_name" content="Scofieldyu">
-<meta property="og:description" content="测试平台的实时性需求很朴素：任务在跑，浏览器要现在看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事件设计到断线重连到性能边界。  一、为什么选 SSE 而不是 WebSocket    维度 SSE WebSocket     方向 单向（服务端→客户端）✅">
-<meta property="og:locale">
-<meta property="article:published_time" content="2025-11-06T20:40:00.000Z">
-<meta property="article:modified_time" content="2026-09-06T14:25:05.894Z">
-<meta property="article:author" content="俞 元">
+<meta property="og:site_name" content="ScofieldYu">
+<meta property="og:description" content="测试平台的实时性需求很朴素：任务在跑，浏览器要现在看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta property="article:published_time" content="2025-11-06T12:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T10:06:28.824Z">
+<meta property="article:author" content="俞元">
 <meta property="article:tag" content="Flask">
 <meta property="article:tag" content="SSE">
 <meta property="article:tag" content="实时推送">
 <meta name="twitter:card" content="summary">
-  <!-- Canonical links -->
-  <link rel="canonical" href="https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/index.html">
-  
-    <link rel="alternate" href="/atom.xml" title="Scofieldyu" type="application/atom+xml">
-  
-  
-    <link rel="icon" href="/favicon.png" type="image/x-icon">
-  
-  <!-- font-awesome CSS -->
-  <!-- <link href="https://cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"> -->
-  
-<link rel="stylesheet" href="/css/style.css">
-
-  
-  <link rel="stylesheet" href="/css/theme-monokai.css">
-  
-  
-    
-    
+<meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta name="description" content="测试平台的实时性需求很朴素：任务在跑，浏览器要现在看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事…">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/">
+<link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
+<link rel="icon" href="/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-
-
-<body class="main-center theme-monokai" itemscope itemtype="http://schema.org/WebPage">
-  <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-  <div class="slimContent">
-    <div class="navbar-header">
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">ScofieldYu</a>
+    <nav aria-label="主菜单">
       
       
-      <div class="topbar-profile">
-        <a id="avatar" class="topbar-avatar" href="https://github.com/Scofieldsu" target="_blank">
-          <img class="img-circle img-rotate" src="/images/avatar.jpg" width="64" height="64">
-        </a>
-        <div class="topbar-meta">
-          <h2 id="name">ScofieldYu</h2>
-          <small id="title" class="topbar-motto">高筑墙｜广积粮｜缓称王</small>
-        </div>
-      </div>
+      <a href="/" class="on">文章</a>
       
-      <nav id="main-navbar" class="collapse navbar-collapse" itemscope itemtype="http://schema.org/SiteNavigationElement" role="navigation">
-        <ul class="nav navbar-nav main-nav">
-          
-          
-          
-          <li class="menu-item menu-item-home">
-            <a href="/.">
-              
-              <i class="icon icon-home-fill"></i>
-              
-              <span class="menu-title">首页</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-archives">
-            <a href="/archives">
-              
-              <i class="icon icon-archives-fill"></i>
-              
-              <span class="menu-title">归档</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-categories">
-            <a href="/categories">
-              
-              <i class="icon icon-folder"></i>
-              
-              <span class="menu-title">分类</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-repository">
-            <a href="/repository">
-              
-              <i class="icon icon-project"></i>
-              
-              <span class="menu-title">码仓</span>
-            </a>
-          </li>
-          
-          
-          
-          <li class="menu-item menu-item-about active">
-            <a href="/about">
-              
-              <i class="icon icon-cup-fill"></i>
-              
-              <span class="menu-title">关于</span>
-            </a>
-          </li>
-          
-        </ul>
-      </nav>
-      <div class="search" id="search-form-wrap">
-
-    <form class="search-form sidebar-form">
-        <div class="input-group">
-            <input type="text" class="search-form-input form-control" placeholder="搜索" />
-            <span class="input-group-btn">
-                <button type="submit" class="search-form-submit btn btn-flat" onclick="return false;"><i class="icon icon-search"></i></button>
-            </span>
-        </div>
-    </form>
-    <div class="ins-search">
-  <div class="ins-search-mask"></div>
-  <div class="ins-search-container">
-    <div class="ins-input-wrapper">
-      <input type="text" class="ins-search-input" placeholder="想要查找什么..." x-webkit-speech />
-      <button type="button" class="close ins-close ins-selectable" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
-    </div>
-    <div class="ins-section-wrapper">
-      <div class="ins-section-container"></div>
-    </div>
-  </div>
-</div>
-
-
-</div>
-      <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
+      <a href="/archives/">归档</a>
+      
+      <a href="/categories/">分类</a>
+      
+      <a href="/repository/">项目</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
 </header>
 
-  <div class="page-wrap">
-    <aside class="sidebar sidebar-left" itemscope itemtype="http://schema.org/WPSideBar">
-      <div class="slimContent">
-  
-  <div class="widget">
-    <h3 class="widget-title"><i class="icon icon-user"></i> 关于这个博客</h3>
-    <div class="widget-body">
-      <p class="side-about-text">一个测试自动化与工程质量的小站。写自动化测试、CI 流水线、性能与稳定性工程，也记录一些踩坑和解法。</p>
-      <a class="btn btn-github btn-github-logo" href="https://github.com/Scofieldsu" target="_blank" title="GitHub"><i class="icon icon-github"></i></a>
-    </div>
-  </div>
-  
-  
-  <div class="widget">
-    <h3 class="widget-title">分类</h3>
-    <div class="widget-body">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/App%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">App自动化测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/PC%E7%AB%AF%E8%87%AA%E5%8A%A8%E5%8C%96/">PC端自动化</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/RPA/">RPA</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Web%E8%87%AA%E5%8A%A8%E5%8C%96/">Web自动化</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/iOS%E6%B5%8B%E8%AF%95/">iOS测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%B9%A6%E5%92%8C%E7%94%B5%E5%BD%B1/">书和电影</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BD%93%E9%AA%8C%E6%B5%8B%E8%AF%95/">体验测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%86%99%E4%BD%9C/">写作</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%88%86%E4%BA%AB/">分享</a><span class="category-list-count">11</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%88%86%E5%B8%83%E5%BC%8F/">分布式</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B/">发布工程</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8F%91%E5%B8%83%E6%B5%8B%E8%AF%95/">发布测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95/">安全测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/">性能测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/">持续集成</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%8E%A2%E7%B4%A2/">探索</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/">接口测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a><span class="category-list-count">5</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB/">测试左移</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F/">测试度量</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B5%8B%E8%AF%95%E8%AE%BE%E8%AE%A1/">测试设计</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B7%B7%E6%B2%8C%E5%B7%A5%E7%A8%8B/">混沌工程</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95/">稳定性测试</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a><span class="category-list-count">14</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a><span class="category-list-count">10</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86/">设备管理</a><span class="category-list-count">1</span></li></ul>
-    </div>
-  </div>
+<main id="main">
 
 
-  <div class="widget">
-    <h3 class="widget-title"><i class="icon icon-tag"></i> 标签云</h3>
-    <div class="widget-body">
-      <div class="tagcloud">
-        <a class="tag-none-link" href="/tags/Appium/" rel="tag">Appium<span class="tag-none-count">3</span></a>, <a class="tag-none-link" href="/tags/CI/" rel="tag">CI<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Centos/" rel="tag">Centos<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Docker/" rel="tag">Docker<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/ElementUI/" rel="tag">ElementUI<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Flask/" rel="tag">Flask<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Git/" rel="tag">Git<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Gitlab/" rel="tag">Gitlab<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Jenkins/" rel="tag">Jenkins<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Linux/" rel="tag">Linux<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Locust/" rel="tag">Locust<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Mock/" rel="tag">Mock<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Monkey/" rel="tag">Monkey<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Odoo/" rel="tag">Odoo<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/OpenSTF/" rel="tag">OpenSTF<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Playwright/" rel="tag">Playwright<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Python/" rel="tag">Python<span class="tag-none-count">11</span></a>, <a class="tag-none-link" href="/tags/Python%E6%BA%90%E7%A0%81/" rel="tag">Python源码<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/RPA/" rel="tag">RPA<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Rancher/" rel="tag">Rancher<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/SSE/" rel="tag">SSE<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Selenium/" rel="tag">Selenium<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Shell/" rel="tag">Shell<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Ubuntu/" rel="tag">Ubuntu<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/Vue/" rel="tag">Vue<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/WebDriverAgent/" rel="tag">WebDriverAgent<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/WebSocket/" rel="tag">WebSocket<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/Windows/" rel="tag">Windows<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/XCUITest/" rel="tag">XCUITest<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/asyncio/" rel="tag">asyncio<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/flaky/" rel="tag">flaky<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/i18n/" rel="tag">i18n<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/iOS/" rel="tag">iOS<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/mitmproxy/" rel="tag">mitmproxy<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/pytest/" rel="tag">pytest<span class="tag-none-count">3</span></a>, <a class="tag-none-link" href="/tags/pywinauto/" rel="tag">pywinauto<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E4%B9%A6/" rel="tag">书<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E4%BB%BB%E5%8A%A1%E8%B0%83%E5%BA%A6/" rel="tag">任务调度<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E4%BC%AAMAC/" rel="tag">伪MAC<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D/" rel="tag">元素定位<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%88%86%E5%B8%83%E5%BC%8F/" rel="tag">分布式<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%89%8D%E7%AB%AF%E6%B5%8B%E8%AF%95/" rel="tag">前端测试<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E5%8F%91%E5%B8%83/" rel="tag">发布<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86/" rel="tag">发布管理<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7/" rel="tag">可访问性<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AD%97%E8%8A%82%E5%BA%8F/" rel="tag">字节序<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95/" rel="tag">安全测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AE%9A%E4%BD%8D%E7%AD%96%E7%95%A5/" rel="tag">定位策略<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81/" rel="tag">实时推送<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%B7%A5%E5%85%B7/" rel="tag">工具<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/" rel="tag">工程化<span class="tag-none-count">7</span></a>, <a class="tag-none-link" href="/tags/%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1/" rel="tag">平台设计<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%B9%B6%E5%8F%91/" rel="tag">并发<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%BA%A6%E9%87%8F/" rel="tag">度量<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E5%BC%80%E5%8F%91%E8%80%85%E6%95%88%E7%8E%87/" rel="tag">开发者效率<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E5%BC%B1%E7%BD%91%E6%B5%8B%E8%AF%95/" rel="tag">弱网测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/" rel="tag">性能测试<span class="tag-none-count">3</span></a>, <a class="tag-none-link" href="/tags/%E6%89%A7%E8%A1%8C%E6%9C%BA/" rel="tag">执行机<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%8A%93%E5%8C%85/" rel="tag">抓包<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%8E%A2%E9%92%88/" rel="tag">探针<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/" rel="tag">接口测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%85%E9%9A%9C%E6%B3%A8%E5%85%A5/" rel="tag">故障注入<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/" rel="tag">数据可视化<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%8E%82/" rel="tag">数据工厂<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8/" rel="tag">数据驱动<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%9E%B6%E6%9E%84/" rel="tag">架构<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%A1%8C%E9%9D%A2%E8%87%AA%E5%8A%A8%E5%8C%96/" rel="tag">桌面自动化<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E6%B3%84%E6%BC%8F%E6%A3%80%E6%B5%8B/" rel="tag">泄漏检测<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%81%E7%A8%8B/" rel="tag">流程<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/" rel="tag">测试工程<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB/" rel="tag">测试左移<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A/" rel="tag">测试报告<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE/" rel="tag">测试数据<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E6%B7%B7%E6%B2%8C%E5%B7%A5%E7%A8%8B/" rel="tag">混沌工程<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%81%B0%E5%BA%A6/" rel="tag">灰度<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">环境管理<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1/" rel="tag">用例设计<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%94%B5%E5%BD%B1/" rel="tag">电影<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%9B%91%E6%8E%A7/" rel="tag">监控<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/" rel="tag">稳定性<span class="tag-none-count">4</span></a>, <a class="tag-none-link" href="/tags/%E7%AD%89%E4%BB%B7%E7%B1%BB/" rel="tag">等价类<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%BC%BA%E9%99%B7%E7%AE%A1%E7%90%86/" rel="tag">缺陷管理<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E7%BD%91%E7%BB%9C%E6%A8%A1%E6%8B%9F/" rel="tag">网络模拟<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%81%94%E8%B0%83/" rel="tag">联调<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/" rel="tag">自动化<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/" rel="tag">自动化测试<span class="tag-none-count">7</span></a>, <a class="tag-none-link" href="/tags/%E8%87%AA%E6%84%88%E9%80%89%E6%8B%A9%E5%99%A8/" rel="tag">自愈选择器<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%A6%86%E7%9B%96%E7%8E%87/" rel="tag">覆盖率<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA/" rel="tag">设备农场<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%AF%97%E8%AF%8D%E6%96%87%E7%AB%A0/" rel="tag">诗词文章<span class="tag-none-count">11</span></a>, <a class="tag-none-link" href="/tags/%E8%B0%83%E5%BA%A6/" rel="tag">调度<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E8%B4%A8%E9%87%8F%E5%B7%A5%E7%A8%8B/" rel="tag">质量工程<span class="tag-none-count">2</span></a>, <a class="tag-none-link" href="/tags/%E8%B7%A8%E5%B9%B3%E5%8F%B0/" rel="tag">跨平台<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95/" rel="tag">长稳测试<span class="tag-none-count">1</span></a>, <a class="tag-none-link" href="/tags/%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/" rel="tag">风险驱动<span class="tag-none-count">1</span></a>
+<div class="article-grid has-toc">
+  <article class="article">
+    <header>
+      <h1>SSE 实时推流：测试平台日志与状态推送的完整实践</h1>
+      <div class="info">
+        <time datetime="2025-11-06T12:40:00.000Z">2025-11-06</time>
+        <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+        <span>1.3k 字，约 5 分钟</span>
       </div>
-    </div>
-  </div>
-  <div class="widget widget-copyright">
-    <div class="copyright-text">&copy; 2026 ScofieldYu · 记录，分享，认真生活</div>
-  </div>
-</div>
-
-    </aside>
-    <div class="col-main">
-      <main class="main" role="main">
-  <div class="content">
-  <article id="post-SSE实时推流：测试平台日志与状态推送的完整实践" class="article article-type-post" itemscope itemtype="http://schema.org/BlogPosting">
-    
-    <div class="article-header">
-      
-        
-  
-    <h1 class="article-title" itemprop="name">
-      SSE 实时推流：测试平台日志与状态推送的完整实践
-    </h1>
-  
-
-      
-      <div class="article-meta">
-        <span class="article-date">
-    <i class="icon icon-calendar-check"></i>
-	<a href="/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/" class="article-date">
-	  <time datetime="2025-11-06T20:40:00.000Z" itemprop="datePublished">2025-11-06</time>
-	</a>
-</span>
-        
-  <span class="article-category">
-    <i class="icon icon-folder"></i>
-    <a class="article-category-link" href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a>
-  </span>
-
-        
-  <span class="article-tag">
-    <i class="icon icon-tags"></i>
-	<a class="article-tag-link-link" href="/tags/Flask/" rel="tag">Flask</a>, <a class="article-tag-link-link" href="/tags/SSE/" rel="tag">SSE</a>, <a class="article-tag-link-link" href="/tags/%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81/" rel="tag">实时推送</a>
-  </span>
-
-
-        
-
-        <span class="post-comment"><i class="icon icon-comment"></i> <a href="/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/#comments" class="article-comment-link">评论</a></span>
-        
-	
-		<span class="post-wordcount hidden-xs" itemprop="wordCount">字数统计: 1.3k(字)</span>
-	
-	
-		<span class="post-readcount hidden-xs" itemprop="timeRequired">阅读时长: 5(分)</span>
-	
-
-      </div>
-    </div>
-    <div class="article-entry markdown-body" itemprop="articleBody">
-      
-        <p>测试平台的实时性需求很朴素：任务在跑，浏览器要<strong>现在</strong>看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事件设计到断线重连到性能边界。</p>
+    </header>
+    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89-sse-%E8%80%8C%E4%B8%8D%E6%98%AF-websocket"><span class="toc-text"> 一、为什么选 SSE 而不是 WebSocket</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E8%AE%BE%E8%AE%A1%E4%B8%80%E4%B8%AA%E6%B5%81%E5%A4%9A%E9%A2%91%E9%81%93"><span class="toc-text"> 二、事件设计：一个流，多频道</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%8F%91%E5%B8%83%E4%BE%A7%E8%BF%9B%E7%A8%8B%E5%86%85%E6%B3%A8%E5%86%8C%E8%A1%A8-%E8%83%8C%E5%8E%8B"><span class="toc-text"> 三、发布侧：进程内注册表 + 背压</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E6%80%A7%E8%83%BD%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%AE%9E%E6%B5%8B"><span class="toc-text"> 四、性能边界与实测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91"><span class="toc-text"> 五、踩过的坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
+    <div class="prose"><p>测试平台的实时性需求很朴素：任务在跑，浏览器要<strong>现在</strong>看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事件设计到断线重连到性能边界。</p>
 <h2 id="一-为什么选-sse-而不是-websocket"><a class="markdownIt-Anchor" href="#一-为什么选-sse-而不是-websocket"></a> 一、为什么选 SSE 而不是 WebSocket</h2>
 <table>
 <thead>
@@ -291,7 +112,7 @@
 <p>我们的场景：日志推送、任务状态、SSE 事件流全是<strong>单向</strong>；同域 6 连接上限通过<strong>事件合并到 1~2 个流</strong>解决；200B 帧头对日志场景无感。<strong>省掉的&quot;重连 + 握手 + 基建&quot;复杂度，比帧头钱值钱得多</strong>。</p>
 <h2 id="二-事件设计一个流多频道"><a class="markdownIt-Anchor" href="#二-事件设计一个流多频道"></a> 二、事件设计：一个流，多频道</h2>
 <p>不要每个功能开一个 SSE 端点（吃连接数），合并成<strong>一个事件流 + 类型字段</strong>：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@bp.route(<span class="params"><span class="string">&quot;/ui/events&quot;</span></span>)</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">events</span>():</span></span><br><span class="line">    sub = live_log.subscribe()          <span class="comment"># 拿到专属队列</span></span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">stream</span>():</span></span><br><span class="line">        last_ping = time.time()</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">                <span class="keyword">try</span>:</span><br><span class="line">                    ev = sub.get(timeout=<span class="number">15</span>)</span><br><span class="line">                <span class="keyword">except</span> queue.Empty:</span><br><span class="line">                    <span class="keyword">yield</span> <span class="string">&quot;: ping\n\n&quot;</span>          <span class="comment"># 心跳：保活 + 检测死连接</span></span><br><span class="line">                    last_ping = time.time()</span><br><span class="line">                    <span class="keyword">continue</span></span><br><span class="line">                <span class="keyword">if</span> ev <span class="keyword">is</span> SENTINEL:             <span class="comment"># 服务端通知关闭</span></span><br><span class="line">                    <span class="keyword">break</span></span><br><span class="line">                <span class="comment"># SSE 帧格式：event 类型 + id（断线重连续传）+ data</span></span><br><span class="line">                <span class="keyword">yield</span> <span class="string">f&quot;id: <span class="subst">&#123;ev.seq&#125;</span>\nevent: <span class="subst">&#123;ev.<span class="built_in">type</span>&#125;</span>\ndata: <span class="subst">&#123;ev.payload&#125;</span>\n\n&quot;</span></span><br><span class="line">        <span class="keyword">finally</span>:</span><br><span class="line">            live_log.unsubscribe(sub)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> Response(stream(), mimetype=<span class="string">&quot;text/event-stream&quot;</span>,</span><br><span class="line">                    headers=&#123;<span class="string">&quot;Cache-Control&quot;</span>: <span class="string">&quot;no-cache&quot;</span>,</span><br><span class="line">                             <span class="string">&quot;X-Accel-Buffering&quot;</span>: <span class="string">&quot;no&quot;</span>&#125;)   <span class="comment"># 关 nginx 缓冲！</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="meta">@bp.route(<span class="params"><span class="string">&quot;/ui/events&quot;</span></span>)</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">events</span>():</span></span><br><span class="line">    sub = live_log.subscribe()          <span class="comment"># 拿到专属队列</span></span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">stream</span>():</span></span><br><span class="line">        last_ping = time.time()</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">                <span class="keyword">try</span>:</span><br><span class="line">                    ev = sub.get(timeout=<span class="number">15</span>)</span><br><span class="line">                <span class="keyword">except</span> queue.Empty:</span><br><span class="line">                    <span class="keyword">yield</span> <span class="string">&quot;: ping\n\n&quot;</span>          <span class="comment"># 心跳：保活 + 检测死连接</span></span><br><span class="line">                    last_ping = time.time()</span><br><span class="line">                    <span class="keyword">continue</span></span><br><span class="line">                <span class="keyword">if</span> ev <span class="keyword">is</span> SENTINEL:             <span class="comment"># 服务端通知关闭</span></span><br><span class="line">                    <span class="keyword">break</span></span><br><span class="line">                <span class="comment"># SSE 帧格式：event 类型 + id（断线重连续传）+ data</span></span><br><span class="line">                <span class="keyword">yield</span> <span class="string">f&quot;id: <span class="subst">&#123;ev.seq&#125;</span>\nevent: <span class="subst">&#123;ev.<span class="built_in">type</span>&#125;</span>\ndata: <span class="subst">&#123;ev.payload&#125;</span>\n\n&quot;</span></span><br><span class="line">        <span class="keyword">finally</span>:</span><br><span class="line">            live_log.unsubscribe(sub)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> Response(stream(), mimetype=<span class="string">&quot;text/event-stream&quot;</span>,</span><br><span class="line">                    headers=&#123;<span class="string">&quot;Cache-Control&quot;</span>: <span class="string">&quot;no-cache&quot;</span>,</span><br><span class="line">                             <span class="string">&quot;X-Accel-Buffering&quot;</span>: <span class="string">&quot;no&quot;</span>&#125;)   <span class="comment"># 关 nginx 缓冲！</span></span><br></pre></td></tr></table></figure>
 <p>三个关键细节：</p>
 <ol>
 <li><strong><code>id: seq</code> 单调递增</strong>：断线重连时浏览器自动带 <code>Last-Event-ID</code>，服务端从该 seq 续传——环形缓冲保留最近 2000 帧即可覆盖&quot;断网 30 秒&quot;的场景；</li>
@@ -299,10 +120,10 @@
 <li><strong><code>X-Accel-Buffering: no</code></strong>：nginx 默认缓冲 SSE 响应，日志会&quot;攒一批才出来&quot;——这个头不加，所有实时性都白搭（我们第一个版本就栽在这，表现为&quot;日志有 5 秒延迟&quot;）。</li>
 </ol>
 <p>客户端：</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> es = <span class="keyword">new</span> EventSource(<span class="string">&quot;/api/ui/events&quot;</span>);</span><br><span class="line">es.addEventListener(<span class="string">&quot;log&quot;</span>, <span class="function">(<span class="params">e</span>) =&gt;</span> appendLog(<span class="built_in">JSON</span>.parse(e.data)));</span><br><span class="line">es.addEventListener(<span class="string">&quot;task_state&quot;</span>, <span class="function">(<span class="params">e</span>) =&gt;</span> updateBadge(<span class="built_in">JSON</span>.parse(e.data)));</span><br><span class="line"><span class="comment">// 重连由浏览器原生处理，Last-Event-ID 自动带上，服务端续传</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line"><span class="keyword">const</span> es = <span class="keyword">new</span> EventSource(<span class="string">&quot;/api/ui/events&quot;</span>);</span><br><span class="line">es.addEventListener(<span class="string">&quot;log&quot;</span>, <span class="function">(<span class="params">e</span>) =&gt;</span> appendLog(<span class="built_in">JSON</span>.parse(e.data)));</span><br><span class="line">es.addEventListener(<span class="string">&quot;task_state&quot;</span>, <span class="function">(<span class="params">e</span>) =&gt;</span> updateBadge(<span class="built_in">JSON</span>.parse(e.data)));</span><br><span class="line"><span class="comment">// 重连由浏览器原生处理，Last-Event-ID 自动带上，服务端续传</span></span><br></pre></td></tr></table></figure>
 <h2 id="三-发布侧进程内注册表-背压"><a class="markdownIt-Anchor" href="#三-发布侧进程内注册表-背压"></a> 三、发布侧：进程内注册表 + 背压</h2>
 <p>Flask 单进程内，发布者是执行引擎的后台线程：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">LiveLogRegistry</span>:</span></span><br><span class="line">    <span class="string">&quot;&quot;&quot;任务 ID → 订阅者队列列表；发布 O(订阅者数)，慢订阅者不阻塞发布&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">emit</span>(<span class="params">self, task_id, <span class="built_in">type</span>, payload</span>):</span></span><br><span class="line">        seq = self._seq.<span class="built_in">next</span>()</span><br><span class="line">        self._ring.append((task_id, seq, <span class="built_in">type</span>, payload))   <span class="comment"># 环形缓冲，断线续传</span></span><br><span class="line">        <span class="keyword">for</span> q <span class="keyword">in</span> self._subs.get(task_id, []):</span><br><span class="line">            <span class="keyword">if</span> q.full():</span><br><span class="line">                <span class="comment"># 慢订阅者：丢弃旧帧 + 发一条 &quot;dropped:N&quot; 告知客户端跳帧</span></span><br><span class="line">                q.get_nowait()</span><br><span class="line">                q.put((task_id, seq, <span class="built_in">type</span>, payload))</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                q.put((task_id, seq, <span class="built_in">type</span>, payload))</span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">LiveLogRegistry</span>:</span></span><br><span class="line">    <span class="string">&quot;&quot;&quot;任务 ID → 订阅者队列列表；发布 O(订阅者数)，慢订阅者不阻塞发布&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">emit</span>(<span class="params">self, task_id, <span class="built_in">type</span>, payload</span>):</span></span><br><span class="line">        seq = self._seq.<span class="built_in">next</span>()</span><br><span class="line">        self._ring.append((task_id, seq, <span class="built_in">type</span>, payload))   <span class="comment"># 环形缓冲，断线续传</span></span><br><span class="line">        <span class="keyword">for</span> q <span class="keyword">in</span> self._subs.get(task_id, []):</span><br><span class="line">            <span class="keyword">if</span> q.full():</span><br><span class="line">                <span class="comment"># 慢订阅者：丢弃旧帧 + 发一条 &quot;dropped:N&quot; 告知客户端跳帧</span></span><br><span class="line">                q.get_nowait()</span><br><span class="line">                q.put((task_id, seq, <span class="built_in">type</span>, payload))</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                q.put((task_id, seq, <span class="built_in">type</span>, payload))</span><br></pre></td></tr></table></figure>
 <p><strong>背压策略：发布永不阻塞</strong>。执行引擎是生产核心，一个卡住的浏览器连接不能拖慢任务执行；代价是慢订阅者丢帧——丢帧通过 seq 缺口暴露（客户端发现 <code>id</code> 跳号，拉一次 <code>/ui/events/backfill?from=seq</code> 补全），<strong>实时性让位于完整性兜底</strong>。</p>
 <h2 id="四-性能边界与实测"><a class="markdownIt-Anchor" href="#四-性能边界与实测"></a> 四、性能边界与实测</h2>
 <p>单台 Flask 机器（4C8G）实测：</p>
@@ -342,293 +163,43 @@
 </ol>
 <h2 id="六-小结"><a class="markdownIt-Anchor" href="#六-小结"></a> 六、小结</h2>
 <p>SSE 实践的四个支柱：<strong>单流多频道</strong>（省连接数）、<strong>seq + 心跳 + 缓冲续传</strong>（断线无损）、<strong>发布不阻塞 + seq 缺口补全</strong>（背压与完整性兼顾）、<strong>帧合并</strong>（规模档性能）。WebSocket 不是更好的答案——它是更贵、更复杂、我们场景里不需要的答案。</p>
-
+</div>
+    <footer>
+      <p class="tags"><a href="/tags/Flask/">#Flask</a><a href="/tags/SSE/">#SSE</a><a href="/tags/%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81/">#实时推送</a></p>
       
-    </div>
-    <div class="article-footer">
-      <blockquote class="mt-2x">
-  <ul class="post-copyright list-unstyled">
-    
-    <li class="post-copyright-link hidden-xs">
-      <strong>本文链接：</strong>
-      <a href="https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/" title="SSE 实时推流：测试平台日志与状态推送的完整实践" target="_blank" rel="external">https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/</a>
-    </li>
-    
-    <li class="post-copyright-license">
-      <strong>版权声明： </strong> 本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="external">CC BY 4.0 CN协议</a> 许可协议。转载请注明出处！
-    </li>
-  </ul>
-</blockquote>
-
-
-<div class="panel panel-default panel-badger">
-  <div class="panel-body">
-    <figure class="media">
-      <div class="media-left">
-        <a href="https://github.com/Scofieldsu" target="_blank" class="img-burn thumb-sm visible-lg">
-          <img src="/images/avatar.jpg" class="img-rounded w-full" alt="">
-        </a>
-      </div>
-      <div class="media-body">
-        <h3 class="media-heading"><a href="https://github.com/Scofieldsu" target="_blank"><span class="text-dark">ScofieldYu</span><small class="ml-1x">高筑墙｜广积粮｜缓称王</small></a></h3>
-        <div>Coder</div>
-      </div>
-    </figure>
-  </div>
-</div>
-
-
-    </div>
+      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+      </details>
+      
+      <nav class="prev-next" aria-label="前后文章">
+        <a rel="next" href="/2025/08/10/Python%E5%BC%82%E6%AD%A5%E5%B9%B6%E5%8F%91%E5%9C%A8%E6%B5%8B%E8%AF%95%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E9%87%8C%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95/"><small>新一篇</small>Python 异步并发在测试基础设施里的正确用法</a>
+        <a rel="prev" href="/2026/01/18/%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A%E4%BD%93%E7%B3%BB%EF%BC%9A%E4%BB%8E%E4%B8%80%E5%BC%A0HTML%E5%88%B0%E5%86%B3%E7%AD%96%E7%9C%8B%E6%9D%BF/"><small>旧一篇</small>测试报告体系：从&#34;一张 HTML&#34;到&#34;决策看板&#34;</a>
+      </nav>
+      
+      <section id="comments">
+        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/" data-id="SSE实时推流：测试平台日志与状态推送的完整实践">显示评论（Disqus，需要能访问国外网络）</button>
+        <div id="disqus_thread"></div>
+      </section>
+      
+    </footer>
   </article>
-  
-    
-  <section id="comments">
-  	
-       
-    <div id="disqus_thread">
-        <noscript>Please enable JavaScript to view the <a target="_blank" rel="noopener" href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-    </div>
-
-    
-  </section>
-
-
-  
+  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89-sse-%E8%80%8C%E4%B8%8D%E6%98%AF-websocket"><span class="toc-text"> 一、为什么选 SSE 而不是 WebSocket</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E8%AE%BE%E8%AE%A1%E4%B8%80%E4%B8%AA%E6%B5%81%E5%A4%9A%E9%A2%91%E9%81%93"><span class="toc-text"> 二、事件设计：一个流，多频道</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%8F%91%E5%B8%83%E4%BE%A7%E8%BF%9B%E7%A8%8B%E5%86%85%E6%B3%A8%E5%86%8C%E8%A1%A8-%E8%83%8C%E5%8E%8B"><span class="toc-text"> 三、发布侧：进程内注册表 + 背压</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E6%80%A7%E8%83%BD%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%AE%9E%E6%B5%8B"><span class="toc-text"> 四、性能边界与实测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91"><span class="toc-text"> 五、踩过的坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></aside>
 </div>
-
-  <nav class="bar bar-footer clearfix" data-stick-bottom>
-  <div class="bar-inner">
-  
-  <ul class="pager pull-left">
-    
-    <li class="prev">
-      <a href="/2026/01/18/%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A%E4%BD%93%E7%B3%BB%EF%BC%9A%E4%BB%8E%E4%B8%80%E5%BC%A0HTML%E5%88%B0%E5%86%B3%E7%AD%96%E7%9C%8B%E6%9D%BF/" title="测试报告体系：从&#34;一张 HTML&#34;到&#34;决策看板&#34;"><i class="icon icon-angle-left" aria-hidden="true"></i>&nbsp;&nbsp;上一篇</a>
-    </li>
-    
-    
-    <li class="next">
-      <a href="/2025/08/10/Python%E5%BC%82%E6%AD%A5%E5%B9%B6%E5%8F%91%E5%9C%A8%E6%B5%8B%E8%AF%95%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E9%87%8C%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95/" title="Python 异步并发在测试基础设施里的正确用法">下一篇&nbsp;&nbsp;<i class="icon icon-angle-right" aria-hidden="true"></i></a>
-    </li>
-    
-  </ul>
-  
-  
-  <!-- Button trigger modal -->
-  <button type="button" class="btn btn-fancy btn-donate pop-onhover bg-gradient-warning hidden-xs" data-toggle="modal" data-target="#donateModal"><span>赏</span></button>
-  
-  
-  <div class="bar-right">
-    
-    <div class="share-component" data-sites="weibo,qq,wechat,facebook,twitter" data-mobile-sites="weibo,qq,qzone"></div>
-    
-    
-  </div>
-  </div>
-</nav>
-  
-<!-- Modal -->
-<div class="modal modal-center modal-xs-full fade" id="donateModal" tabindex="-1" role="dialog">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-      <div class="modal-body">
-        <div class="donate-box">
-          <div class="donate-tit">
-            <p>感谢您的支持，我会继续努力的!</p>
-          </div>
-          <div class="donate-payimg">
-            <img src="/images/donate/alipayimg.png" alt="扫码支持" title="扫一扫" />
-          </div>
-          <p class="text-muted mv">扫码打赏,多少随意。</p>
-          <div class="donate-payselect">
-            <div class="pay_item checked" data-id="alipay" data-src="/images/donate/alipayimg.png">
-              <div class="radio">
-                <input type="radio" name="payment" id="input-alipay" value="alipay" checked>
-                <label class="pay_logo clickable" for="input-alipay"><img src="/images/donate/alipay.jpg" alt="支付宝" /></label>
-              </div>
-            </div>
-            <div class="pay_item" data-id="weipay" data-src="/images/donate/weipayimg.png">
-              <div class="radio">
-                <input type="radio" name="payment" id="input-weipay" value="weipay">
-                <label class="pay_logo clickable" for="input-weipay"><img src="/images/donate/weipay.jpg" alt="微信支付" /></label>
-              </div>
-            </div>
-          </div>
-          <div class="text-grey">
-            <p>扫一扫，即可进行扫码打赏哦🌟</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
 
 </main>
+<footer class="site-footer">
+  <p>&copy; 2015–2026 俞元 · 高筑墙，广积粮，缓称王</p>
+  <p><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">文章采用 CC BY 4.0</a></p>
+</footer>
 
-    </div>
-    <aside class="sidebar sidebar-right" itemscope itemtype="http://schema.org/WPSideBar">
-      
-      <aside class="sidebar" itemscope itemtype="http://schema.org/WPSideBar">
-  <div class="slimContent">
-    
-    
-  <div class="widget">
-    <h3 class="widget-title">最新文章</h3>
-    <div class="widget-body">
-      <ul class="recent-post-list list-unstyled no-thumbnail">
-        
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F/">测试度量</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/" class="title">测试度量体系：用数据回答&#34;质量到底好不好&#34;</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-08-20T20:00:00.000Z" itemprop="datePublished">2026-08-20</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/07/10/%E5%A4%9A%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86%EF%BC%9Adev/staging/prod%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86/" class="title">多环境管理：dev/staging/prod 的测试环境治理</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-07-10T19:50:00.000Z" itemprop="datePublished">2026-07-10</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E5%8F%91%E5%B8%83%E5%B7%A5%E7%A8%8B/">发布工程</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/05/15/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86%EF%BC%9A%E4%BB%8E%E5%8F%91%E7%89%88%E9%9D%A0%E5%90%BC%E5%88%B0%E5%8F%AF%E5%AE%A1%E8%AE%A1%E7%9A%84%E5%8F%91%E5%B8%83%E6%B5%81%E6%B0%B4%E7%BA%BF/" class="title">发布管理：从&#34;发版靠吼&#34;到&#34;可审计的发布流水线&#34;</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-05-15T20:20:00.000Z" itemprop="datePublished">2026-05-15</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95/">稳定性测试</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/04/22/7x24%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%AE%A9%E7%B3%BB%E7%BB%9F%E5%9C%A8%E6%97%B6%E9%97%B4%E9%87%8C%E6%9A%B4%E9%9C%B2%E9%97%AE%E9%A2%98/" class="title">7×24 长稳测试：让系统在时间里暴露问题</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-04-22T20:20:00.000Z" itemprop="datePublished">2026-04-22</time>
-              </p>
-            </div>
-          </li>
-          
-          <li>
-            
-            <div class="item-inner">
-              <p class="item-category">
-                <a class="category-link" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB/">测试左移</a>
-              </p>
-              <p class="item-title">
-                <a href="/2026/02/20/K%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%EF%BF%BD%1A(%EF%BF%BD%01%08vM%EF%BF%BDm60%25%EF%BF%BD:w/" class="title">测试左移实践：在代码合并前消灭 60% 的缺陷</a>
-              </p>
-              <p class="item-date">
-                <time datetime="2026-02-20T20:00:00.000Z" itemprop="datePublished">2026-02-20</time>
-              </p>
-            </div>
-          </li>
-          
-      </ul>
-    </div>
-  </div>
-  
+<dialog id="search" aria-label="搜索文章">
+  <form method="dialog">
+    <input type="search" placeholder="搜标题和正文" autocomplete="off" aria-label="关键词">
+    <button aria-label="关闭">关闭</button>
+  </form>
+  <ul></ul>
+</dialog>
 
-  </div>
-</aside>
-
-    </aside>
-  </div>
-  <!-- 版权 / GitHub 已移入左侧栏（layout/_partial/sidebar-left.ejs），此处不再输出页脚 -->
-
-  <script src="https://cdn.bootcss.com/jquery/1.12.4/jquery.min.js"></script>
-<script>
-window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')
-</script>
-
-<script src="/js/plugin.min.js"></script>
-
-
-<script src="/js/application.js"></script>
-
-  
-    
-    
-    
-        <script>
-(function (window) {
-    var INSIGHT_CONFIG = {
-        TRANSLATION: {
-            POSTS: '文章',
-            PAGES: '页面',
-            CATEGORIES: '分类',
-            TAGS: '标签',
-            UNTITLED: '(未命名)',
-        },
-        ROOT_URL: '/',
-        CONTENT_URL: '/content.json',
-    };
-    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
-})(window);
-</script>
-
-<script src="/js/insight.js"></script>
-
-    
-    
-    
-        
-
-
-    
-    
-        
-    
-    <script defer>
-    var disqus_config = function () {
-        
-            this.page.url = 'https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/';
-        
-        this.page.identifier = 'SSE实时推流：测试平台日志与状态推送的完整实践';
-    };
-    (function() { 
-        var d = document, s = d.createElement('script');  
-        s.src = '//' + 'hush-1' + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-
-
-    
-    
-
-
-
+<script src="/js/main.js" defer></script>
 </body>
 </html>

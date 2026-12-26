@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灰度测试实战：让新版本先被 1% 的用户验证 | ScofieldYu</title>
+<meta name="description" content="“测试全过了为什么线上还炸？”——因为测试环境验不出真实流量 × 真实用户 × 真实规模的交叉问题。灰度（金丝雀）的本质：把&quot;全量发布&quot;拆成&quot;逐级放大&quot;，每一级用真实用户当验证者，出了问题影响面可控。这篇讲测试团队在灰度链路里的职责——不是…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="灰度测试实战：让新版本先被 1% 的用户验证">
+<meta property="og:url" content="https://scofieldsu.github.io/2025/07/22/%E7%81%B0%E5%BA%A6%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E8%AE%A9%E6%96%B0%E7%89%88%E6%9C%AC%E5%85%88%E8%A2%AB1%EF%BC%85%E7%9A%84%E7%94%A8%E6%88%B7%E9%AA%8C%E8%AF%81/index.html">
+<meta property="og:site_name" content="ScofieldYu">
+<meta property="og:description" content="“测试全过了为什么线上还炸？”——因为测试环境验不出真实流量 × 真实用户 × 真实规模的交叉问题。灰度（金丝雀）的本质：把&quot;全量发布&quot;拆成&quot;逐级放大&quot;，每一级用真实用户当验证者，出了问题影响面可控。这篇讲测试团队在灰度链路里的职责——不是…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta property="article:published_time" content="2025-07-22T11:50:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T10:06:28.825Z">
+<meta property="article:author" content="俞元">
+<meta property="article:tag" content="发布">
+<meta property="article:tag" content="灰度">
+<meta property="article:tag" content="监控">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
+<meta name="description" content="“测试全过了为什么线上还炸？”——因为测试环境验不出真实流量 × 真实用户 × 真实规模的交叉问题。灰度（金丝雀）的本质：把&#34;全量发布&#34;拆成&#34;逐级放大&#34;，每一级用真实用户当验证者，出了问题影响面可控。这篇讲测试团队在灰度链路里的职责——不是…">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://scofieldsu.github.io/2025/07/22/%E7%81%B0%E5%BA%A6%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E8%AE%A9%E6%96%B0%E7%89%88%E6%9C%AC%E5%85%88%E8%A2%AB1%EF%BC%85%E7%9A%84%E7%94%A8%E6%88%B7%E9%AA%8C%E8%AF%81/">
+<link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
+<link rel="icon" href="/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/css/main.css">
+
+<meta name="generator" content="Hexo 6.0.0"></head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">ScofieldYu</a>
+    <nav aria-label="主菜单">
+      
+      
+      <a href="/" class="on">文章</a>
+      
+      <a href="/archives/">归档</a>
+      
+      <a href="/categories/">分类</a>
+      
+      <a href="/repository/">项目</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
+    <div class="tools">
+      <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<div class="article-grid has-toc">
+  <article class="article">
+    <header>
+      <h1>灰度测试实战：让新版本先被 1% 的用户验证</h1>
+      <div class="info">
+        <time datetime="2025-07-22T11:50:00.000Z">2025-07-22</time>
+        <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+        <span>1.9k 字，约 6 分钟</span>
+      </div>
+    </header>
+    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%81%B0%E5%BA%A6%E7%9A%84%E4%B8%89%E7%BA%A7%E9%97%B8%E9%97%A8%E6%94%BE%E5%A4%A7%E4%B8%8D%E6%98%AF%E7%9B%AE%E7%9A%84%E9%AA%8C%E8%AF%81%E6%89%8D%E6%98%AF"><span class="toc-text"> 一、灰度的三级闸门：放大不是目的，验证才是</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%81%B0%E5%BA%A6%E6%9C%9F%E7%9A%84%E6%B5%8B%E8%AF%95%E5%8A%A8%E4%BD%9C%E6%8C%89%E7%BA%A7"><span class="toc-text"> 二、灰度期的测试动作（按级）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%87%91%E4%B8%9D%E9%9B%801~4-%E5%B0%8F%E6%97%B6%E6%9C%BA%E5%99%A8%E9%AA%8C%E6%9C%BA%E5%99%A8"><span class="toc-text"> 1% 金丝雀（1~4 小时）：机器验机器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-%E7%81%B0%E5%BA%A64~24-%E5%B0%8F%E6%97%B6%E7%9C%9F%E5%AE%9E%E7%94%A8%E6%88%B7%E8%BF%9B%E5%9C%BA"><span class="toc-text"> 10% 灰度（4~24 小时）：真实用户进场</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#50-100%E4%BB%8E%E6%AD%A3%E7%A1%AE%E6%80%A7%E5%88%B0%E5%AE%B9%E9%87%8F"><span class="toc-text"> 50% → 100%：从&quot;正确性&quot;到&quot;容量&quot;</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%81%B0%E5%BA%A6%E5%88%A4%E6%8D%AE%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E6%8C%87%E6%A0%87%E5%AF%B9%E6%AF%94%E4%B8%8D%E8%83%BD%E9%9D%A0%E4%BA%BA%E8%82%89%E5%88%B7%E5%A4%A7%E7%9B%98"><span class="toc-text"> 三、灰度判据的自动化：指标对比不能靠人肉刷大盘</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%81%B0%E5%BA%A6%E4%BA%8B%E6%95%85%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%B8%E5%9E%8B%E5%BD%A2%E6%80%81%E5%92%8C%E5%AF%B9%E5%BA%94%E9%98%B2%E7%BA%BF"><span class="toc-text"> 四、灰度事故的三种典型形态（和对应防线）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%92%8C%E6%B5%8B%E8%AF%95%E4%BD%93%E7%B3%BB%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-text"> 五、和测试体系的关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
+    <div class="prose"><p>“测试全过了为什么线上还炸？”——因为测试环境验不出<strong>真实流量 × 真实用户 × 真实规模</strong>的交叉问题。灰度（金丝雀）的本质：<strong>把&quot;全量发布&quot;拆成&quot;逐级放大&quot;，每一级用真实用户当验证者，出了问题影响面可控</strong>。这篇讲测试团队在灰度链路里的职责——不是&quot;发布完就下班&quot;，而是&quot;每一级放大前都要过一道闸&quot;。</p>
+<h2 id="一-灰度的三级闸门放大不是目的验证才是"><a class="markdownIt-Anchor" href="#一-灰度的三级闸门放大不是目的验证才是"></a> 一、灰度的三级闸门：放大不是目的，验证才是</h2>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐</span><br><span class="line">│ 1% 金丝雀 │ →  │ 10% 灰度  │ →  │ 50%      │ →  │ 100% 全量 │</span><br><span class="line">│ (1-4h)   │    │ (4-24h)  │    │ (24h)    │    │          │</span><br><span class="line">└──────────┘    └──────────┘    └──────────┘    └──────────┘</span><br><span class="line">     │               │               │</span><br><span class="line">  闸1:冒烟+核心指标   闸2:核心+业务指标  闸3:全指标+容量确认</span><br><span class="line">  任一指标越界 → 自动回滚，不许&quot;再观察观察&quot;</span><br></pre></td></tr></table></figure>
+<p><strong>每一级闸门的判据必须提前写死</strong>（灰度计划的一部分），而不是发布时凭感觉：“P99 涨了 30% 要不要等？”——没有预设判据的灰度 = 没有灰度。</p>
+<h2 id="二-灰度期的测试动作按级"><a class="markdownIt-Anchor" href="#二-灰度期的测试动作按级"></a> 二、灰度期的测试动作（按级）</h2>
+<h3 id="1-金丝雀1~4-小时机器验机器"><a class="markdownIt-Anchor" href="#1-金丝雀1~4-小时机器验机器"></a> 1% 金丝雀（1~4 小时）：机器验机器</h3>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">测试侧动作：</span><br><span class="line">1. 冒烟套件自动跑（金丝雀实例上）：核心 20 用例，10 分钟内</span><br><span class="line">2. 流量染色验证：确认&quot;进来的 1% 流量真的全走了新版本&quot;</span><br><span class="line">   （灰度失效 = 测了个寂寞——分流配置错误是最常见的灰度事故）</span><br><span class="line">3. 指标对比启动：金丝雀组 vs 对照组（未放量的 99%）同屏对比</span><br><span class="line">   对比维度（提前声明）：</span><br><span class="line">   - 功能：核心链路成功率（登录/下单/支付）</span><br><span class="line">   - 性能：P50/P99 延迟、错误率</span><br><span class="line">   - 资源：CPU/内存/GC（新版本可能更&quot;吃&quot;）</span><br><span class="line">   - 业务：转化率（支付按钮点击率——性能没坏但体验坏了，只有业务指标能抓）</span><br></pre></td></tr></table></figure>
+<p><strong>流量染色验证是最容易被跳过、又最致命的一步</strong>：分流规则写错（按 IP 分但网关做了负载均衡），金丝雀组实际混了旧版本流量，指标对比全是噪音，&quot;灰度通过&quot;是假象。</p>
+<h3 id="10-灰度4~24-小时真实用户进场"><a class="markdownIt-Anchor" href="#10-灰度4~24-小时真实用户进场"></a> 10% 灰度（4~24 小时）：真实用户进场</h3>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">测试侧动作：</span><br><span class="line">1. 工单/舆情监听：灰度用户反馈自动打标（&quot;灰度用户&quot;标签进客服系统）</span><br><span class="line">   - 关键词告警：&quot;打不开/白屏/扣了钱没单/闪退&quot;</span><br><span class="line">   - 灰度组投诉率 vs 对照组投诉率（同口径对比）</span><br><span class="line">2. 缺陷快速通道：灰度期缺陷自动打 P0/P1 标签（线上真实用户 = 最高优先级）</span><br><span class="line">3. 长尾场景补测：</span><br><span class="line">   - 1% 流量覆盖不到的路径（低频功能）→ 在 staging 用全量流量模型补跑</span><br><span class="line">   - 弱网/低端机：灰度组的机型分布里低端机占比 × 错误率（低端机问题</span><br><span class="line">     在 1% 阶段样本太少看不出，10% 阶段要单独看这个切片）</span><br><span class="line">4. 数据一致性巡检：</span><br><span class="line">   - 新旧版本双写/迁移场景：灰度用户的数据在新旧版本间读一致吗？</span><br><span class="line">   - 这是&quot;灰度特有&quot;的检查——全量发布没有&quot;新旧并存&quot;，灰度有</span><br></pre></td></tr></table></figure>
+<p><strong>灰度期最容易漏的是&quot;数据一致性&quot;</strong>：存储结构变了、缓存 key 变了，旧版本用户和新版本用户读同一份数据——10% 阶段新旧版本真实并存，是发现数据层问题的唯一窗口。</p>
+<h3 id="50-100从正确性到容量"><a class="markdownIt-Anchor" href="#50-100从正确性到容量"></a> 50% → 100%：从&quot;正确性&quot;到&quot;容量&quot;</h3>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">50% 放大前：</span><br><span class="line">1. 容量确认：新版本单实例容量 ≥ 旧版本？（压测报告 vs 灰度期真实负载）</span><br><span class="line">   灰度期 10% 流量下 P99 正常，50% 流量下可能撞限流/连接池</span><br><span class="line">2. 全量回滚预案确认：</span><br><span class="line">   - 回滚时长（&quot;10 分钟回滚&quot;是目标，实际演练过吗？）</span><br><span class="line">   - 回滚后数据怎么办？（新版本写入的数据旧版本读得了吗？——数据回滚兼容）</span><br><span class="line">3. 全指标复核：10% 阶段的 7 天趋势，不是最后一天的快照</span><br></pre></td></tr></table></figure>
+<p><strong>&quot;回滚预案演练&quot;是灰度制度的灵魂</strong>——灰度的安全垫是&quot;能退&quot;，但&quot;能退&quot;必须是演练过的，不是 PPT 里画的。回滚预案三问：多快？数据兼容吗？回滚后流量怎么切回来？</p>
+<h2 id="三-灰度判据的自动化指标对比不能靠人肉刷大盘"><a class="markdownIt-Anchor" href="#三-灰度判据的自动化指标对比不能靠人肉刷大盘"></a> 三、灰度判据的自动化：指标对比不能靠人肉刷大盘</h2>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="comment"># canary/gates/gate-1.yaml（金丝雀闸）</span></span><br><span class="line"><span class="attr">window:</span> <span class="string">4h</span></span><br><span class="line"><span class="attr">compare:</span> <span class="string">canary_group</span> <span class="string">vs</span> <span class="string">control_group</span></span><br><span class="line"><span class="attr">rules:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">metric:</span> <span class="string">core_flow_success_rate</span></span><br><span class="line">    <span class="attr">threshold:</span> <span class="string">&quot;canary &lt; control × 0.99&quot;</span>     <span class="comment"># 比对照组低 1% 以上</span></span><br><span class="line">    <span class="attr">action:</span> <span class="string">auto_rollback</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">metric:</span> <span class="string">p99_latency</span></span><br><span class="line">    <span class="attr">threshold:</span> <span class="string">&quot;canary &gt; control × 1.3&quot;</span></span><br><span class="line">    <span class="attr">action:</span> <span class="string">auto_rollback</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">metric:</span> <span class="string">error_rate</span></span><br><span class="line">    <span class="attr">threshold:</span> <span class="string">&quot;canary &gt; 1%&quot;</span></span><br><span class="line">    <span class="attr">action:</span> <span class="string">auto_rollback</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">metric:</span> <span class="string">payment_conversion</span></span><br><span class="line">    <span class="attr">threshold:</span> <span class="string">&quot;canary &lt; control × 0.98&quot;</span>     <span class="comment"># 业务指标容忍度更严</span></span><br><span class="line">    <span class="attr">action:</span> <span class="string">pause_and_alert</span>                   <span class="comment"># 业务指标异常先暂停不自动回滚（可能是流量结构差异）</span></span><br><span class="line"><span class="attr">sample_guard:</span>                                  <span class="comment"># 样本量保护</span></span><br><span class="line">  <span class="attr">min_requests_per_group:</span> <span class="number">1000</span>                <span class="comment"># 样本不够不出结论（1% 流量低频功能样本少）</span></span><br><span class="line">  <span class="attr">insufficient:</span> <span class="string">extend_window</span>                 <span class="comment"># 样本不足 → 延长窗口而不是&quot;没看到问题=通过&quot;</span></span><br></pre></td></tr></table></figure>
+<p><strong>两个自动化要点</strong>：</p>
+<ol>
+<li><strong>对照组对比，不是绝对阈值</strong>：&quot;P99 &lt; 500ms&quot;是绝对判据，&quot;金丝雀 P99 &gt; 对照组 × 1.3&quot;是相对判据——后者排除大盘共性问题（如全量都在涨的午高峰），<strong>灰度期的信号全在&quot;差异&quot;里</strong>；</li>
+<li><strong>样本量保护</strong>：1% 流量下低频功能（如&quot;退款&quot;）一天可能只有 30 个请求，30 个样本出不了任何统计结论——<strong>样本不足必须延长窗口，“没看到异常&quot;不等于&quot;没有异常”</strong>。</li>
+</ol>
+<h2 id="四-灰度事故的三种典型形态和对应防线"><a class="markdownIt-Anchor" href="#四-灰度事故的三种典型形态和对应防线"></a> 四、灰度事故的三种典型形态（和对应防线）</h2>
+<table>
+<thead>
+<tr>
+<th>事故形态</th>
+<th>案例</th>
+<th>防线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分流失效</td>
+<td>分流规则错误，金丝雀组混旧版本流量，&quot;灰度通过&quot;是假象，全量后爆炸</td>
+<td>流量染色验证（1% 阶段强制项）</td>
+</tr>
+<tr>
+<td>小样本误判</td>
+<td>低频功能 1% 阶段无样本，&quot;没看到问题&quot;放大，全量后高频暴露</td>
+<td>样本量保护 + 低频路径 staging 补测</td>
+</tr>
+<tr>
+<td>回滚不兼容</td>
+<td>新版本数据旧版本读不了，回滚后故障扩大</td>
+<td>数据回滚兼容检查 + 回滚预案演练</td>
+</tr>
+</tbody>
+</table>
+<h2 id="五-和测试体系的关系"><a class="markdownIt-Anchor" href="#五-和测试体系的关系"></a> 五、和测试体系的关系</h2>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">灰度不是&quot;另一个测试阶段&quot;，是测试体系的&quot;最后一层验证 + 第一层生产监控&quot;：</span><br><span class="line">- 用例资产：灰度期的冒烟套件 = @critical 用例集（复用）</span><br><span class="line">- 数据工厂：灰度用户的数据准备（1% 白名单用户）</span><br><span class="line">- 监控/报告：灰度指标对比 = 实时&quot;报告&quot;，判据 = 发版门禁</span><br><span class="line">- 缺陷管理：灰度缺陷自动最高优先级，复盘进&quot;缺陷归因&quot;</span><br><span class="line">- 度量：灰度拦截率（灰度期发现问题 / 全部上线问题）——</span><br><span class="line">  这个指标衡量&quot;灰度制度本身值不值&quot;，长期趋近 0 说明前面的闸门已经足够好（好事）</span><br></pre></td></tr></table></figure>
+<h2 id="六-小结"><a class="markdownIt-Anchor" href="#六-小结"></a> 六、小结</h2>
+<p>灰度测试的五个支柱：<strong>三级闸门 + 预设判据</strong>（放大前过闸，判据提前写死）、<strong>流量染色验证</strong>（灰度失效 = 测了个寂寞）、<strong>对照组相对判据</strong>（信号在差异里）、<strong>样本量保护</strong>（没看到 ≠ 没有）、<strong>回滚预案演练</strong>（安全垫必须是演练过的）。测试团队在灰度期的角色从&quot;验证者&quot;变成&quot;守门人&quot;——<strong>每一次放大都是一次发布决策，决策的依据是提前写好的判据，不是最后一眼大盘</strong>。</p>
+</div>
+    <footer>
+      <p class="tags"><a href="/tags/%E5%8F%91%E5%B8%83/">#发布</a><a href="/tags/%E7%81%B0%E5%BA%A6/">#灰度</a><a href="/tags/%E7%9B%91%E6%8E%A7/">#监控</a></p>
+      
+      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+      </details>
+      
+      <nav class="prev-next" aria-label="前后文章">
+        <a rel="next" href="/2025/05/15/%E6%8E%A5%E5%8F%A3%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BB%8E%E8%B7%91%E8%84%9A%E6%9C%AC%E5%88%B0%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7/"><small>新一篇</small>接口自动化平台设计：从&#34;跑脚本&#34;到&#34;用例资产&#34;</a>
+        <a rel="prev" href="/2025/08/10/Python%E5%BC%82%E6%AD%A5%E5%B9%B6%E5%8F%91%E5%9C%A8%E6%B5%8B%E8%AF%95%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E9%87%8C%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95/"><small>旧一篇</small>Python 异步并发在测试基础设施里的正确用法</a>
+      </nav>
+      
+      <section id="comments">
+        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/07/22/%E7%81%B0%E5%BA%A6%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E8%AE%A9%E6%96%B0%E7%89%88%E6%9C%AC%E5%85%88%E8%A2%AB1%EF%BC%85%E7%9A%84%E7%94%A8%E6%88%B7%E9%AA%8C%E8%AF%81/" data-id="灰度测试实战：让新版本先被1％的用户验证">显示评论（Disqus，需要能访问国外网络）</button>
+        <div id="disqus_thread"></div>
+      </section>
+      
+    </footer>
+  </article>
+  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%81%B0%E5%BA%A6%E7%9A%84%E4%B8%89%E7%BA%A7%E9%97%B8%E9%97%A8%E6%94%BE%E5%A4%A7%E4%B8%8D%E6%98%AF%E7%9B%AE%E7%9A%84%E9%AA%8C%E8%AF%81%E6%89%8D%E6%98%AF"><span class="toc-text"> 一、灰度的三级闸门：放大不是目的，验证才是</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%81%B0%E5%BA%A6%E6%9C%9F%E7%9A%84%E6%B5%8B%E8%AF%95%E5%8A%A8%E4%BD%9C%E6%8C%89%E7%BA%A7"><span class="toc-text"> 二、灰度期的测试动作（按级）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%87%91%E4%B8%9D%E9%9B%801~4-%E5%B0%8F%E6%97%B6%E6%9C%BA%E5%99%A8%E9%AA%8C%E6%9C%BA%E5%99%A8"><span class="toc-text"> 1% 金丝雀（1~4 小时）：机器验机器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-%E7%81%B0%E5%BA%A64~24-%E5%B0%8F%E6%97%B6%E7%9C%9F%E5%AE%9E%E7%94%A8%E6%88%B7%E8%BF%9B%E5%9C%BA"><span class="toc-text"> 10% 灰度（4~24 小时）：真实用户进场</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#50-100%E4%BB%8E%E6%AD%A3%E7%A1%AE%E6%80%A7%E5%88%B0%E5%AE%B9%E9%87%8F"><span class="toc-text"> 50% → 100%：从&quot;正确性&quot;到&quot;容量&quot;</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%81%B0%E5%BA%A6%E5%88%A4%E6%8D%AE%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E6%8C%87%E6%A0%87%E5%AF%B9%E6%AF%94%E4%B8%8D%E8%83%BD%E9%9D%A0%E4%BA%BA%E8%82%89%E5%88%B7%E5%A4%A7%E7%9B%98"><span class="toc-text"> 三、灰度判据的自动化：指标对比不能靠人肉刷大盘</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%81%B0%E5%BA%A6%E4%BA%8B%E6%95%85%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%B8%E5%9E%8B%E5%BD%A2%E6%80%81%E5%92%8C%E5%AF%B9%E5%BA%94%E9%98%B2%E7%BA%BF"><span class="toc-text"> 四、灰度事故的三种典型形态（和对应防线）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%92%8C%E6%B5%8B%E8%AF%95%E4%BD%93%E7%B3%BB%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-text"> 五、和测试体系的关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <p>&copy; 2015–2026 俞元 · 高筑墙，广积粮，缓称王</p>
+  <p><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">文章采用 CC BY 4.0</a></p>
+</footer>
+
+<dialog id="search" aria-label="搜索文章">
+  <form method="dialog">
+    <input type="search" placeholder="搜标题和正文" autocomplete="off" aria-label="关键词">
+    <button aria-label="关闭">关闭</button>
+  </form>
+  <ul></ul>
+</dialog>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>
