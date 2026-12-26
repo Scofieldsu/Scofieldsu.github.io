@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2024-02-18T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.984Z">
+<meta property="article:modified_time" content="2024-02-18T12:00:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="iOS">
 <meta property="article:tag" content="WebDriverAgent">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="Android 自动化做到 95% 稳定后，iOS 端拉胯在 70%——差距几乎全在 WebDriverAgent（WDA） 这一层。WDA 是 iOS 自动化的唯一通道（Apple 没有 Android 那种 ADB 的&#34;万能遥控器&#34;），…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2024/02/18/iOS%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9AWDA%E7%9A%84%E5%9D%91%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E8%A7%A3%E6%B3%95/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>iOS 自动化测试实战：WDA 的坑与稳定性解法</h1>
-      <div class="info">
-        <time datetime="2024-02-18T12:00:00.000Z">2024-02-18</time>
-        <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-        <span>1.3k 字，约 4 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E7%90%86%E8%A7%A3-wda-%E6%98%AF%E4%BB%80%E4%B9%88%E7%90%86%E8%A7%A3%E9%94%99%E4%BA%86%E5%90%8E%E9%9D%A2%E5%85%A8%E7%99%BD%E6%90%AD"><span class="toc-text"> 一、先理解 WDA 是什么（理解错了后面全白搭）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-wda-%E7%9A%84%E4%BA%94%E5%A4%A7%E5%9D%91%E4%B8%8E%E8%A7%A3%E6%B3%95"><span class="toc-text"> 二、WDA 的五大坑与解法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1wda-%E5%90%AF%E5%8A%A8%E6%85%A2%E5%86%B7%E5%90%AF%E5%8A%A8-30~60s"><span class="toc-text"> 坑 1：WDA 启动慢（冷启动 30~60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2wda-%E9%9A%8F%E6%9C%BA%E5%B4%A9%E6%BA%83%E6%97%A0%E5%93%8D%E5%BA%94"><span class="toc-text"> 坑 2：WDA 随机崩溃&#x2F;无响应</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%E5%85%83%E7%B4%A0%E6%89%BE%E4%B8%8D%E5%88%B0%E8%A7%86%E5%9B%BE%E6%A0%91%E5%BB%B6%E8%BF%9F"><span class="toc-text"> 坑 3：元素找不到（视图树延迟）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-4%E5%9D%90%E6%A0%87%E4%B8%8E%E5%A4%9A%E7%AA%97%E5%8F%A3alertkeyboardspringboard-%E9%80%9A%E7%9F%A5"><span class="toc-text"> 坑 4：坐标与多窗口（alert&#x2F;keyboard&#x2F;SpringBoard 通知）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-5%E7%9C%9F%E6%9C%BA%E8%B5%84%E6%BA%90%E4%B8%8E%E5%8F%91%E7%83%AD"><span class="toc-text"> 坑 5：真机资源与发热</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%94%A8%E4%BE%8B%E5%B1%82ios-%E9%80%82%E9%85%8D%E6%B8%85%E5%8D%95"><span class="toc-text"> 三、用例层：iOS 适配清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></details>
-    <div class="prose"><p>Android 自动化做到 95% 稳定后，iOS 端拉胯在 70%——差距几乎全在 <strong>WebDriverAgent（WDA）</strong> 这一层。WDA 是 iOS 自动化的唯一通道（Apple 没有 Android 那种 ADB 的&quot;万能遥控器&quot;），它的稳定性决定一切。这篇把 WDA 的坑和对应的稳定性解法系统整理一遍。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>iOS自动化测试实战：WDA的坑与稳定性解法.md</span></div><div class="win-body">
+      <header>
+        <h1>iOS 自动化测试实战：WDA 的坑与稳定性解法</h1>
+        <div class="info">
+          <time datetime="2024-02-18T12:00:00.000Z">2024-02-18</time>
+          <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
+          <span>1.3k 字，约 4 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E7%90%86%E8%A7%A3-wda-%E6%98%AF%E4%BB%80%E4%B9%88%E7%90%86%E8%A7%A3%E9%94%99%E4%BA%86%E5%90%8E%E9%9D%A2%E5%85%A8%E7%99%BD%E6%90%AD"><span class="toc-text"> 一、先理解 WDA 是什么（理解错了后面全白搭）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-wda-%E7%9A%84%E4%BA%94%E5%A4%A7%E5%9D%91%E4%B8%8E%E8%A7%A3%E6%B3%95"><span class="toc-text"> 二、WDA 的五大坑与解法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1wda-%E5%90%AF%E5%8A%A8%E6%85%A2%E5%86%B7%E5%90%AF%E5%8A%A8-30~60s"><span class="toc-text"> 坑 1：WDA 启动慢（冷启动 30~60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2wda-%E9%9A%8F%E6%9C%BA%E5%B4%A9%E6%BA%83%E6%97%A0%E5%93%8D%E5%BA%94"><span class="toc-text"> 坑 2：WDA 随机崩溃&#x2F;无响应</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%E5%85%83%E7%B4%A0%E6%89%BE%E4%B8%8D%E5%88%B0%E8%A7%86%E5%9B%BE%E6%A0%91%E5%BB%B6%E8%BF%9F"><span class="toc-text"> 坑 3：元素找不到（视图树延迟）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-4%E5%9D%90%E6%A0%87%E4%B8%8E%E5%A4%9A%E7%AA%97%E5%8F%A3alertkeyboardspringboard-%E9%80%9A%E7%9F%A5"><span class="toc-text"> 坑 4：坐标与多窗口（alert&#x2F;keyboard&#x2F;SpringBoard 通知）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-5%E7%9C%9F%E6%9C%BA%E8%B5%84%E6%BA%90%E4%B8%8E%E5%8F%91%E7%83%AD"><span class="toc-text"> 坑 5：真机资源与发热</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%94%A8%E4%BE%8B%E5%B1%82ios-%E9%80%82%E9%85%8D%E6%B8%85%E5%8D%95"><span class="toc-text"> 三、用例层：iOS 适配清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></details>
+      <div class="prose"><p>Android 自动化做到 95% 稳定后，iOS 端拉胯在 70%——差距几乎全在 <strong>WebDriverAgent（WDA）</strong> 这一层。WDA 是 iOS 自动化的唯一通道（Apple 没有 Android 那种 ADB 的&quot;万能遥控器&quot;），它的稳定性决定一切。这篇把 WDA 的坑和对应的稳定性解法系统整理一遍。</p>
 <h2 id="一-先理解-wda-是什么理解错了后面全白搭"><a class="markdownIt-Anchor" href="#一-先理解-wda-是什么理解错了后面全白搭"></a> 一、先理解 WDA 是什么（理解错了后面全白搭）</h2>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Appium / 脚本</span><br><span class="line">   │ (HTTP, port 8100)</span><br><span class="line">   ▼</span><br><span class="line">WebDriverAgent（XCUITest 工程，跑在设备上的测试 App）</span><br><span class="line">   │ (XCTest 私有接口)</span><br><span class="line">   ▼</span><br><span class="line">iOS 系统（UI 事件注入、视图树查询）</span><br></pre></td></tr></table></figure>
 <p>关键认知：</p>
@@ -141,26 +154,27 @@
 <h2 id="四-小结"><a class="markdownIt-Anchor" href="#四-小结"></a> 四、小结</h2>
 <p>iOS 自动化的稳定性 = <strong>WDA 保活池</strong>（启动 0s + 崩溃自动恢复阶梯）+ <strong>视图树静止等待</strong>（替代 sleep）+ <strong>窗口归位</strong>（alert/键盘/通知统一处理）+ <strong>设备节奏</strong>（冷却/限充/证书巡检）。WDA 是 iOS 自动化的&quot;地基&quot;，地基不稳，上层用例写得再漂亮也是 70% 稳定性——先把 WDA 当&quot;需要运维的服务&quot;来对待，而不是&quot;一个端口&quot;。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/iOS/">#iOS</a><a href="/tags/WebDriverAgent/">#WebDriverAgent</a><a href="/tags/XCUITest/">#XCUITest</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2023/12/20/%E5%88%86%E5%B8%83%E5%BC%8F%E6%B5%8B%E8%AF%95%E6%89%A7%E8%A1%8C%E6%9C%BA%EF%BC%9A%E8%AE%A9%E7%94%A8%E4%BE%8B%E8%B7%91%E5%9C%A8%E4%B8%80%E5%8F%B0%E6%9C%BA%E5%99%A8%E7%9A%8420%E5%80%8D%E8%A7%84%E6%A8%A1%E4%B8%8A/"><small>新一篇</small>分布式测试执行机：让用例跑在一台机器的 20 倍规模上</a>
-        <a rel="prev" href="/2024/03/08/%E8%B7%A8%E5%B9%B3%E5%8F%B0%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E7%9A%84%E7%BB%9F%E4%B8%80%E7%AD%96%E7%95%A5%EF%BC%9A%E4%BB%8EApp%E5%88%B0PC%E5%88%B0Web/"><small>旧一篇</small>跨平台元素定位的统一策略：从 App 到 PC 到 Web</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2024/02/18/iOS%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9AWDA%E7%9A%84%E5%9D%91%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E8%A7%A3%E6%B3%95/" data-id="iOS自动化测试实战：WDA的坑与稳定性解法">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E7%90%86%E8%A7%A3-wda-%E6%98%AF%E4%BB%80%E4%B9%88%E7%90%86%E8%A7%A3%E9%94%99%E4%BA%86%E5%90%8E%E9%9D%A2%E5%85%A8%E7%99%BD%E6%90%AD"><span class="toc-text"> 一、先理解 WDA 是什么（理解错了后面全白搭）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-wda-%E7%9A%84%E4%BA%94%E5%A4%A7%E5%9D%91%E4%B8%8E%E8%A7%A3%E6%B3%95"><span class="toc-text"> 二、WDA 的五大坑与解法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1wda-%E5%90%AF%E5%8A%A8%E6%85%A2%E5%86%B7%E5%90%AF%E5%8A%A8-30~60s"><span class="toc-text"> 坑 1：WDA 启动慢（冷启动 30~60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2wda-%E9%9A%8F%E6%9C%BA%E5%B4%A9%E6%BA%83%E6%97%A0%E5%93%8D%E5%BA%94"><span class="toc-text"> 坑 2：WDA 随机崩溃&#x2F;无响应</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%E5%85%83%E7%B4%A0%E6%89%BE%E4%B8%8D%E5%88%B0%E8%A7%86%E5%9B%BE%E6%A0%91%E5%BB%B6%E8%BF%9F"><span class="toc-text"> 坑 3：元素找不到（视图树延迟）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-4%E5%9D%90%E6%A0%87%E4%B8%8E%E5%A4%9A%E7%AA%97%E5%8F%A3alertkeyboardspringboard-%E9%80%9A%E7%9F%A5"><span class="toc-text"> 坑 4：坐标与多窗口（alert&#x2F;keyboard&#x2F;SpringBoard 通知）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-5%E7%9C%9F%E6%9C%BA%E8%B5%84%E6%BA%90%E4%B8%8E%E5%8F%91%E7%83%AD"><span class="toc-text"> 坑 5：真机资源与发热</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%94%A8%E4%BE%8B%E5%B1%82ios-%E9%80%82%E9%85%8D%E6%B8%85%E5%8D%95"><span class="toc-text"> 三、用例层：iOS 适配清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/iOS/">#iOS</a><a href="/tags/WebDriverAgent/">#WebDriverAgent</a><a href="/tags/XCUITest/">#XCUITest</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2023/12/20/%E5%88%86%E5%B8%83%E5%BC%8F%E6%B5%8B%E8%AF%95%E6%89%A7%E8%A1%8C%E6%9C%BA%EF%BC%9A%E8%AE%A9%E7%94%A8%E4%BE%8B%E8%B7%91%E5%9C%A8%E4%B8%80%E5%8F%B0%E6%9C%BA%E5%99%A8%E7%9A%8420%E5%80%8D%E8%A7%84%E6%A8%A1%E4%B8%8A/"><small>新一篇</small>分布式测试执行机：让用例跑在一台机器的 20 倍规模上</a>
+      <a rel="prev" href="/2024/03/08/%E8%B7%A8%E5%B9%B3%E5%8F%B0%E5%85%83%E7%B4%A0%E5%AE%9A%E4%BD%8D%E7%9A%84%E7%BB%9F%E4%B8%80%E7%AD%96%E7%95%A5%EF%BC%9A%E4%BB%8EApp%E5%88%B0PC%E5%88%B0Web/"><small>旧一篇</small>跨平台元素定位的统一策略：从 App 到 PC 到 Web</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2024/02/18/iOS%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9AWDA%E7%9A%84%E5%9D%91%E4%B8%8E%E7%A8%B3%E5%AE%9A%E6%80%A7%E8%A7%A3%E6%B3%95/" data-id="iOS自动化测试实战：WDA的坑与稳定性解法">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E7%90%86%E8%A7%A3-wda-%E6%98%AF%E4%BB%80%E4%B9%88%E7%90%86%E8%A7%A3%E9%94%99%E4%BA%86%E5%90%8E%E9%9D%A2%E5%85%A8%E7%99%BD%E6%90%AD"><span class="toc-text"> 一、先理解 WDA 是什么（理解错了后面全白搭）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-wda-%E7%9A%84%E4%BA%94%E5%A4%A7%E5%9D%91%E4%B8%8E%E8%A7%A3%E6%B3%95"><span class="toc-text"> 二、WDA 的五大坑与解法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1wda-%E5%90%AF%E5%8A%A8%E6%85%A2%E5%86%B7%E5%90%AF%E5%8A%A8-30~60s"><span class="toc-text"> 坑 1：WDA 启动慢（冷启动 30~60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2wda-%E9%9A%8F%E6%9C%BA%E5%B4%A9%E6%BA%83%E6%97%A0%E5%93%8D%E5%BA%94"><span class="toc-text"> 坑 2：WDA 随机崩溃&#x2F;无响应</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%E5%85%83%E7%B4%A0%E6%89%BE%E4%B8%8D%E5%88%B0%E8%A7%86%E5%9B%BE%E6%A0%91%E5%BB%B6%E8%BF%9F"><span class="toc-text"> 坑 3：元素找不到（视图树延迟）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-4%E5%9D%90%E6%A0%87%E4%B8%8E%E5%A4%9A%E7%AA%97%E5%8F%A3alertkeyboardspringboard-%E9%80%9A%E7%9F%A5"><span class="toc-text"> 坑 4：坐标与多窗口（alert&#x2F;keyboard&#x2F;SpringBoard 通知）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-5%E7%9C%9F%E6%9C%BA%E8%B5%84%E6%BA%90%E4%B8%8E%E5%8F%91%E7%83%AD"><span class="toc-text"> 坑 5：真机资源与发热</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%94%A8%E4%BE%8B%E5%B1%82ios-%E9%80%82%E9%85%8D%E6%B8%85%E5%8D%95"><span class="toc-text"> 三、用例层：iOS 适配清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

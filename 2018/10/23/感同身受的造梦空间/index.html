@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,22 +14,22 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2018-10-22T16:01:40.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.985Z">
+<meta property="article:modified_time" content="2018-10-22T16:01:40.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="AI Agent, 评测, 测试开发, 自动化测试">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="把所有的懒于写作都归咎于那件事 --《我最好的朋友死了》。对曾经的我来说，写作是一件让我快乐的事情，不同于现在记笔记的快乐，笔记在于记录，写作在于创作。从某种意义上来说，写作也属于记录，记录你的思想和属于你的那一瞬间的灵感。大学的时候写过几…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2018/10/23/%E6%84%9F%E5%90%8C%E8%BA%AB%E5%8F%97%E7%9A%84%E9%80%A0%E6%A2%A6%E7%A9%BA%E9%97%B4/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -50,46 +50,60 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid">
-  <article class="article">
-    <header>
-      <h1>感同身受的造梦空间</h1>
-      <div class="info">
-        <time datetime="2018-10-22T16:01:40.000Z">2018-10-23</time>
-        <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-        <span>834 字，约 2 分钟</span>
-      </div>
-    </header>
-    
-    <div class="prose"><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line">把所有的懒于写作都归咎于那件事 --《我最好的朋友死了》。</span><br><span class="line"></span><br><span class="line">对曾经的我来说，写作是一件让我快乐的事情，不同于现在记笔记的快乐，</span><br><span class="line">笔记在于记录，写作在于创作。</span><br><span class="line">从某种意义上来说，写作也属于记录，记录你的思想和属于你的那一瞬间的灵感。</span><br><span class="line"></span><br><span class="line">大学的时候写过几万字的流水账随笔，那时很迷畅销文学读物，</span><br><span class="line">比如光线传媒刘同的《你的孤独虽败犹荣》，《谁的青春不迷茫》。</span><br><span class="line">那时候觉得他写的很多话都戳中我心里的相同的感受。</span><br><span class="line">也是从他书中了解到一本书的几十万字是从他长年累月的几百万字的写作中挑选出来的。</span><br><span class="line"></span><br><span class="line">我不写了，因为纠结和愤怒。</span><br><span class="line">我看辩论赛会觉得双方都对，自己说出的话会经常被自己从另一个方面切入的观点反驳，</span><br><span class="line">该如何把一些想表述的观点说清楚呢。</span><br><span class="line">显然能力不够的我连把一个观点阐述清楚都不能，索性不写。</span><br><span class="line">因为“最好的朋友死了”，我带着一种天然的愤怒，</span><br><span class="line">在看待一些事情时，已经先入为主的有了想法，</span><br><span class="line">有失公正，也索性不写，甚至不要发表任何观点，自带反驳自己的这种被动技能，</span><br><span class="line">再加上愤怒的不公正，会无限循环下去。</span><br><span class="line">一但发表不公正的观点，就会被自己抓到把柄进行反驳自己。</span><br><span class="line"></span><br><span class="line">只是不写而已，但火花还是会时不时的冒出来。该如何保存呢？文字有时是乏力的。</span><br><span class="line">虽然有时你听到一句歌词而感动，因为它写出了你的感受；</span><br><span class="line">有时候看一本小说而开心，因为它带给你前所未有的震撼的体验。</span><br><span class="line">但有时你也会因为与人沟通不合而头疼。</span><br><span class="line">每个人都有自己的沟通频率，但日常生活中的沟通不需要完全匹配。</span><br><span class="line">知己则是频率完全匹配的人。</span><br><span class="line"></span><br><span class="line">但我仍然觉得不够。我很贪婪，我希望有一种造梦的技能。</span><br><span class="line">我用这种技能生产一个个的梦，是我的不同感受。</span><br><span class="line">再让接受者直接身临其境的体验梦中的情景，亲身经历，感同身受。</span><br><span class="line">这不同于所谓的“意识交流”，如果意识交流真的普遍存在的话。</span><br><span class="line">这似乎比意识交流低级一点，</span><br><span class="line">需要一个中间产物（你用自身感受造出的梦）来传递，但能够完全保真。</span><br><span class="line"></span><br><span class="line">如果真有感同身受的造梦能力，是不是可以少一些沟通障碍，</span><br><span class="line">对于频率不匹配的人，你要清楚的描述一个东西，一个想法，立刻造一个梦给他。</span><br><span class="line">又或是洗澡时迸发出来的一个灵感，不用纸笔文字记录，造一个梦保存。</span><br><span class="line">这样你在看自己曾经的日记时就不会觉得幼稚了，因为日记只是文字记录，</span><br><span class="line">但如果当时保存了一个梦，你再次回顾时，是以那个年龄和经历去感同身受的。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<div class="wrap reading">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>感同身受的造梦空间.md</span></div><div class="win-body">
+      <header>
+        <h1>感同身受的造梦空间</h1>
+        <div class="info">
+          <time datetime="2018-10-22T16:01:40.000Z">2018-10-23</time>
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+          <span>834 字，约 2 分钟</span>
+        </div>
+      </header>
+      
+      <div class="prose"><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line">把所有的懒于写作都归咎于那件事 --《我最好的朋友死了》。</span><br><span class="line"></span><br><span class="line">对曾经的我来说，写作是一件让我快乐的事情，不同于现在记笔记的快乐，</span><br><span class="line">笔记在于记录，写作在于创作。</span><br><span class="line">从某种意义上来说，写作也属于记录，记录你的思想和属于你的那一瞬间的灵感。</span><br><span class="line"></span><br><span class="line">大学的时候写过几万字的流水账随笔，那时很迷畅销文学读物，</span><br><span class="line">比如光线传媒刘同的《你的孤独虽败犹荣》，《谁的青春不迷茫》。</span><br><span class="line">那时候觉得他写的很多话都戳中我心里的相同的感受。</span><br><span class="line">也是从他书中了解到一本书的几十万字是从他长年累月的几百万字的写作中挑选出来的。</span><br><span class="line"></span><br><span class="line">我不写了，因为纠结和愤怒。</span><br><span class="line">我看辩论赛会觉得双方都对，自己说出的话会经常被自己从另一个方面切入的观点反驳，</span><br><span class="line">该如何把一些想表述的观点说清楚呢。</span><br><span class="line">显然能力不够的我连把一个观点阐述清楚都不能，索性不写。</span><br><span class="line">因为“最好的朋友死了”，我带着一种天然的愤怒，</span><br><span class="line">在看待一些事情时，已经先入为主的有了想法，</span><br><span class="line">有失公正，也索性不写，甚至不要发表任何观点，自带反驳自己的这种被动技能，</span><br><span class="line">再加上愤怒的不公正，会无限循环下去。</span><br><span class="line">一但发表不公正的观点，就会被自己抓到把柄进行反驳自己。</span><br><span class="line"></span><br><span class="line">只是不写而已，但火花还是会时不时的冒出来。该如何保存呢？文字有时是乏力的。</span><br><span class="line">虽然有时你听到一句歌词而感动，因为它写出了你的感受；</span><br><span class="line">有时候看一本小说而开心，因为它带给你前所未有的震撼的体验。</span><br><span class="line">但有时你也会因为与人沟通不合而头疼。</span><br><span class="line">每个人都有自己的沟通频率，但日常生活中的沟通不需要完全匹配。</span><br><span class="line">知己则是频率完全匹配的人。</span><br><span class="line"></span><br><span class="line">但我仍然觉得不够。我很贪婪，我希望有一种造梦的技能。</span><br><span class="line">我用这种技能生产一个个的梦，是我的不同感受。</span><br><span class="line">再让接受者直接身临其境的体验梦中的情景，亲身经历，感同身受。</span><br><span class="line">这不同于所谓的“意识交流”，如果意识交流真的普遍存在的话。</span><br><span class="line">这似乎比意识交流低级一点，</span><br><span class="line">需要一个中间产物（你用自身感受造出的梦）来传递，但能够完全保真。</span><br><span class="line"></span><br><span class="line">如果真有感同身受的造梦能力，是不是可以少一些沟通障碍，</span><br><span class="line">对于频率不匹配的人，你要清楚的描述一个东西，一个想法，立刻造一个梦给他。</span><br><span class="line">又或是洗澡时迸发出来的一个灵感，不用纸笔文字记录，造一个梦保存。</span><br><span class="line">这样你在看自己曾经的日记时就不会觉得幼稚了，因为日记只是文字记录，</span><br><span class="line">但如果当时保存了一个梦，你再次回顾时，是以那个年龄和经历去感同身受的。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
 </div>
-    <footer>
-      
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2018/10/20/%E5%85%B3%E4%BA%8E%E5%AD%97%E8%8A%82%E5%BA%8F%E7%9A%84%E5%A4%A7%E5%B0%8F%E7%AB%AF%E6%A8%A1%E5%BC%8F-%E5%AD%97%E8%8A%82%E4%B8%8E%E5%9F%BA%E7%A1%80%E7%B1%BB%E5%9E%8B%E7%9A%84%E8%BD%AC%E6%8D%A2/"><small>新一篇</small>字节序的大小端模式-字节与基础类型的转换</a>
-        <a rel="prev" href="/2018/11/01/%E5%85%B3%E4%BA%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3&%E5%93%A5%E5%BE%B7%E5%B7%B4%E8%B5%AB%E7%8C%9C%E6%83%B3&%E8%B4%A8%E6%95%B0%E7%9A%84%E7%A5%9E%E7%A7%98/"><small>旧一篇</small>关于黎曼猜想&amp;哥德巴赫猜想&amp;质数的神秘</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2018/10/23/%E6%84%9F%E5%90%8C%E8%BA%AB%E5%8F%97%E7%9A%84%E9%80%A0%E6%A2%A6%E7%A9%BA%E9%97%B4/" data-id="感同身受的造梦空间">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
+      <footer>
+        
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2018/10/20/%E5%85%B3%E4%BA%8E%E5%AD%97%E8%8A%82%E5%BA%8F%E7%9A%84%E5%A4%A7%E5%B0%8F%E7%AB%AF%E6%A8%A1%E5%BC%8F-%E5%AD%97%E8%8A%82%E4%B8%8E%E5%9F%BA%E7%A1%80%E7%B1%BB%E5%9E%8B%E7%9A%84%E8%BD%AC%E6%8D%A2/"><small>新一篇</small>字节序的大小端模式-字节与基础类型的转换</a>
+      <a rel="prev" href="/2018/11/01/%E5%85%B3%E4%BA%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3&%E5%93%A5%E5%BE%B7%E5%B7%B4%E8%B5%AB%E7%8C%9C%E6%83%B3&%E8%B4%A8%E6%95%B0%E7%9A%84%E7%A5%9E%E7%A7%98/"><small>旧一篇</small>关于黎曼猜想&amp;哥德巴赫猜想&amp;质数的神秘</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2018/10/23/%E6%84%9F%E5%90%8C%E8%BA%AB%E5%8F%97%E7%9A%84%E9%80%A0%E6%A2%A6%E7%A9%BA%E9%97%B4/" data-id="感同身受的造梦空间">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
   
 </div>
 

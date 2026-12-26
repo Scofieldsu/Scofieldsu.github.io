@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,24 +14,24 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2024-08-15T11:40:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.985Z">
+<meta property="article:modified_time" content="2024-08-15T11:40:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="pytest">
-<meta property="article:tag" content="度量">
 <meta property="article:tag" content="覆盖率">
+<meta property="article:tag" content="度量">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="&#34;覆盖率 85%“是测试报告里最常被引用、也最容易被滥用的数字。行数覆盖率 100% 的系统照样天天出事故——覆盖的是&#34;代码被执行&#34;，不是&#34;行为被验证&#34;。这篇讲覆盖率的三种形态、各自的正确用法，以及怎么从&#34;行数崇拜&#34;走到&#34;风险覆盖”。 一、…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2024/08/15/%E6%B5%8B%E8%AF%95%E8%A6%86%E7%9B%96%E7%8E%87%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF%EF%BC%9A%E4%BB%8E%E8%A1%8C%E6%95%B0%E5%B4%87%E6%8B%9C%E5%88%B0%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>测试覆盖率的正确姿势：从行数崇拜到风险覆盖</h1>
-      <div class="info">
-        <time datetime="2024-08-15T11:40:00.000Z">2024-08-15</time>
-        <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-        <span>1.7k 字，约 6 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E8%A1%8C%E6%95%B0%E8%A6%86%E7%9B%96%E7%8E%87%E5%BA%A6%E9%87%8F%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-text"> 一、先说清楚：行数覆盖率度量的是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E7%A7%8D%E8%A6%86%E7%9B%96%E7%8E%87%E5%90%84%E7%AE%A1%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 二、三种覆盖率，各管一件事</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BB%A3%E7%A0%81%E8%A6%86%E7%9B%96%E7%8E%87%E8%A1%8C%E6%95%B0%E5%88%86%E6%94%AF%E6%89%BE%E7%9B%B2%E5%8C%BA"><span class="toc-text"> 1. 代码覆盖率（行数&#x2F;分支）：找盲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%9C%80%E6%B1%82%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%85%A8%E4%BA%86%E6%B2%A1%E6%9C%89"><span class="toc-text"> 2. 需求覆盖率：测全了没有</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 3. 风险覆盖率：测得值不值</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%A9%E8%A6%86%E7%9B%96%E7%8E%87%E5%8F%AF%E7%94%A8%E7%9A%84%E5%B7%A5%E7%A8%8B%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 三、让覆盖率&quot;可用&quot;的工程动作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%A6%86%E7%9B%96%E7%8E%87%E8%BF%9B-ci%E4%BD%86%E9%97%A8%E7%A6%81%E5%88%86%E7%BA%A7"><span class="toc-text"> 1. 覆盖率进 CI，但门禁分级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%A6%86%E7%9B%96%E7%8E%87%E8%B6%8B%E5%8A%BF%E5%9B%BE-%E7%9B%B2%E5%8C%BA%E6%B8%85%E5%8D%95%E4%B8%8D%E6%98%AF%E6%95%B0%E5%AD%97%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 2. 覆盖率趋势图 + 盲区清单（不是数字看板）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%BC%AA%E8%A6%86%E7%9B%96%E6%A3%80%E6%B5%8B%E6%89%A7%E8%A1%8C%E4%BA%86%E4%BD%86%E6%B2%A1%E6%96%AD%E8%A8%80-0-%E5%88%86"><span class="toc-text"> 3. 伪覆盖检测：执行了但没断言 &#x3D; 0 分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%92%8C%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BD%93%E7%B3%BB%E6%89%93%E9%80%9A%E8%A6%86%E7%9B%96%E7%8E%87%E6%95%B0%E6%8D%AE%E7%9A%84%E4%B8%89%E4%B8%AA%E5%87%BA%E5%8F%A3"><span class="toc-text"> 四、和自动化体系打通：覆盖率数据的三个出口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%A6%86%E7%9B%96%E7%8E%87%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%9B%9E%E7%AD%94%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 五、覆盖率永远不该回答的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
-    <div class="prose"><p>&quot;覆盖率 85%“是测试报告里最常被引用、也最容易被滥用的数字。行数覆盖率 100% 的系统照样天天出事故——<strong>覆盖的是&quot;代码被执行&quot;，不是&quot;行为被验证&quot;</strong>。这篇讲覆盖率的三种形态、各自的正确用法，以及怎么从&quot;行数崇拜&quot;走到&quot;风险覆盖”。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>测试覆盖率的正确姿势：从行数崇拜到风险覆盖.md</span></div><div class="win-body">
+      <header>
+        <h1>测试覆盖率的正确姿势：从行数崇拜到风险覆盖</h1>
+        <div class="info">
+          <time datetime="2024-08-15T11:40:00.000Z">2024-08-15</time>
+          <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+          <span>1.7k 字，约 6 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E8%A1%8C%E6%95%B0%E8%A6%86%E7%9B%96%E7%8E%87%E5%BA%A6%E9%87%8F%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-text"> 一、先说清楚：行数覆盖率度量的是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E7%A7%8D%E8%A6%86%E7%9B%96%E7%8E%87%E5%90%84%E7%AE%A1%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 二、三种覆盖率，各管一件事</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BB%A3%E7%A0%81%E8%A6%86%E7%9B%96%E7%8E%87%E8%A1%8C%E6%95%B0%E5%88%86%E6%94%AF%E6%89%BE%E7%9B%B2%E5%8C%BA"><span class="toc-text"> 1. 代码覆盖率（行数&#x2F;分支）：找盲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%9C%80%E6%B1%82%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%85%A8%E4%BA%86%E6%B2%A1%E6%9C%89"><span class="toc-text"> 2. 需求覆盖率：测全了没有</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 3. 风险覆盖率：测得值不值</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%A9%E8%A6%86%E7%9B%96%E7%8E%87%E5%8F%AF%E7%94%A8%E7%9A%84%E5%B7%A5%E7%A8%8B%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 三、让覆盖率&quot;可用&quot;的工程动作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%A6%86%E7%9B%96%E7%8E%87%E8%BF%9B-ci%E4%BD%86%E9%97%A8%E7%A6%81%E5%88%86%E7%BA%A7"><span class="toc-text"> 1. 覆盖率进 CI，但门禁分级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%A6%86%E7%9B%96%E7%8E%87%E8%B6%8B%E5%8A%BF%E5%9B%BE-%E7%9B%B2%E5%8C%BA%E6%B8%85%E5%8D%95%E4%B8%8D%E6%98%AF%E6%95%B0%E5%AD%97%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 2. 覆盖率趋势图 + 盲区清单（不是数字看板）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%BC%AA%E8%A6%86%E7%9B%96%E6%A3%80%E6%B5%8B%E6%89%A7%E8%A1%8C%E4%BA%86%E4%BD%86%E6%B2%A1%E6%96%AD%E8%A8%80-0-%E5%88%86"><span class="toc-text"> 3. 伪覆盖检测：执行了但没断言 &#x3D; 0 分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%92%8C%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BD%93%E7%B3%BB%E6%89%93%E9%80%9A%E8%A6%86%E7%9B%96%E7%8E%87%E6%95%B0%E6%8D%AE%E7%9A%84%E4%B8%89%E4%B8%AA%E5%87%BA%E5%8F%A3"><span class="toc-text"> 四、和自动化体系打通：覆盖率数据的三个出口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%A6%86%E7%9B%96%E7%8E%87%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%9B%9E%E7%AD%94%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 五、覆盖率永远不该回答的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
+      <div class="prose"><p>&quot;覆盖率 85%“是测试报告里最常被引用、也最容易被滥用的数字。行数覆盖率 100% 的系统照样天天出事故——<strong>覆盖的是&quot;代码被执行&quot;，不是&quot;行为被验证&quot;</strong>。这篇讲覆盖率的三种形态、各自的正确用法，以及怎么从&quot;行数崇拜&quot;走到&quot;风险覆盖”。</p>
 <h2 id="一-先说清楚行数覆盖率度量的是什么"><a class="markdownIt-Anchor" href="#一-先说清楚行数覆盖率度量的是什么"></a> 一、先说清楚：行数覆盖率度量的是什么</h2>
 <figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># coverage.py 的标准产出</span></span><br><span class="line">name             stmts   miss  cover</span><br><span class="line">order_service.py    <span class="number">240</span>     <span class="number">12</span>    <span class="number">95</span>%   ← <span class="number">240</span> 条语句，<span class="number">228</span> 条被执行过</span><br></pre></td></tr></table></figure>
 <p>它只回答一个问题：<strong>哪些代码被测试执行到了</strong>。它不回答：</p>
@@ -136,26 +149,27 @@
 <h2 id="六-小结"><a class="markdownIt-Anchor" href="#六-小结"></a> 六、小结</h2>
 <p>覆盖率的正确姿势：<strong>行数覆盖找盲区</strong>（看 miss 不看百分比）、<strong>分支覆盖验逻辑</strong>（资金模块强制）、<strong>需求覆盖验完整</strong>（评审拆解需求点）、<strong>风险覆盖验值得</strong>（发版决策依据）、<strong>断言质量防伪覆盖</strong>（执行 ≠ 验证）。覆盖率是镜子不是奖状——它照出&quot;没测到哪&quot;，但&quot;测得值不值&quot;永远是风险模型和断言质量的事。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/pytest/">#pytest</a><a href="/tags/%E5%BA%A6%E9%87%8F/">#度量</a><a href="/tags/%E8%A6%86%E7%9B%96%E7%8E%87/">#覆盖率</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2024/06/15/Locust%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E4%BB%8E%E8%84%9A%E6%9C%AC%E5%88%B0%E5%8F%AF%E5%A4%8D%E7%8E%B0%E7%9A%84%E5%8E%8B%E6%B5%8B%E6%8A%A5%E5%91%8A/"><small>新一篇</small>Locust 性能测试实战：从脚本到可复现的压测报告</a>
-        <a rel="prev" href="/2024/09/12/%E6%A1%8C%E9%9D%A2RPA%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B%E5%8C%96%EF%BC%9A%E6%8A%8A%E8%84%9A%E6%9C%AC%E5%8F%98%E6%88%90%E5%8F%AF%E5%BA%A6%E9%87%8F%E7%9A%84%E6%B5%8B%E8%AF%95%E8%B5%84%E4%BA%A7/"><small>旧一篇</small>桌面 RPA 测试工程化：把脚本变成可度量的测试资产</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2024/08/15/%E6%B5%8B%E8%AF%95%E8%A6%86%E7%9B%96%E7%8E%87%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF%EF%BC%9A%E4%BB%8E%E8%A1%8C%E6%95%B0%E5%B4%87%E6%8B%9C%E5%88%B0%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96/" data-id="测试覆盖率的正确姿势：从行数崇拜到风险覆盖">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E8%A1%8C%E6%95%B0%E8%A6%86%E7%9B%96%E7%8E%87%E5%BA%A6%E9%87%8F%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-text"> 一、先说清楚：行数覆盖率度量的是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E7%A7%8D%E8%A6%86%E7%9B%96%E7%8E%87%E5%90%84%E7%AE%A1%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 二、三种覆盖率，各管一件事</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BB%A3%E7%A0%81%E8%A6%86%E7%9B%96%E7%8E%87%E8%A1%8C%E6%95%B0%E5%88%86%E6%94%AF%E6%89%BE%E7%9B%B2%E5%8C%BA"><span class="toc-text"> 1. 代码覆盖率（行数&#x2F;分支）：找盲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%9C%80%E6%B1%82%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%85%A8%E4%BA%86%E6%B2%A1%E6%9C%89"><span class="toc-text"> 2. 需求覆盖率：测全了没有</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 3. 风险覆盖率：测得值不值</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%A9%E8%A6%86%E7%9B%96%E7%8E%87%E5%8F%AF%E7%94%A8%E7%9A%84%E5%B7%A5%E7%A8%8B%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 三、让覆盖率&quot;可用&quot;的工程动作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%A6%86%E7%9B%96%E7%8E%87%E8%BF%9B-ci%E4%BD%86%E9%97%A8%E7%A6%81%E5%88%86%E7%BA%A7"><span class="toc-text"> 1. 覆盖率进 CI，但门禁分级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%A6%86%E7%9B%96%E7%8E%87%E8%B6%8B%E5%8A%BF%E5%9B%BE-%E7%9B%B2%E5%8C%BA%E6%B8%85%E5%8D%95%E4%B8%8D%E6%98%AF%E6%95%B0%E5%AD%97%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 2. 覆盖率趋势图 + 盲区清单（不是数字看板）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%BC%AA%E8%A6%86%E7%9B%96%E6%A3%80%E6%B5%8B%E6%89%A7%E8%A1%8C%E4%BA%86%E4%BD%86%E6%B2%A1%E6%96%AD%E8%A8%80-0-%E5%88%86"><span class="toc-text"> 3. 伪覆盖检测：执行了但没断言 &#x3D; 0 分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%92%8C%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BD%93%E7%B3%BB%E6%89%93%E9%80%9A%E8%A6%86%E7%9B%96%E7%8E%87%E6%95%B0%E6%8D%AE%E7%9A%84%E4%B8%89%E4%B8%AA%E5%87%BA%E5%8F%A3"><span class="toc-text"> 四、和自动化体系打通：覆盖率数据的三个出口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%A6%86%E7%9B%96%E7%8E%87%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%9B%9E%E7%AD%94%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 五、覆盖率永远不该回答的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/pytest/">#pytest</a><a href="/tags/%E8%A6%86%E7%9B%96%E7%8E%87/">#覆盖率</a><a href="/tags/%E5%BA%A6%E9%87%8F/">#度量</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2024/06/15/Locust%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E4%BB%8E%E8%84%9A%E6%9C%AC%E5%88%B0%E5%8F%AF%E5%A4%8D%E7%8E%B0%E7%9A%84%E5%8E%8B%E6%B5%8B%E6%8A%A5%E5%91%8A/"><small>新一篇</small>Locust 性能测试实战：从脚本到可复现的压测报告</a>
+      <a rel="prev" href="/2024/09/12/%E6%A1%8C%E9%9D%A2RPA%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B%E5%8C%96%EF%BC%9A%E6%8A%8A%E8%84%9A%E6%9C%AC%E5%8F%98%E6%88%90%E5%8F%AF%E5%BA%A6%E9%87%8F%E7%9A%84%E6%B5%8B%E8%AF%95%E8%B5%84%E4%BA%A7/"><small>旧一篇</small>桌面 RPA 测试工程化：把脚本变成可度量的测试资产</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2024/08/15/%E6%B5%8B%E8%AF%95%E8%A6%86%E7%9B%96%E7%8E%87%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A7%BF%E5%8A%BF%EF%BC%9A%E4%BB%8E%E8%A1%8C%E6%95%B0%E5%B4%87%E6%8B%9C%E5%88%B0%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96/" data-id="测试覆盖率的正确姿势：从行数崇拜到风险覆盖">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%85%88%E8%AF%B4%E6%B8%85%E6%A5%9A%E8%A1%8C%E6%95%B0%E8%A6%86%E7%9B%96%E7%8E%87%E5%BA%A6%E9%87%8F%E7%9A%84%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-text"> 一、先说清楚：行数覆盖率度量的是什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E7%A7%8D%E8%A6%86%E7%9B%96%E7%8E%87%E5%90%84%E7%AE%A1%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 二、三种覆盖率，各管一件事</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BB%A3%E7%A0%81%E8%A6%86%E7%9B%96%E7%8E%87%E8%A1%8C%E6%95%B0%E5%88%86%E6%94%AF%E6%89%BE%E7%9B%B2%E5%8C%BA"><span class="toc-text"> 1. 代码覆盖率（行数&#x2F;分支）：找盲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%9C%80%E6%B1%82%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%85%A8%E4%BA%86%E6%B2%A1%E6%9C%89"><span class="toc-text"> 2. 需求覆盖率：测全了没有</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 3. 风险覆盖率：测得值不值</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%A9%E8%A6%86%E7%9B%96%E7%8E%87%E5%8F%AF%E7%94%A8%E7%9A%84%E5%B7%A5%E7%A8%8B%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 三、让覆盖率&quot;可用&quot;的工程动作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%A6%86%E7%9B%96%E7%8E%87%E8%BF%9B-ci%E4%BD%86%E9%97%A8%E7%A6%81%E5%88%86%E7%BA%A7"><span class="toc-text"> 1. 覆盖率进 CI，但门禁分级</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%A6%86%E7%9B%96%E7%8E%87%E8%B6%8B%E5%8A%BF%E5%9B%BE-%E7%9B%B2%E5%8C%BA%E6%B8%85%E5%8D%95%E4%B8%8D%E6%98%AF%E6%95%B0%E5%AD%97%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 2. 覆盖率趋势图 + 盲区清单（不是数字看板）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%BC%AA%E8%A6%86%E7%9B%96%E6%A3%80%E6%B5%8B%E6%89%A7%E8%A1%8C%E4%BA%86%E4%BD%86%E6%B2%A1%E6%96%AD%E8%A8%80-0-%E5%88%86"><span class="toc-text"> 3. 伪覆盖检测：执行了但没断言 &#x3D; 0 分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%92%8C%E8%87%AA%E5%8A%A8%E5%8C%96%E4%BD%93%E7%B3%BB%E6%89%93%E9%80%9A%E8%A6%86%E7%9B%96%E7%8E%87%E6%95%B0%E6%8D%AE%E7%9A%84%E4%B8%89%E4%B8%AA%E5%87%BA%E5%8F%A3"><span class="toc-text"> 四、和自动化体系打通：覆盖率数据的三个出口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%A6%86%E7%9B%96%E7%8E%87%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%9B%9E%E7%AD%94%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 五、覆盖率永远不该回答的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

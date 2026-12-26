@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -18,16 +18,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="俞元的博客。写 AI Agent 怎么测、测试平台怎么做，也写自己做的小工具。">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/tags/three-js/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -48,21 +48,35 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
-<div class="wrap">
-  <h1 class="page-title">#three.js<small>1 篇</small></h1>
-  
+<div class="wrap reading">
+  <section class="win article list"><div class="win-bar"><i></i><i></i><i></i><span>tags</span></div><div class="win-body">
+    <h1>#three.js<small>1 篇</small></h1>
+    
 <h2 class="year">2026</h2><ul class="rows">
-<li><time datetime="2026-12-26T06:05:00.000Z">12-26</time><a href="/2026/12/26/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/">和 AI 一起做完一个安卓小游戏</a></li>
+<li><time datetime="2026-12-09T13:05:00.000Z">12-09</time><a href="/2026/12/09/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/">和 AI 一起做完一个安卓小游戏</a></li>
 </ul>
 
-  
+    
 
+  </div></section>
 </div>
 
 </main>

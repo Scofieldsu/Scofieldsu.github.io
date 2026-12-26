@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -18,16 +18,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="俞元的博客。写 AI Agent 怎么测、测试平台怎么做，也写自己做的小工具。">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/page/7/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -48,111 +48,145 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
-<div class="wrap">
+<div class="wrap cols">
+  <div>
+    <div class="grid">
+      <article class="card big">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <rect x="66" y="40" width="268" height="146" rx="13" fill="var(--a)"/><path d="M66 66h268" stroke="var(--w)" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="84" cy="53" r="5" fill="var(--r)"/><circle cx="100" cy="53" r="5" fill="var(--b)"/><circle cx="116" cy="53" r="5" fill="var(--w)"/>
+    <path d="M90 88l14 12-14 12" fill="none" stroke="var(--w)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="118" y="96" width="112" height="8" rx="4" fill="var(--w)" opacity=".8"/><rect x="90" y="124" width="170" height="8" rx="4" fill="var(--b)"/><rect x="90" y="146" width="96" height="8" rx="4" fill="var(--b)"/><rect x="196" y="142" width="11" height="16" rx="2" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2016/12/08/ubuntu%E5%AE%89%E8%A3%85odoo%E7%8E%AF%E5%A2%83/">关于ubuntu安装odoo环境</a></h2>
+    <p>ubuntu安装odoo环境 接触odoo几个月的期间，刚开始装环境也是缺东少西，按照文档一步一步来，后来慢慢理解了需要装什么，哪些是必要的。自己工作中使用了ubuntu系统，后来换成mac也在mac上装了环境，不同人安…</p>
+    <div class="info"><time datetime="2016-12-08T13:13:45.000Z">2016-12-08</time><span>2 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M118 96q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(118 96) scale(1)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g><path d="M206 70q6 60 -4 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(206 70) scale(1.35)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--r)"/><circle r="8" fill="var(--w)"/></g><path d="M292 112q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(292 112) scale(0.9)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/07/15/When-you-are-old/">When you are old</a></h2>
+    <p>When you are oldYeatsWhen you are old and grey and full of sleep,A…</p>
+    <div class="info"><time datetime="2016-07-14T17:46:58.000Z">2016-07-15</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 66c-26-20-66-24-108-16v112c42-8 82-4 108 16 26-20 66-24 108-16V50c-42-8-82-4-108 16z" fill="var(--w)" stroke="var(--k)" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M200 66v112" stroke="var(--k)" stroke-width="3" opacity=".35"/><path d="M262 48v52l14-11 14 11V49z" fill="var(--r)"/>
+    <path d="M112 80q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 100q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 120q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 140q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/07/15/%E7%99%BE%E5%B9%B4%E5%AD%A4%E7%8B%AC/">百年孤独</a></h2>
+    <p>心属于你的我借来寄托却变成我的心魔你属于谁的我刚好经过却带来潮起潮落都是因为一路上一路上大雨曾经滂沱证明你有来过可是当我闭上眼再睁开…</p>
+    <div class="info"><time datetime="2016-07-14T17:45:21.000Z">2016-07-15</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M118 96q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(118 96) scale(1)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g><path d="M206 70q6 60 -4 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(206 70) scale(1.35)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--r)"/><circle r="8" fill="var(--w)"/></g><path d="M292 112q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(292 112) scale(0.9)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/06/03/%E7%83%AD%E7%88%B1%E7%94%9F%E5%91%BD/">热爱生命</a></h2>
+    <p></p>
+    <div class="info"><time datetime="2016-06-03T14:54:04.000Z">2016-06-03</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M118 96q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(118 96) scale(1)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g><path d="M206 70q6 60 -4 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(206 70) scale(1.35)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--r)"/><circle r="8" fill="var(--w)"/></g><path d="M292 112q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(292 112) scale(0.9)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/05/18/%E5%88%9D%E7%9B%B8%E9%81%87/">初相遇</a></h2>
+    <p>美丽的梦和美丽的诗一样，都是可遇而不可求的，常常在最没能料到的时刻里出现。我喜欢那样的梦，在梦里，一切都可以重新开始，一切都可以慢慢…</p>
+    <div class="info"><time datetime="2016-05-18T15:44:23.000Z">2016-05-18</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 66c-26-20-66-24-108-16v112c42-8 82-4 108 16 26-20 66-24 108-16V50c-42-8-82-4-108 16z" fill="var(--w)" stroke="var(--k)" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M200 66v112" stroke="var(--k)" stroke-width="3" opacity=".35"/><path d="M262 48v52l14-11 14 11V49z" fill="var(--r)"/>
+    <path d="M112 80q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 100q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 120q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 140q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/05/16/%E5%91%BD%E8%8B%A5%E7%90%B4%E5%BC%A6/">命若琴弦</a></h2>
+    <p>命 若 琴 弦 *史铁生*莽莽苍苍的群山之中走着两个瞎子，一老一少，一前一后，两顶发了黑的黑帽起伏攒动，匆匆忙忙，象是随着一条不安静…</p>
+    <div class="info"><time datetime="2016-05-16T14:31:46.000Z">2016-05-16</time><span>32 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M118 96q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(118 96) scale(1)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g><path d="M206 70q6 60 -4 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(206 70) scale(1.35)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--r)"/><circle r="8" fill="var(--w)"/></g><path d="M292 112q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(292 112) scale(0.9)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/05/12/%E8%87%B4%E6%A9%A1%E6%A0%91/">致橡树</a></h2>
+    <p>致橡树 --舒婷 我如果爱你—— 绝不像攀援的凌霄花， 借你的高枝炫耀自己； 我如果爱你—— 绝不学痴情的鸟儿 为绿荫重复单调的歌曲…</p>
+    <div class="info"><time datetime="2016-05-11T16:23:21.000Z">2016-05-12</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M118 96q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(118 96) scale(1)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g><path d="M206 70q6 60 -4 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(206 70) scale(1.35)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--r)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--r)"/><circle r="8" fill="var(--w)"/></g><path d="M292 112q-8 60 6 128" fill="none" stroke="var(--a)" stroke-width="4" stroke-linecap="round" opacity=".7"/><g transform="translate(292 112) scale(0.9)"><ellipse rx="10" ry="19" cy="-19" transform="rotate(0)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(72)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(144)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(216)" fill="var(--b)"/><ellipse rx="10" ry="19" cy="-19" transform="rotate(288)" fill="var(--b)"/><circle r="8" fill="var(--w)"/></g></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2016/05/08/%E4%B8%80%E9%A2%97%E5%BC%80%E8%8A%B1%E7%9A%84%E6%A0%91/">一颗开花的树</a></h2>
+    <p>一棵开花的树 -- 席慕容如何让你遇见我在我最美丽的时刻为这我已在佛前求了五百年求它让我们结一段尘缘佛于是把我化作一棵树长在你必经的…</p>
+    <div class="info"><time datetime="2016-05-08T15:02:10.000Z">2016-05-08</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="66" y="40" width="268" height="146" rx="13" fill="var(--a)"/><path d="M66 66h268" stroke="var(--w)" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="84" cy="53" r="5" fill="var(--r)"/><circle cx="100" cy="53" r="5" fill="var(--b)"/><circle cx="116" cy="53" r="5" fill="var(--w)"/>
+    <path d="M90 88l14 12-14 12" fill="none" stroke="var(--w)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="118" y="96" width="112" height="8" rx="4" fill="var(--w)" opacity=".8"/><rect x="90" y="124" width="170" height="8" rx="4" fill="var(--b)"/><rect x="90" y="146" width="96" height="8" rx="4" fill="var(--b)"/><rect x="196" y="142" width="11" height="16" rx="2" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2015/07/15/win7%E5%92%8Cubuntu%E5%8F%8C%E7%B3%BB%E7%BB%9F%E7%9A%84%E4%B8%80%E4%BA%9B%E8%AE%BE%E7%BD%AE/">win7和ubuntu双系统的一些设置</a></h2>
+    <p>修改默认启动的系统 ubuntu引导开机，则 sudo gedit /etc/default/grub GRUB_DEFAULT=0…</p>
+    <div class="info"><time datetime="2015-07-14T17:21:09.000Z">2015-07-15</time><span>1 分钟</span></div>
+  </div>
+</article>
+
+    </div>
+    
+<nav class="pager" aria-label="翻页"><a class="extend prev" rel="prev" href="/page/6/">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span></nav>
 
 
-  <section class="posts">
-    <article class="post-item">
-  <h2><a href="/2017/06/20/%E7%83%9F%E7%81%AB%E9%87%8C%E7%9A%84%E5%B0%98%E5%9F%83/">烟火里的尘埃</a></h2>
-  <p>演唱：华晨宇作曲：西楼作词：林夕看着飞舞的尘埃掉下来没人发现它存在多自由自在烟火里的尘埃可世界都爱热热闹闹容不下我百无聊赖不应该一个人发呆只有我守着安静的沙漠等待着花开只有我看着别人的快乐竟然…</p>
-  <div class="info">
-    <time datetime="2017-06-20T13:44:23.000Z">2017-06-20</time>
-    <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-    <span>1 分钟</span>
   </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2017/06/15/%E5%A6%82%E6%9E%9C/">如果</a></h2>
-  <p>如 果[英]吉 卜林如果在众人六神无主时你能镇定自若而不是人云亦云如果在被众人猜忌怀疑之日你能自信如常而不去枉加辩论如果你有梦想又不迷失自我如果你有神思又不致走火入魔如果在成功之中能不妄形于色…</p>
-  <div class="info">
-    <time datetime="2017-06-15T15:20:26.000Z">2017-06-15</time>
-    <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2017/06/08/%E5%88%9D%E8%AF%95Jenkins/">初试 Jenkins</a></h2>
-  <p>jenkins是一个广泛用于持续构建的可视化web工具，持续构建说得更直白点，就是各种项目的&#34;自动化&#34;编译、打包、分发部署。jenkins可以很好的支持各种语言（比如：java, c#, ph…</p>
-  <div class="info">
-    <time datetime="2017-06-08T12:47:23.000Z">2017-06-08</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2017/06/01/%E5%88%9D%E8%AF%95Vue/">初试 Vue</a></h2>
-  <p>Vue (读音 /vjuː/，类似于 view) 是一套用于构建用户界面的渐进式框架。与其它大型框架不同的是，Vue 被设计为可以自底向上逐层应用。Vue 的核心库只关注视图层，不仅易于上手，…</p>
-  <div class="info">
-    <time datetime="2017-06-01T14:39:08.000Z">2017-06-01</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>2 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2017/05/20/python%E6%BA%90%E7%A0%81%E6%A8%A1%E5%9D%97--ast%E8%AF%AD%E6%B3%95%E5%88%86%E6%9E%90/">python源码模块--ast语法分析</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2017-05-20T05:14:21.000Z">2017-05-20</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2017/05/08/%E5%88%9D%E8%AF%95Docker/">初试Docker</a></h2>
-  <p>Docker是一个开源的应用容器引擎，基于 Go 语言 并遵从Apache2.0协议开源。Docker可以让开发者打包他们的应用以及依赖包到一个轻量级、可移植的容器中，然后发布到任何流行的 L…</p>
-  <div class="info">
-    <time datetime="2017-05-08T12:47:23.000Z">2017-05-08</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>2 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2016/12/08/%5B%E4%B9%A6%5D%E5%B9%B3%E5%87%A1%E7%9A%84%E4%B8%96%E7%95%8C/">&lt;书&gt; 平凡的世界</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2016-12-08T13:13:45.000Z">2016-12-08</time>
-    <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2016/12/08/%5B%E7%94%B5%E5%BD%B1%5D%E9%98%B3%E5%85%89%E6%99%AE%E7%85%A7/">&lt;电影&gt; 阳光普照</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2016-12-08T13:13:45.000Z">2016-12-08</time>
-    <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2016/12/08/git%E4%BD%BF%E7%94%A8/">Git使用</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2016-12-08T13:13:45.000Z">2016-12-08</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2016/12/08/ubuntu%E5%AE%89%E8%A3%85odoo%E7%8E%AF%E5%A2%83/">关于ubuntu安装odoo环境</a></h2>
-  <p>ubuntu安装odoo环境 接触odoo几个月的期间，刚开始装环境也是缺东少西，按照文档一步一步来，后来慢慢理解了需要装什么，哪些是必要的。自己工作中使用了ubuntu系统，后来换成mac也…</p>
-  <div class="info">
-    <time datetime="2016-12-08T13:13:45.000Z">2016-12-08</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>2 分钟</span>
-  </div>
-</article>
-
-  </section>
-  
-<nav class="pager" aria-label="翻页"><a class="extend prev" rel="prev" href="/page/6/">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><a class="extend next" rel="next" href="/page/8/">下一页</a></nav>
-
+  <aside class="side" aria-label="关于这个博客">
+  <section class="win me"><div class="win-bar"><i></i><i></i><i></i><span>about.md</span></div><div class="win-body">
+    <a href="/about/"><img src="/images/avatar.jpg" alt="头像" width="86" height="86"></a>
+    <b>俞元 ScofieldYu</b>
+    <p>测试开发，在杭州。写 Agent 怎么测、平台怎么做，也写自己做的小工具。</p>
+    <dl><div><dt>文章</dt><dd>75</dd></div><div><dt>分类</dt><dd>6</dd></div><div><dt>写了</dt><dd>11 年</dd></div></dl>
+    <p class="links"><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://scofieldsu.github.io/resume-deck/">简历</a></p>
+  </div></section>
+  <nav class="box" aria-label="分类"><h2>分类</h2><a href="/categories/%E7%BC%96%E7%A8%8B/"><span>编程</span><small>17</small></a><a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/"><span>自动化测试</span><small>17</small></a><a href="/categories/%E9%9A%8F%E7%AC%94/"><span>随笔</span><small>17</small></a><a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/"><span>测试工程</span><small>14</small></a><a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/"><span>专项测试</span><small>5</small></a><a href="/categories/AI-%E4%B8%8E-Agent/"><span>AI 与 Agent</span><small>5</small></a></nav>
+  <nav class="box" aria-label="项目"><h2>项目</h2><a href="https://github.com/Scofieldsu/agent-interrupt-eval"><span>Agent 中断恢复评测</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/skill-eval-reports"><span>Skill 实测报告</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/agent-eval-handbook"><span>Agent 评测实战手册</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/at-web"><span>AT Web</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/at-web-theme-kit"><span>AT Web 主题包</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/mengzhua-cards"><span>萌爪卡盒</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/tiny-sticky"><span>Tiny Sticky</span><small aria-hidden="true">↗</small></a></nav>
+</aside>
 
 </div>
 

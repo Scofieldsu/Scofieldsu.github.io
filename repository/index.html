@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -13,23 +13,23 @@
 <meta property="og:description" content="我做的开源项目，每个都写了是干什么的。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
-<meta property="article:published_time" content="2026-12-26T10:09:17.994Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.994Z">
+<meta property="article:published_time" content="2026-12-26T15:22:26.286Z">
+<meta property="article:modified_time" content="2026-12-26T15:22:26.286Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="AI Agent, 评测, 测试开发, 自动化测试">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="我做的开源项目，每个都写了是干什么的。">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/repository/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -50,45 +50,106 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
-<div class="wrap">
-  <h1 class="page-title">项目</h1>
-  
-  
-  <h2 class="year">AI Agent 评测</h2>
-  <ul class="projects">
+<div class="wrap reading">
+  <section class="win article list"><div class="win-bar"><i></i><i></i><i></i><span>projects</span></div><div class="win-body">
+    <h1>项目</h1>
     
-    <li><a href="https://github.com/Scofieldsu/agent-interrupt-eval"><b>agent-interrupt-eval</b><span>Agent 发消息发到一半被打断，会不会再发一遍。真实的 Claude Code 和 Codex，跑了 80 次。</span></a><a class="more" href="/2026/12/26/Agent%E8%A2%AB%E6%89%93%E6%96%AD%E4%BB%A5%E5%90%8E%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%8A%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%E5%86%8D%E5%81%9A%E4%B8%80%E9%81%8D/">相关文章：Agent 被打断以后，会不会把同一件事再做一遍</a></li>
     
-    <li><a href="https://github.com/Scofieldsu/skill-eval-reports"><b>skill-eval-reports</b><span>热门 Skill 实测。装和不装各跑几遍，隐藏测试判分，花费也算上。</span></a><a class="more" href="/2026/12/26/%E8%A3%85%E4%BA%86%E7%83%AD%E9%97%A8Skill%EF%BC%8CAgent%E7%9C%9F%E7%9A%84%E5%8F%98%E5%BC%BA%E4%BA%86%E5%90%97/">相关文章：装了热门 Skill，Agent 真的变强了吗</a></li>
+    <h2 class="year">AI Agent 评测</h2>
+    <ul class="projects">
+      
+      <li>
+        <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M40 112H158M242 112H360" stroke="var(--k)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".45"/>
+    <rect x="46" y="76" width="92" height="62" rx="16" fill="var(--a)"/><path d="M64 136l-6 18 24-16z" fill="var(--a)"/>
+    <path d="M66 98h52M66 114h34" stroke="var(--w)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="200" cy="112" r="41" fill="var(--w)" stroke="var(--r)" stroke-width="4"/>
+    <rect x="185" y="93" width="10" height="38" rx="4" fill="var(--r)"/><rect x="205" y="93" width="10" height="38" rx="4" fill="var(--r)"/>
+    <rect x="262" y="76" width="92" height="62" rx="16" fill="none" stroke="var(--a)" stroke-width="3.5" stroke-dasharray="8 7"/><text x="308" y="119" font-size="34" fill="var(--a)" text-anchor="middle" font-weight="700" >?</text></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/agent-interrupt-eval">Agent 中断恢复评测</a><p>Agent 做到一半被打断，说「继续」会不会再做一遍。发消息、退款、写文件，真实的 Claude Code 和 Codex 跑了 140 次。</p><a class="more" href="/2026/12/26/Agent%E8%A2%AB%E6%89%93%E6%96%AD%E4%BB%A5%E5%90%8E%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%8A%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%E5%86%8D%E5%81%9A%E4%B8%80%E9%81%8D/">文章：Agent 被打断以后，会不会把同一件事再做一遍</a></div>
+      </li>
+      
+      <li>
+        <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M60 182H340" stroke="var(--k)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+    <rect x="84" y="78" width="38" height="104" rx="8" fill="var(--b)"/><rect x="130" y="70" width="38" height="112" rx="8" fill="var(--a)"/>
+    <ellipse cx="240" cy="174" rx="26" ry="9" fill="var(--b)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="240" cy="159" rx="26" ry="9" fill="var(--b)" stroke="var(--w)" stroke-width="2.5"/>
+    <ellipse cx="304" cy="174" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="304" cy="159" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="304" cy="144" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="304" cy="129" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="304" cy="114" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="304" cy="99" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/><ellipse cx="304" cy="84" rx="26" ry="9" fill="var(--r)" stroke="var(--w)" stroke-width="2.5"/>
+    <text x="126" y="52" font-size="17" fill="var(--k)" text-anchor="middle" font-weight="700" >效果</text><text x="272" y="52" font-size="17" fill="var(--k)" text-anchor="middle" font-weight="700" >花费</text></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/skill-eval-reports">Skill 实测报告</a><p>四个热门 Skill，装和不装一共跑了 72 次。隐藏测试判分，花费也算上，还教你测自己的 Skill。</p></div>
+      </li>
+      
+      <li>
+        <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="118" y="38" width="164" height="150" rx="12" fill="var(--b)" transform="rotate(-6 200 112)" opacity=".55"/>
+    <rect x="118" y="34" width="164" height="154" rx="12" fill="var(--w)" stroke="var(--k)" stroke-opacity=".18"/>
+    <rect x="118" y="34" width="164" height="28" rx="12" fill="var(--a)"/><rect x="118" y="50" width="164" height="12" fill="var(--a)"/>
+    <rect x="152" y="78" width="78" height="7" rx="3.5" fill="var(--k)" opacity=".28"/><path d="M132 81l4 5 8-10" fill="none" stroke="var(--a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="152" y="105" width="96" height="7" rx="3.5" fill="var(--k)" opacity=".28"/><path d="M132 108l4 5 8-10" fill="none" stroke="var(--a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="152" y="159" width="66" height="7" rx="3.5" fill="var(--k)" opacity=".28"/><path d="M132 162l4 5 8-10" fill="none" stroke="var(--a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="124" y="122" width="152" height="24" rx="7" fill="var(--r)" opacity=".14"/><rect x="152" y="132" width="88" height="7" rx="3.5" fill="var(--r)"/><path d="M133 130l10 10M143 130l-10 10" stroke="var(--r)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="292" cy="150" r="25" fill="none" stroke="var(--k)" stroke-width="6"/><path d="M310 169l22 22" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/agent-eval-handbook">Agent 评测实战手册</a><p>九章中文手册，每章有例子、图和练习。带一个拷走就能用的起步工程，和红线、用例、周报模板。</p></div>
+      </li>
+      
+    </ul>
     
-    <li><a href="https://github.com/Scofieldsu/agent-eval-handbook"><b>agent-eval-handbook</b><span>中文 Agent 评测手册。七章，每章一个不用 API key 就能跑的例子。</span></a><a class="more" href="/2026/12/26/%E6%B5%8BAgent%E5%85%88%E7%9C%8B%E8%B4%A6%E6%9C%AC%E5%86%8D%E5%90%AC%E5%AE%83%E8%AF%B4/">相关文章：测 Agent，先看账本，再听它说</a></li>
+    <h2 class="year">测试平台</h2>
+    <ul class="projects">
+      
+      <li>
+        <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="54" y="42" width="292" height="140" rx="14" fill="var(--w)" stroke="var(--k)" stroke-opacity=".18"/>
+    <circle cx="72" cy="58" r="4.5" fill="var(--r)"/><circle cx="86" cy="58" r="4.5" fill="var(--b)"/><circle cx="100" cy="58" r="4.5" fill="var(--a)"/>
+    <rect x="74" y="84" width="70" height="8" rx="4" fill="var(--k)" opacity=".25"/><rect x="170" y="77" width="23" height="22" rx="6" fill="var(--a)" opacity="0.55"/><rect x="202" y="77" width="23" height="22" rx="6" fill="var(--a)" opacity="0.65"/><rect x="234" y="77" width="23" height="22" rx="6" fill="var(--a)" opacity="0.75"/><rect x="266" y="77" width="23" height="22" rx="6" fill="var(--a)" opacity="0.8500000000000001"/><rect x="298" y="77" width="23" height="22" rx="6" fill="var(--a)" opacity="0.9500000000000001"/><rect x="74" y="115" width="70" height="8" rx="4" fill="var(--k)" opacity=".25"/><rect x="170" y="108" width="23" height="22" rx="6" fill="var(--a)" opacity="0.55"/><rect x="202" y="108" width="23" height="22" rx="6" fill="var(--r)" opacity="1"/><rect x="234" y="108" width="23" height="22" rx="6" fill="var(--a)" opacity="0.75"/><rect x="266" y="108" width="23" height="22" rx="6" fill="var(--a)" opacity="0.8500000000000001"/><rect x="298" y="108" width="23" height="22" rx="6" fill="var(--r)" opacity="1"/><rect x="74" y="146" width="70" height="8" rx="4" fill="var(--k)" opacity=".25"/><rect x="170" y="139" width="23" height="22" rx="6" fill="var(--a)" opacity="0.55"/><rect x="202" y="139" width="23" height="22" rx="6" fill="var(--a)" opacity="0.65"/><rect x="234" y="139" width="23" height="22" rx="6" fill="var(--a)" opacity="0.75"/><rect x="266" y="139" width="23" height="22" rx="6" fill="var(--a)" opacity="0.8500000000000001"/><rect x="298" y="139" width="23" height="22" rx="6" fill="var(--a)" opacity="0.9500000000000001"/></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/at-web">AT Web</a><p>自动化测试平台框架，25 个页面，执行引擎可以替换。带一个真的 Agent 评测引擎。</p></div>
+      </li>
+      
+      <li>
+        <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 114l92 34-92 34-92-34z" fill="var(--b)" stroke="var(--w)" stroke-width="4" stroke-linejoin="round"/><path d="M200 82l92 34-92 34-92-34z" fill="var(--a)" stroke="var(--w)" stroke-width="4" stroke-linejoin="round"/><path d="M200 50l92 34-92 34-92-34z" fill="var(--r)" stroke="var(--w)" stroke-width="4" stroke-linejoin="round"/></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/at-web-theme-kit">AT Web 主题包</a><p>at-web 的四套主题和设计规范，可以单独拿去用。</p></div>
+      </li>
+      
+    </ul>
     
-  </ul>
-  
-  <h2 class="year">测试平台</h2>
-  <ul class="projects">
+    <h2 class="year">小工具和小游戏</h2>
+    <ul class="projects">
+      
+      <li>
+        <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g transform="translate(142 116) rotate(-16)"><rect x="-41" y="-62" width="82" height="118" rx="12" fill="var(--b)" stroke="var(--w)" stroke-width="4"/><g fill="var(--w)"><ellipse cy="8" rx="15" ry="12"/><circle cx="-17" cy="-9" r="6.5"/><circle cx="-6" cy="-19" r="6.5"/><circle cx="6" cy="-19" r="6.5"/><circle cx="17" cy="-9" r="6.5"/></g></g><g transform="translate(200 116) rotate(0)"><rect x="-41" y="-62" width="82" height="118" rx="12" fill="var(--a)" stroke="var(--w)" stroke-width="4"/><g fill="var(--w)"><ellipse cy="8" rx="15" ry="12"/><circle cx="-17" cy="-9" r="6.5"/><circle cx="-6" cy="-19" r="6.5"/><circle cx="6" cy="-19" r="6.5"/><circle cx="17" cy="-9" r="6.5"/></g></g><g transform="translate(258 116) rotate(16)"><rect x="-41" y="-62" width="82" height="118" rx="12" fill="var(--r)" stroke="var(--w)" stroke-width="4"/><g fill="var(--w)"><ellipse cy="8" rx="15" ry="12"/><circle cx="-17" cy="-9" r="6.5"/><circle cx="-6" cy="-19" r="6.5"/><circle cx="6" cy="-19" r="6.5"/><circle cx="17" cy="-9" r="6.5"/></g></g>
+    <path d="M84 48l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM322 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--r)"/></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/mengzhua-cards">萌爪卡盒</a><p>萌爪卡盒，动物卡片盲盒安卓单机游戏，和 AI 一起做的。</p><a class="more" href="/2026/12/09/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/">文章：和 AI 一起做完一个安卓小游戏</a></div>
+      </li>
+      
+      <li>
+        <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M122 36h156v118l-34 34H122z" fill="var(--b)"/><path d="M278 154h-34v34z" fill="var(--k)" opacity=".22"/>
+    <rect x="172" y="26" width="56" height="20" rx="3" fill="var(--w)" opacity=".75"/>
+    <circle cx="146" cy="72" r="7" fill="var(--a)"/><rect x="164" y="68" width="92" height="8" rx="4" fill="var(--k)" opacity=".45"/><circle cx="146" cy="99" r="7" fill="var(--r)"/><rect x="164" y="95" width="70" height="8" rx="4" fill="var(--k)" opacity=".45"/><circle cx="146" cy="126" r="7" fill="var(--a)"/><rect x="164" y="122" width="84" height="8" rx="4" fill="var(--k)" opacity=".45"/><circle cx="146" cy="153" r="7" fill="var(--a)"/><rect x="164" y="149" width="48" height="8" rx="4" fill="var(--k)" opacity=".45"/></svg></div>
+        <div><a class="name" href="https://github.com/Scofieldsu/tiny-sticky">Tiny Sticky</a><p>贴在共用 Windows 机器桌面上的服务便利贴，哪个端口没起来一眼看到。</p><a class="more" href="/2026/12/05/%E7%BB%99AI%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%BB%93%E6%9E%9C%E7%9A%84%E5%8A%9E%E6%B3%95/">文章：给 AI 一个能自己看结果的办法</a></div>
+      </li>
+      
+    </ul>
     
-    <li><a href="https://github.com/Scofieldsu/at-web"><b>at-web</b><span>自动化测试平台框架，25 个页面，执行引擎可以替换。带一个真的 Agent 评测引擎。</span></a><a class="more" href="/2026/12/26/%E7%BB%99%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%8E%A5%E4%B8%8AAgent%E8%AF%84%E6%B5%8B/">相关文章：给测试平台接上 Agent 评测</a></li>
-    
-    <li><a href="https://github.com/Scofieldsu/at-web-theme-kit"><b>at-web-theme-kit</b><span>at-web 的四套主题和设计规范，可以单独拿去用。</span></a></li>
-    
-  </ul>
-  
-  <h2 class="year">小工具和小游戏</h2>
-  <ul class="projects">
-    
-    <li><a href="https://github.com/Scofieldsu/mengzhua-cards"><b>mengzhua-cards</b><span>萌爪卡盒，动物卡片盲盒安卓单机游戏，和 AI 一起做的。</span></a><a class="more" href="/2026/12/26/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/">相关文章：和 AI 一起做完一个安卓小游戏</a></li>
-    
-    <li><a href="https://github.com/Scofieldsu/tiny-sticky"><b>tiny-sticky</b><span>贴在共用 Windows 机器桌面上的服务便利贴，哪个端口没起来一眼看到。</span></a><a class="more" href="/2026/12/26/%E7%BB%99AI%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%BB%93%E6%9E%9C%E7%9A%84%E5%8A%9E%E6%B3%95/">相关文章：给 AI 一个能自己看结果的办法</a></li>
-    
-  </ul>
-  
+  </div></section>
 </div>
 
 </main>

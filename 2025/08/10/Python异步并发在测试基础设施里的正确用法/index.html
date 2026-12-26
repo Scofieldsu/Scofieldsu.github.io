@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2025-08-10T12:10:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.984Z">
+<meta property="article:modified_time" content="2025-08-10T12:10:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="Python">
 <meta property="article:tag" content="asyncio">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="asyncio 最大的误用不是写错语法，而是用错地方：把&#34;IO 密集&#34;和&#34;CPU 密集&#34;混在一个事件循环里，或者在同步测试框架里硬塞 async。2025 年把测试基础设施（Mock WS 服务、设备调度、SSE 推送）整体迁到 async…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2025/08/10/Python%E5%BC%82%E6%AD%A5%E5%B9%B6%E5%8F%91%E5%9C%A8%E6%B5%8B%E8%AF%95%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E9%87%8C%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>Python 异步并发在测试基础设施里的正确用法</h1>
-      <div class="info">
-        <time datetime="2025-08-10T12:10:00.000Z">2025-08-10</time>
-        <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-        <span>1.2k 字，约 4 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%88%A4%E6%96%AD%E6%A0%87%E5%87%86%E4%BD%A0%E7%9A%84%E7%93%B6%E9%A2%88%E5%9C%A8%E7%AD%89%E5%BE%85%E5%90%97"><span class="toc-text"> 一、判断标准：你的瓶颈在等待吗</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E9%87%8C%E7%9A%84%E4%B8%89%E4%B8%AA%E7%BA%AA%E5%BE%8B"><span class="toc-text"> 二、事件循环里的三个纪律</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E5%9C%A8%E5%8D%8F%E7%A8%8B%E9%87%8C%E8%B7%91%E9%98%BB%E5%A1%9E%E8%B0%83%E7%94%A8"><span class="toc-text"> 1. 禁止在协程里跑阻塞调用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BB%BB%E5%8A%A1%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E8%A6%81%E5%8F%AF%E5%8F%96%E6%B6%88"><span class="toc-text"> 2. 任务生命周期要可取消</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%83%8C%E5%8E%8B%E8%A6%81%E6%98%BE%E5%BC%8F"><span class="toc-text"> 3. 背压要显式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C-pytest-%E7%9A%84%E8%BE%B9%E7%95%8C"><span class="toc-text"> 三、和 pytest 的边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7async-%E4%BB%A3%E7%A0%81%E5%87%BA%E4%BA%8B%E6%97%B6%E6%9C%80%E9%9A%BE%E6%9F%A5"><span class="toc-text"> 四、可观测性：async 代码出事时最难查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></details>
-    <div class="prose"><p>asyncio 最大的误用不是写错语法，而是<strong>用错地方</strong>：把&quot;IO 密集&quot;和&quot;CPU 密集&quot;混在一个事件循环里，或者在同步测试框架里硬塞 async。2025 年把测试基础设施（Mock WS 服务、设备调度、SSE 推送）整体迁到 asyncio，这篇总结哪些地方该异步、哪些地方坚持同步。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>Python异步并发在测试基础设施里的正确用法.md</span></div><div class="win-body">
+      <header>
+        <h1>Python 异步并发在测试基础设施里的正确用法</h1>
+        <div class="info">
+          <time datetime="2025-08-10T12:10:00.000Z">2025-08-10</time>
+          <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+          <span>1.2k 字，约 4 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%88%A4%E6%96%AD%E6%A0%87%E5%87%86%E4%BD%A0%E7%9A%84%E7%93%B6%E9%A2%88%E5%9C%A8%E7%AD%89%E5%BE%85%E5%90%97"><span class="toc-text"> 一、判断标准：你的瓶颈在等待吗</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E9%87%8C%E7%9A%84%E4%B8%89%E4%B8%AA%E7%BA%AA%E5%BE%8B"><span class="toc-text"> 二、事件循环里的三个纪律</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E5%9C%A8%E5%8D%8F%E7%A8%8B%E9%87%8C%E8%B7%91%E9%98%BB%E5%A1%9E%E8%B0%83%E7%94%A8"><span class="toc-text"> 1. 禁止在协程里跑阻塞调用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BB%BB%E5%8A%A1%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E8%A6%81%E5%8F%AF%E5%8F%96%E6%B6%88"><span class="toc-text"> 2. 任务生命周期要可取消</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%83%8C%E5%8E%8B%E8%A6%81%E6%98%BE%E5%BC%8F"><span class="toc-text"> 3. 背压要显式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C-pytest-%E7%9A%84%E8%BE%B9%E7%95%8C"><span class="toc-text"> 三、和 pytest 的边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7async-%E4%BB%A3%E7%A0%81%E5%87%BA%E4%BA%8B%E6%97%B6%E6%9C%80%E9%9A%BE%E6%9F%A5"><span class="toc-text"> 四、可观测性：async 代码出事时最难查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></details>
+      <div class="prose"><p>asyncio 最大的误用不是写错语法，而是<strong>用错地方</strong>：把&quot;IO 密集&quot;和&quot;CPU 密集&quot;混在一个事件循环里，或者在同步测试框架里硬塞 async。2025 年把测试基础设施（Mock WS 服务、设备调度、SSE 推送）整体迁到 asyncio，这篇总结哪些地方该异步、哪些地方坚持同步。</p>
 <h2 id="一-判断标准你的瓶颈在等待吗"><a class="markdownIt-Anchor" href="#一-判断标准你的瓶颈在等待吗"></a> 一、判断标准：你的瓶颈在等待吗</h2>
 <p>异步化的收益公式：<strong>并发数 × 等待时间占比</strong>。测试基础设施里各组件的画像：</p>
 <table>
@@ -146,26 +159,27 @@
 <h2 id="五-小结"><a class="markdownIt-Anchor" href="#五-小结"></a> 五、小结</h2>
 <p>asyncio 在测试基础设施里的正确姿势：<strong>IO 密集组件（Mock WS、心跳聚合、结果回收）用 asyncio，CPU 活和同步框架坚持原样</strong>；事件循环三纪律（不阻塞、可取消、显式背压）；测试边界跨进程隔离。异步不是架构信仰，是&quot;等待占比 80%&quot;这个数字的函数。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/Python/">#Python</a><a href="/tags/asyncio/">#asyncio</a><a href="/tags/%E5%B9%B6%E5%8F%91/">#并发</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2025/07/22/%E7%81%B0%E5%BA%A6%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E8%AE%A9%E6%96%B0%E7%89%88%E6%9C%AC%E5%85%88%E8%A2%AB1%EF%BC%85%E7%9A%84%E7%94%A8%E6%88%B7%E9%AA%8C%E8%AF%81/"><small>新一篇</small>灰度测试实战：让新版本先被 1% 的用户验证</a>
-        <a rel="prev" href="/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/"><small>旧一篇</small>SSE 实时推流：测试平台日志与状态推送的完整实践</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/08/10/Python%E5%BC%82%E6%AD%A5%E5%B9%B6%E5%8F%91%E5%9C%A8%E6%B5%8B%E8%AF%95%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E9%87%8C%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95/" data-id="Python异步并发在测试基础设施里的正确用法">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%88%A4%E6%96%AD%E6%A0%87%E5%87%86%E4%BD%A0%E7%9A%84%E7%93%B6%E9%A2%88%E5%9C%A8%E7%AD%89%E5%BE%85%E5%90%97"><span class="toc-text"> 一、判断标准：你的瓶颈在等待吗</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E9%87%8C%E7%9A%84%E4%B8%89%E4%B8%AA%E7%BA%AA%E5%BE%8B"><span class="toc-text"> 二、事件循环里的三个纪律</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E5%9C%A8%E5%8D%8F%E7%A8%8B%E9%87%8C%E8%B7%91%E9%98%BB%E5%A1%9E%E8%B0%83%E7%94%A8"><span class="toc-text"> 1. 禁止在协程里跑阻塞调用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BB%BB%E5%8A%A1%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E8%A6%81%E5%8F%AF%E5%8F%96%E6%B6%88"><span class="toc-text"> 2. 任务生命周期要可取消</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%83%8C%E5%8E%8B%E8%A6%81%E6%98%BE%E5%BC%8F"><span class="toc-text"> 3. 背压要显式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C-pytest-%E7%9A%84%E8%BE%B9%E7%95%8C"><span class="toc-text"> 三、和 pytest 的边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7async-%E4%BB%A3%E7%A0%81%E5%87%BA%E4%BA%8B%E6%97%B6%E6%9C%80%E9%9A%BE%E6%9F%A5"><span class="toc-text"> 四、可观测性：async 代码出事时最难查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/Python/">#Python</a><a href="/tags/asyncio/">#asyncio</a><a href="/tags/%E5%B9%B6%E5%8F%91/">#并发</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2025/07/22/%E7%81%B0%E5%BA%A6%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%EF%BC%9A%E8%AE%A9%E6%96%B0%E7%89%88%E6%9C%AC%E5%85%88%E8%A2%AB1%EF%BC%85%E7%9A%84%E7%94%A8%E6%88%B7%E9%AA%8C%E8%AF%81/"><small>新一篇</small>灰度测试实战：让新版本先被 1% 的用户验证</a>
+      <a rel="prev" href="/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/"><small>旧一篇</small>SSE 实时推流：测试平台日志与状态推送的完整实践</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/08/10/Python%E5%BC%82%E6%AD%A5%E5%B9%B6%E5%8F%91%E5%9C%A8%E6%B5%8B%E8%AF%95%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E9%87%8C%E7%9A%84%E6%AD%A3%E7%A1%AE%E7%94%A8%E6%B3%95/" data-id="Python异步并发在测试基础设施里的正确用法">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%88%A4%E6%96%AD%E6%A0%87%E5%87%86%E4%BD%A0%E7%9A%84%E7%93%B6%E9%A2%88%E5%9C%A8%E7%AD%89%E5%BE%85%E5%90%97"><span class="toc-text"> 一、判断标准：你的瓶颈在等待吗</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E9%87%8C%E7%9A%84%E4%B8%89%E4%B8%AA%E7%BA%AA%E5%BE%8B"><span class="toc-text"> 二、事件循环里的三个纪律</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E5%9C%A8%E5%8D%8F%E7%A8%8B%E9%87%8C%E8%B7%91%E9%98%BB%E5%A1%9E%E8%B0%83%E7%94%A8"><span class="toc-text"> 1. 禁止在协程里跑阻塞调用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BB%BB%E5%8A%A1%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E8%A6%81%E5%8F%AF%E5%8F%96%E6%B6%88"><span class="toc-text"> 2. 任务生命周期要可取消</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%83%8C%E5%8E%8B%E8%A6%81%E6%98%BE%E5%BC%8F"><span class="toc-text"> 3. 背压要显式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C-pytest-%E7%9A%84%E8%BE%B9%E7%95%8C"><span class="toc-text"> 三、和 pytest 的边界</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7async-%E4%BB%A3%E7%A0%81%E5%87%BA%E4%BA%8B%E6%97%B6%E6%9C%80%E9%9A%BE%E6%9F%A5"><span class="toc-text"> 四、可观测性：async 代码出事时最难查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

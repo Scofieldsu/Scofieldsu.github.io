@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2023-06-28T12:20:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.985Z">
+<meta property="article:modified_time" content="2023-06-28T12:20:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="用例设计">
 <meta property="article:tag" content="等价类">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="“按需求写用例&#34;是新人第一直觉，也是天花板最低的方法——需求文档写得越细，用例越&#34;正确”，而 bug 恰恰藏在需求没写的地方。这篇讲用例设计的三个层次：正确性、完整性、风险优先级，以及怎么从&#34;翻译需求&#34;进化到&#34;驱动风险&#34;。 一、第一层：正确…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2023/06/28/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%9A%E4%BB%8E%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%88%B0%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>用例设计方法论：从&#34;需求翻译&#34;到&#34;风险驱动&#34;</h1>
-      <div class="info">
-        <time datetime="2023-06-28T12:20:00.000Z">2023-06-28</time>
-        <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-        <span>1.5k 字，约 5 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%8A%8A%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%AF%B9"><span class="toc-text"> 一、第一层：正确性（把需求翻译对）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%9C%80%E6%B1%82%E6%AD%A7%E4%B9%89%E5%85%88%E8%A1%8C"><span class="toc-text"> 1. 需求歧义先行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%AD%89%E4%BB%B7%E7%B1%BB-%E8%BE%B9%E7%95%8C%E7%9A%84%E6%A0%87%E5%87%86%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 2. 等价类 + 边界的标准动作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%AE%8C%E6%95%B4%E6%80%A7%E8%A6%86%E7%9B%96%E9%9C%80%E6%B1%82%E4%B9%8B%E5%A4%96%E7%9A%84%E9%9D%A2"><span class="toc-text"> 二、第二层：完整性（覆盖需求之外的面）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%8A%B6%E6%80%81%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 1. 状态维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%B6%E5%BA%8F%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 2. 时序维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 3. 数据维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%8E%AF%E5%A2%83%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 4. 环境维度</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%AC%AC%E4%B8%89%E5%B1%82%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8%E6%8A%8A%E6%9C%89%E9%99%90%E7%94%A8%E4%BE%8B%E6%8A%95%E7%BB%99%E6%9C%80%E5%8F%AF%E8%83%BD%E5%87%BA%E4%BA%8B%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-text"> 三、第三层：风险驱动（把有限用例投给最可能出事的地方）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7%E5%8C%96%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E7%9A%84%E8%BD%BD%E4%BD%93"><span class="toc-text"> 四、用例资产化：设计方法的载体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></details>
-    <div class="prose"><p>“按需求写用例&quot;是新人第一直觉，也是天花板最低的方法——需求文档写得越细，用例越&quot;正确”，<strong>而 bug 恰恰藏在需求没写的地方</strong>。这篇讲用例设计的三个层次：正确性、完整性、风险优先级，以及怎么从&quot;翻译需求&quot;进化到&quot;驱动风险&quot;。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>用例设计方法论：从需求翻译到风险驱动.md</span></div><div class="win-body">
+      <header>
+        <h1>用例设计方法论：从&#34;需求翻译&#34;到&#34;风险驱动&#34;</h1>
+        <div class="info">
+          <time datetime="2023-06-28T12:20:00.000Z">2023-06-28</time>
+          <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+          <span>1.5k 字，约 5 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%8A%8A%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%AF%B9"><span class="toc-text"> 一、第一层：正确性（把需求翻译对）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%9C%80%E6%B1%82%E6%AD%A7%E4%B9%89%E5%85%88%E8%A1%8C"><span class="toc-text"> 1. 需求歧义先行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%AD%89%E4%BB%B7%E7%B1%BB-%E8%BE%B9%E7%95%8C%E7%9A%84%E6%A0%87%E5%87%86%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 2. 等价类 + 边界的标准动作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%AE%8C%E6%95%B4%E6%80%A7%E8%A6%86%E7%9B%96%E9%9C%80%E6%B1%82%E4%B9%8B%E5%A4%96%E7%9A%84%E9%9D%A2"><span class="toc-text"> 二、第二层：完整性（覆盖需求之外的面）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%8A%B6%E6%80%81%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 1. 状态维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%B6%E5%BA%8F%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 2. 时序维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 3. 数据维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%8E%AF%E5%A2%83%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 4. 环境维度</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%AC%AC%E4%B8%89%E5%B1%82%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8%E6%8A%8A%E6%9C%89%E9%99%90%E7%94%A8%E4%BE%8B%E6%8A%95%E7%BB%99%E6%9C%80%E5%8F%AF%E8%83%BD%E5%87%BA%E4%BA%8B%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-text"> 三、第三层：风险驱动（把有限用例投给最可能出事的地方）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7%E5%8C%96%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E7%9A%84%E8%BD%BD%E4%BD%93"><span class="toc-text"> 四、用例资产化：设计方法的载体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></details>
+      <div class="prose"><p>“按需求写用例&quot;是新人第一直觉，也是天花板最低的方法——需求文档写得越细，用例越&quot;正确”，<strong>而 bug 恰恰藏在需求没写的地方</strong>。这篇讲用例设计的三个层次：正确性、完整性、风险优先级，以及怎么从&quot;翻译需求&quot;进化到&quot;驱动风险&quot;。</p>
 <h2 id="一-第一层正确性把需求翻译对"><a class="markdownIt-Anchor" href="#一-第一层正确性把需求翻译对"></a> 一、第一层：正确性（把需求翻译对）</h2>
 <p>最基础但最常被低估：<strong>用例先验证&quot;需求本身&quot;，再验证&quot;实现&quot;</strong>。</p>
 <h3 id="1-需求歧义先行"><a class="markdownIt-Anchor" href="#1-需求歧义先行"></a> 1. 需求歧义先行</h3>
@@ -120,26 +133,27 @@
 <h2 id="五-小结"><a class="markdownIt-Anchor" href="#五-小结"></a> 五、小结</h2>
 <p>用例设计的三层递进：<strong>正确性</strong>（假设显式化 + 等价类抽样）、<strong>完整性</strong>（状态/时序/数据/环境四维度）、<strong>风险驱动</strong>（失效概率 × 影响，用例投给最可能出事处）。从&quot;需求翻译&quot;到&quot;风险驱动&quot;的分水岭是一个问题的转变：翻译问&quot;需求说了什么&quot;，风险驱动问&quot;<strong>哪里会出事，出了事多疼</strong>&quot;。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1/">#用例设计</a><a href="/tags/%E7%AD%89%E4%BB%B7%E7%B1%BB/">#等价类</a><a href="/tags/%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/">#风险驱动</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2023/06/12/Flask%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%A8%A1%E5%9D%97%E6%B3%A8%E5%86%8C%E3%80%81%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6%E4%B8%8A%E4%B8%8B%E6%96%87/"><small>新一篇</small>Flask 测试平台后端架构：模块注册、配置与运行时上下文</a>
-        <a rel="prev" href="/2023/09/25/%E7%94%A8MockWebSocket%E6%9C%8D%E5%8A%A1%E8%A7%A3%E8%80%A6App%E4%B8%8E%E5%90%8E%E7%AB%AF%E7%9A%84%E8%81%94%E8%B0%83/"><small>旧一篇</small>用 Mock WebSocket 服务解耦 App 与后端的联调</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2023/06/28/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%9A%E4%BB%8E%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%88%B0%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/" data-id="用例设计方法论：从需求翻译到风险驱动">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%8A%8A%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%AF%B9"><span class="toc-text"> 一、第一层：正确性（把需求翻译对）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%9C%80%E6%B1%82%E6%AD%A7%E4%B9%89%E5%85%88%E8%A1%8C"><span class="toc-text"> 1. 需求歧义先行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%AD%89%E4%BB%B7%E7%B1%BB-%E8%BE%B9%E7%95%8C%E7%9A%84%E6%A0%87%E5%87%86%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 2. 等价类 + 边界的标准动作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%AE%8C%E6%95%B4%E6%80%A7%E8%A6%86%E7%9B%96%E9%9C%80%E6%B1%82%E4%B9%8B%E5%A4%96%E7%9A%84%E9%9D%A2"><span class="toc-text"> 二、第二层：完整性（覆盖需求之外的面）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%8A%B6%E6%80%81%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 1. 状态维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%B6%E5%BA%8F%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 2. 时序维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 3. 数据维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%8E%AF%E5%A2%83%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 4. 环境维度</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%AC%AC%E4%B8%89%E5%B1%82%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8%E6%8A%8A%E6%9C%89%E9%99%90%E7%94%A8%E4%BE%8B%E6%8A%95%E7%BB%99%E6%9C%80%E5%8F%AF%E8%83%BD%E5%87%BA%E4%BA%8B%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-text"> 三、第三层：风险驱动（把有限用例投给最可能出事的地方）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7%E5%8C%96%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E7%9A%84%E8%BD%BD%E4%BD%93"><span class="toc-text"> 四、用例资产化：设计方法的载体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1/">#用例设计</a><a href="/tags/%E7%AD%89%E4%BB%B7%E7%B1%BB/">#等价类</a><a href="/tags/%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/">#风险驱动</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2023/06/12/Flask%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%A8%A1%E5%9D%97%E6%B3%A8%E5%86%8C%E3%80%81%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6%E4%B8%8A%E4%B8%8B%E6%96%87/"><small>新一篇</small>Flask 测试平台后端架构：模块注册、配置与运行时上下文</a>
+      <a rel="prev" href="/2023/09/25/%E7%94%A8MockWebSocket%E6%9C%8D%E5%8A%A1%E8%A7%A3%E8%80%A6App%E4%B8%8E%E5%90%8E%E7%AB%AF%E7%9A%84%E8%81%94%E8%B0%83/"><small>旧一篇</small>用 Mock WebSocket 服务解耦 App 与后端的联调</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2023/06/28/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%9A%E4%BB%8E%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%88%B0%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/" data-id="用例设计方法论：从需求翻译到风险驱动">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E7%AC%AC%E4%B8%80%E5%B1%82%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%8A%8A%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%AF%B9"><span class="toc-text"> 一、第一层：正确性（把需求翻译对）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%9C%80%E6%B1%82%E6%AD%A7%E4%B9%89%E5%85%88%E8%A1%8C"><span class="toc-text"> 1. 需求歧义先行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%AD%89%E4%BB%B7%E7%B1%BB-%E8%BE%B9%E7%95%8C%E7%9A%84%E6%A0%87%E5%87%86%E5%8A%A8%E4%BD%9C"><span class="toc-text"> 2. 等价类 + 边界的标准动作</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%AE%8C%E6%95%B4%E6%80%A7%E8%A6%86%E7%9B%96%E9%9C%80%E6%B1%82%E4%B9%8B%E5%A4%96%E7%9A%84%E9%9D%A2"><span class="toc-text"> 二、第二层：完整性（覆盖需求之外的面）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%8A%B6%E6%80%81%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 1. 状态维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%B6%E5%BA%8F%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 2. 时序维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 3. 数据维度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%8E%AF%E5%A2%83%E7%BB%B4%E5%BA%A6"><span class="toc-text"> 4. 环境维度</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%AC%AC%E4%B8%89%E5%B1%82%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8%E6%8A%8A%E6%9C%89%E9%99%90%E7%94%A8%E4%BE%8B%E6%8A%95%E7%BB%99%E6%9C%80%E5%8F%AF%E8%83%BD%E5%87%BA%E4%BA%8B%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-text"> 三、第三层：风险驱动（把有限用例投给最可能出事的地方）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7%E5%8C%96%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E7%9A%84%E8%BD%BD%E4%BD%93"><span class="toc-text"> 四、用例资产化：设计方法的载体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

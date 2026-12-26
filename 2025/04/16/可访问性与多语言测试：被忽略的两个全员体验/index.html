@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2025-04-16T12:10:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.984Z">
+<meta property="article:modified_time" content="2025-04-16T12:10:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="前端测试">
 <meta property="article:tag" content="可访问性">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="可访问性（a11y）和多语言（i18n）是自动化体系里最容易被排到最后的两块——“我们用户又不用读屏”“我们只面向中文”。但事实是：a11y 问题 80% 同时也是普通用户的问题（焦点管理坏的页面，键盘用户和触屏用户都遭殃），而&#34;只面向中文…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2025/04/16/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%A2%AB%E5%BF%BD%E7%95%A5%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A8%E5%91%98%E4%BD%93%E9%AA%8C/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>可访问性与多语言测试：被忽略的两个&#34;全员体验&#34;</h1>
-      <div class="info">
-        <time datetime="2025-04-16T12:10:00.000Z">2025-04-16</time>
-        <a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">专项测试</a>
-        <span>1.5k 字，约 6 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%BB%8E%E5%90%88%E8%A7%84%E9%A1%B9%E5%88%B0%E8%B4%A8%E9%87%8F%E9%A1%B9"><span class="toc-text"> 一、可访问性：从&quot;合规项&quot;到&quot;质量项&quot;</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%8C%89%E5%8F%91%E7%94%9F%E9%A2%91%E7%8E%87%E6%8E%92%E5%BA%8F"><span class="toc-text"> 1. 核心问题清单（按发生频率排序）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96axe-core-%E8%BF%9B%E5%9B%9E%E5%BD%92"><span class="toc-text"> 2. 自动化：axe-core 进回归</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%94%AE%E7%9B%98%E8%B5%B0%E6%9F%A5%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E4%B8%8D%E5%88%B0%E7%9A%84-20"><span class="toc-text"> 3. 键盘走查：自动化测不到的 20%</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%8A%8A%E6%96%87%E6%A1%88%E4%BB%8E%E4%BB%A3%E7%A0%81%E9%87%8C%E8%B5%B6%E5%87%BA%E5%8E%BB"><span class="toc-text"> 二、多语言：把&quot;文案&quot;从代码里赶出去</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-i18n-%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-text"> 1. i18n 问题清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%89%E4%BB%B6%E5%A5%97"><span class="toc-text"> 2. 自动化三件套</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%B7%B1%E8%89%B2%E6%A8%A1%E5%BC%8F-%E8%AF%AD%E8%A8%80%E7%BB%84%E5%90%88%E7%88%86%E7%82%B8%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A4%84%E7%90%86"><span class="toc-text"> 3. 深色模式 × 语言：组合爆炸的正确处理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C%E4%BD%93%E7%B3%BB%E7%9A%84%E5%85%B6%E4%BB%96%E9%83%A8%E5%88%86%E6%80%8E%E4%B9%88%E6%8E%A5"><span class="toc-text"> 三、和体系的其他部分怎么接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></details>
-    <div class="prose"><p>可访问性（a11y）和多语言（i18n）是自动化体系里最容易被排到最后的两块——“我们用户又不用读屏”“我们只面向中文”。但事实是：<strong>a11y 问题 80% 同时也是普通用户的问题</strong>（焦点管理坏的页面，键盘用户和触屏用户都遭殃），而&quot;只面向中文&quot;的系统，文案写死在代码里，出海那天全都要重写。这篇讲怎么把这两块变成可自动化的常规测试。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>可访问性与多语言测试：被忽略的两个全员体验.md</span></div><div class="win-body">
+      <header>
+        <h1>可访问性与多语言测试：被忽略的两个&#34;全员体验&#34;</h1>
+        <div class="info">
+          <time datetime="2025-04-16T12:10:00.000Z">2025-04-16</time>
+          <a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">专项测试</a>
+          <span>1.5k 字，约 6 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%BB%8E%E5%90%88%E8%A7%84%E9%A1%B9%E5%88%B0%E8%B4%A8%E9%87%8F%E9%A1%B9"><span class="toc-text"> 一、可访问性：从&quot;合规项&quot;到&quot;质量项&quot;</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%8C%89%E5%8F%91%E7%94%9F%E9%A2%91%E7%8E%87%E6%8E%92%E5%BA%8F"><span class="toc-text"> 1. 核心问题清单（按发生频率排序）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96axe-core-%E8%BF%9B%E5%9B%9E%E5%BD%92"><span class="toc-text"> 2. 自动化：axe-core 进回归</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%94%AE%E7%9B%98%E8%B5%B0%E6%9F%A5%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E4%B8%8D%E5%88%B0%E7%9A%84-20"><span class="toc-text"> 3. 键盘走查：自动化测不到的 20%</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%8A%8A%E6%96%87%E6%A1%88%E4%BB%8E%E4%BB%A3%E7%A0%81%E9%87%8C%E8%B5%B6%E5%87%BA%E5%8E%BB"><span class="toc-text"> 二、多语言：把&quot;文案&quot;从代码里赶出去</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-i18n-%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-text"> 1. i18n 问题清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%89%E4%BB%B6%E5%A5%97"><span class="toc-text"> 2. 自动化三件套</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%B7%B1%E8%89%B2%E6%A8%A1%E5%BC%8F-%E8%AF%AD%E8%A8%80%E7%BB%84%E5%90%88%E7%88%86%E7%82%B8%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A4%84%E7%90%86"><span class="toc-text"> 3. 深色模式 × 语言：组合爆炸的正确处理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C%E4%BD%93%E7%B3%BB%E7%9A%84%E5%85%B6%E4%BB%96%E9%83%A8%E5%88%86%E6%80%8E%E4%B9%88%E6%8E%A5"><span class="toc-text"> 三、和体系的其他部分怎么接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></details>
+      <div class="prose"><p>可访问性（a11y）和多语言（i18n）是自动化体系里最容易被排到最后的两块——“我们用户又不用读屏”“我们只面向中文”。但事实是：<strong>a11y 问题 80% 同时也是普通用户的问题</strong>（焦点管理坏的页面，键盘用户和触屏用户都遭殃），而&quot;只面向中文&quot;的系统，文案写死在代码里，出海那天全都要重写。这篇讲怎么把这两块变成可自动化的常规测试。</p>
 <h2 id="一-可访问性从合规项到质量项"><a class="markdownIt-Anchor" href="#一-可访问性从合规项到质量项"></a> 一、可访问性：从&quot;合规项&quot;到&quot;质量项&quot;</h2>
 <h3 id="1-核心问题清单按发生频率排序"><a class="markdownIt-Anchor" href="#1-核心问题清单按发生频率排序"></a> 1. 核心问题清单（按发生频率排序）</h3>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">1. 焦点管理（40%）</span><br><span class="line">   - 弹窗打开后焦点没进去（Tab 还在底层页面）</span><br><span class="line">   - 弹窗关闭后焦点没回来</span><br><span class="line">   - 单页应用路由切换后焦点回到 &lt;body&gt;（读屏用户&quot;迷失&quot;）</span><br><span class="line">2. 可访问名称缺失（25%）</span><br><span class="line">   - 纯图标按钮没有 aria-label（&quot;这个按钮是干嘛的？&quot;）</span><br><span class="line">   - 图片没有 alt / 装饰图没有 alt=&quot;&quot;</span><br><span class="line">3. 对比度不足（15%）</span><br><span class="line">   - 灰字灰底（WCAG AA 要求正文 4.5:1）</span><br><span class="line">   - 深色模式下的&quot;设计稿看着行&quot;</span><br><span class="line">4. 语义结构（10%）</span><br><span class="line">   - 用 &lt;div&gt; 假装按钮（点不了、读不了）</span><br><span class="line">   - 标题层级跳级（h1 → h3）</span><br><span class="line">5. 动效（10%）</span><br><span class="line">   - 闪烁内容（光敏癫痫风险）</span><br><span class="line">   - 没尊重 prefers-reduced-motion</span><br></pre></td></tr></table></figure>
@@ -104,26 +117,27 @@
 <h2 id="四-小结"><a class="markdownIt-Anchor" href="#四-小结"></a> 四、小结</h2>
 <p>两块&quot;被忽略的体验&quot;的落地路径：<strong>a11y = axe 门禁（critical 为 0）+ 焦点走查脚本 + 基线只减不增</strong>；<strong>i18n = lint 赶文案 + role 化断言 + 语言矩阵参数化 + 发版前全组合截图</strong>。核心认知：a11y 问题 80% 是普通用户问题（修它就是修质量），i18n 债务拖到出海那天是重写成本（修它就是修架构）。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/%E5%89%8D%E7%AB%AF%E6%B5%8B%E8%AF%95/">#前端测试</a><a href="/tags/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7/">#可访问性</a><a href="/tags/i18n/">#i18n</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2025/02/20/%E6%89%8B%E6%9C%BA%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA%EF%BC%9A%E4%BB%8E5%E5%8F%B0%E5%88%B050%E5%8F%B0%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E8%B0%83%E5%BA%A6/"><small>新一篇</small>手机设备农场：从 5 台到 50 台的自动化调度</a>
-        <a rel="prev" href="/2025/05/15/%E6%8E%A5%E5%8F%A3%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BB%8E%E8%B7%91%E8%84%9A%E6%9C%AC%E5%88%B0%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7/"><small>旧一篇</small>接口自动化平台设计：从&#34;跑脚本&#34;到&#34;用例资产&#34;</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/04/16/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%A2%AB%E5%BF%BD%E7%95%A5%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A8%E5%91%98%E4%BD%93%E9%AA%8C/" data-id="可访问性与多语言测试：被忽略的两个全员体验">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%BB%8E%E5%90%88%E8%A7%84%E9%A1%B9%E5%88%B0%E8%B4%A8%E9%87%8F%E9%A1%B9"><span class="toc-text"> 一、可访问性：从&quot;合规项&quot;到&quot;质量项&quot;</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%8C%89%E5%8F%91%E7%94%9F%E9%A2%91%E7%8E%87%E6%8E%92%E5%BA%8F"><span class="toc-text"> 1. 核心问题清单（按发生频率排序）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96axe-core-%E8%BF%9B%E5%9B%9E%E5%BD%92"><span class="toc-text"> 2. 自动化：axe-core 进回归</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%94%AE%E7%9B%98%E8%B5%B0%E6%9F%A5%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E4%B8%8D%E5%88%B0%E7%9A%84-20"><span class="toc-text"> 3. 键盘走查：自动化测不到的 20%</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%8A%8A%E6%96%87%E6%A1%88%E4%BB%8E%E4%BB%A3%E7%A0%81%E9%87%8C%E8%B5%B6%E5%87%BA%E5%8E%BB"><span class="toc-text"> 二、多语言：把&quot;文案&quot;从代码里赶出去</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-i18n-%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-text"> 1. i18n 问题清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%89%E4%BB%B6%E5%A5%97"><span class="toc-text"> 2. 自动化三件套</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%B7%B1%E8%89%B2%E6%A8%A1%E5%BC%8F-%E8%AF%AD%E8%A8%80%E7%BB%84%E5%90%88%E7%88%86%E7%82%B8%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A4%84%E7%90%86"><span class="toc-text"> 3. 深色模式 × 语言：组合爆炸的正确处理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C%E4%BD%93%E7%B3%BB%E7%9A%84%E5%85%B6%E4%BB%96%E9%83%A8%E5%88%86%E6%80%8E%E4%B9%88%E6%8E%A5"><span class="toc-text"> 三、和体系的其他部分怎么接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/%E5%89%8D%E7%AB%AF%E6%B5%8B%E8%AF%95/">#前端测试</a><a href="/tags/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7/">#可访问性</a><a href="/tags/i18n/">#i18n</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2025/02/20/%E6%89%8B%E6%9C%BA%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA%EF%BC%9A%E4%BB%8E5%E5%8F%B0%E5%88%B050%E5%8F%B0%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E8%B0%83%E5%BA%A6/"><small>新一篇</small>手机设备农场：从 5 台到 50 台的自动化调度</a>
+      <a rel="prev" href="/2025/05/15/%E6%8E%A5%E5%8F%A3%E8%87%AA%E5%8A%A8%E5%8C%96%E5%B9%B3%E5%8F%B0%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BB%8E%E8%B7%91%E8%84%9A%E6%9C%AC%E5%88%B0%E7%94%A8%E4%BE%8B%E8%B5%84%E4%BA%A7/"><small>旧一篇</small>接口自动化平台设计：从&#34;跑脚本&#34;到&#34;用例资产&#34;</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/04/16/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%A2%AB%E5%BF%BD%E7%95%A5%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A8%E5%91%98%E4%BD%93%E9%AA%8C/" data-id="可访问性与多语言测试：被忽略的两个全员体验">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%BB%8E%E5%90%88%E8%A7%84%E9%A1%B9%E5%88%B0%E8%B4%A8%E9%87%8F%E9%A1%B9"><span class="toc-text"> 一、可访问性：从&quot;合规项&quot;到&quot;质量项&quot;</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%8C%89%E5%8F%91%E7%94%9F%E9%A2%91%E7%8E%87%E6%8E%92%E5%BA%8F"><span class="toc-text"> 1. 核心问题清单（按发生频率排序）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96axe-core-%E8%BF%9B%E5%9B%9E%E5%BD%92"><span class="toc-text"> 2. 自动化：axe-core 进回归</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%94%AE%E7%9B%98%E8%B5%B0%E6%9F%A5%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E4%B8%8D%E5%88%B0%E7%9A%84-20"><span class="toc-text"> 3. 键盘走查：自动化测不到的 20%</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%8A%8A%E6%96%87%E6%A1%88%E4%BB%8E%E4%BB%A3%E7%A0%81%E9%87%8C%E8%B5%B6%E5%87%BA%E5%8E%BB"><span class="toc-text"> 二、多语言：把&quot;文案&quot;从代码里赶出去</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-i18n-%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-text"> 1. i18n 问题清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%87%AA%E5%8A%A8%E5%8C%96%E4%B8%89%E4%BB%B6%E5%A5%97"><span class="toc-text"> 2. 自动化三件套</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%B7%B1%E8%89%B2%E6%A8%A1%E5%BC%8F-%E8%AF%AD%E8%A8%80%E7%BB%84%E5%90%88%E7%88%86%E7%82%B8%E7%9A%84%E6%AD%A3%E7%A1%AE%E5%A4%84%E7%90%86"><span class="toc-text"> 3. 深色模式 × 语言：组合爆炸的正确处理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E5%92%8C%E4%BD%93%E7%B3%BB%E7%9A%84%E5%85%B6%E4%BB%96%E9%83%A8%E5%88%86%E6%80%8E%E4%B9%88%E6%8E%A5"><span class="toc-text"> 三、和体系的其他部分怎么接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 四、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

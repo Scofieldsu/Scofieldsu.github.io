@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -18,16 +18,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="俞元的博客。写 AI Agent 怎么测、测试平台怎么做，也写自己做的小工具。">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/page/5/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -48,111 +48,177 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
-<div class="wrap">
+<div class="wrap cols">
+  <div>
+    <div class="grid">
+      <article class="card big">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <rect x="112" y="40" width="82" height="148" rx="14" fill="var(--a)"/><rect x="121" y="56" width="64" height="112" rx="5" fill="var(--w)"/>
+    <rect x="206" y="58" width="82" height="130" rx="14" fill="var(--b)"/><rect x="215" y="73" width="64" height="96" rx="5" fill="var(--w)"/>
+    <path d="M138 110l11 12 20-24" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="226" y="88" width="42" height="7" rx="3.5" fill="var(--k)" opacity=".3"/><rect x="226" y="104" width="30" height="7" rx="3.5" fill="var(--k)" opacity=".3"/>
+    <circle cx="247" cy="137" r="13" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
+    <h2><a href="/2021/09/08/%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">客户端专项测试</a></h2>
+    <p></p>
+    <div class="info"><time datetime="2021-09-08T13:13:45.000Z">2021-09-08</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="66" y="38" width="268" height="150" rx="12" fill="var(--w)" stroke="var(--k)" stroke-opacity=".16"/>
+    <rect x="92" y="118" width="28" height="52" rx="5" fill="var(--a)"/><rect x="138" y="96" width="28" height="74" rx="5" fill="var(--b)"/><rect x="184" y="110" width="28" height="60" rx="5" fill="var(--a)"/><rect x="230" y="78" width="28" height="92" rx="5" fill="var(--r)"/><rect x="276" y="58" width="28" height="112" rx="5" fill="var(--a)"/>
+    <path d="M106 104l46-24 46 12 46-34 46-14" fill="none" stroke="var(--k)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2018/11/02/%E7%94%BB%E5%9B%BE%E5%B7%A5%E5%85%B7%E6%8E%A8%E8%8D%90/">画图工具推荐</a></h2>
+    <p>作为一个程序员要画啥图？UML类图？时序图？流程图？系统架构图？ 不仅仅如此，有时候我还会用思维导图记录一些东西 大学时期画的一个类…</p>
+    <div class="info"><time datetime="2018-11-01T19:09:23.000Z">2018-11-02</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="276" cy="74" r="32" fill="var(--r)"/>
+    <path d="M20 224v-44c44-10 70-54 116-58 40-4 60 34 98 30 50-6 86-34 146-26v98z" fill="var(--b)"/>
+    <path d="M20 224v-20c60 2 98-28 154-26 70 2 112 30 206 14v32z" fill="var(--a)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2018/11/01/%E5%85%B3%E4%BA%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3&%E5%93%A5%E5%BE%B7%E5%B7%B4%E8%B5%AB%E7%8C%9C%E6%83%B3&%E8%B4%A8%E6%95%B0%E7%9A%84%E7%A5%9E%E7%A7%98/">关于黎曼猜想&amp;哥德巴赫猜想&amp;质数的神秘</a></h2>
+    <p>黎曼猜想 哥德巴赫猜想任一大于2的偶数，都可表示成两个素数之和。 从欧拉乘积 到调和级数 再到黎曼函数。 为什么 当s=-1时， 当…</p>
+    <div class="info"><time datetime="2018-10-31T17:00:29.000Z">2018-11-01</time><span>3 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 66c-26-20-66-24-108-16v112c42-8 82-4 108 16 26-20 66-24 108-16V50c-42-8-82-4-108 16z" fill="var(--w)" stroke="var(--k)" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M200 66v112" stroke="var(--k)" stroke-width="3" opacity=".35"/><path d="M262 48v52l14-11 14 11V49z" fill="var(--r)"/>
+    <path d="M112 80q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 100q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 120q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 140q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2018/10/23/%E6%84%9F%E5%90%8C%E8%BA%AB%E5%8F%97%E7%9A%84%E9%80%A0%E6%A2%A6%E7%A9%BA%E9%97%B4/">感同身受的造梦空间</a></h2>
+    <p>把所有的懒于写作都归咎于那件事 --《我最好的朋友死了》。对曾经的我来说，写作是一件让我快乐的事情，不同于现在记笔记的快乐，笔记在于…</p>
+    <div class="info"><time datetime="2018-10-22T16:01:40.000Z">2018-10-23</time><span>2 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M132 64l-50 48 50 48M268 64l50 48-50 48" fill="none" stroke="var(--a)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M222 52l-44 120" stroke="var(--r)" stroke-width="12" stroke-linecap="round"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2018/10/20/%E5%85%B3%E4%BA%8E%E5%AD%97%E8%8A%82%E5%BA%8F%E7%9A%84%E5%A4%A7%E5%B0%8F%E7%AB%AF%E6%A8%A1%E5%BC%8F-%E5%AD%97%E8%8A%82%E4%B8%8E%E5%9F%BA%E7%A1%80%E7%B1%BB%E5%9E%8B%E7%9A%84%E8%BD%AC%E6%8D%A2/">字节序的大小端模式-字节与基础类型的转换</a></h2>
+    <p>字节序 与 字节对齐 java基础类型与字节类型转换 2.1 struct ==》 字节类型 2.2 基础类型 ==》 字节类型 2…</p>
+    <div class="info"><time datetime="2018-10-19T18:13:45.000Z">2018-10-20</time><span>7 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 66c-26-20-66-24-108-16v112c42-8 82-4 108 16 26-20 66-24 108-16V50c-42-8-82-4-108 16z" fill="var(--w)" stroke="var(--k)" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M200 66v112" stroke="var(--k)" stroke-width="3" opacity=".35"/><path d="M262 48v52l14-11 14 11V49z" fill="var(--r)"/>
+    <path d="M112 80q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 100q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 120q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 140q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2018/10/10/%E6%88%91%E4%BB%AC%E4%BB%8D%E6%9C%AA%E7%9F%A5%E9%81%93%E9%82%A3%E5%A4%A9%E6%89%80%E7%9C%8B%E8%A7%81%E7%9A%84%E8%8A%B1%E7%9A%84%E5%90%8D%E5%AD%97(%E6%9C%AA%E9%97%BB%E8%8A%B1%E5%90%8D)/">我们仍未知道那天所看见的花的名字(未闻花名)</a></h2>
+    <p>Secret Base ~君がくれたもの~（秘密基地~你给的东西~） --动漫《我们仍未知道那天所看见的花的名字》ED 君と夏の終わ…</p>
+    <div class="info"><time datetime="2018-10-10T13:44:23.000Z">2018-10-10</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="112" y="40" width="82" height="148" rx="14" fill="var(--a)"/><rect x="121" y="56" width="64" height="112" rx="5" fill="var(--w)"/>
+    <rect x="206" y="58" width="82" height="130" rx="14" fill="var(--b)"/><rect x="215" y="73" width="64" height="96" rx="5" fill="var(--w)"/>
+    <path d="M138 110l11 12 20-24" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="226" y="88" width="42" height="7" rx="3.5" fill="var(--k)" opacity=".3"/><rect x="226" y="104" width="30" height="7" rx="3.5" fill="var(--k)" opacity=".3"/>
+    <circle cx="247" cy="137" r="13" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2018/09/08/%E8%A3%85%E6%9C%BAApp%E5%A4%87%E5%BF%98/">装机App备忘</a></h2>
+    <p>windows系统重装之后整理需要安装软件和环境： 环境 python2.7 目前暂不用virtualenv管理多版本python环…</p>
+    <div class="info"><time datetime="2018-09-08T13:13:45.000Z">2018-09-08</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M48 70H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/><path d="M48 112H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/><path d="M48 154H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/>
+    <path d="M48 124h66l16-34 26 72 28-116 24 92 14-30h30l12 16h88" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="46" r="9" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2018/09/02/%E5%85%B3%E4%BA%8E%E7%89%B9%E6%96%AF%E6%8B%89%E7%BA%BF%E5%9C%88/">关于特斯拉线圈</a></h2>
+    <p></p>
+    <div class="info"><time datetime="2018-09-02T15:08:58.000Z">2018-09-02</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M132 64l-50 48 50 48M268 64l50 48-50 48" fill="none" stroke="var(--a)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M222 52l-44 120" stroke="var(--r)" stroke-width="12" stroke-linecap="round"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2018/05/09/%E5%88%9D%E8%AF%95Selenium/">初试 Selenium</a></h2>
+    <p>Selenium是一个开源的和便携式的自动化软件测试工具，用于测试Web应用程序有能力在不同的浏览器和操作系统运行。Selenium…</p>
+    <div class="info"><time datetime="2018-05-09T12:47:23.000Z">2018-05-09</time><span>1 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 66c-26-20-66-24-108-16v112c42-8 82-4 108 16 26-20 66-24 108-16V50c-42-8-82-4-108 16z" fill="var(--w)" stroke="var(--k)" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M200 66v112" stroke="var(--k)" stroke-width="3" opacity=".35"/><path d="M262 48v52l14-11 14 11V49z" fill="var(--r)"/>
+    <path d="M112 80q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 100q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 120q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/><path d="M112 140q36-4 70 8" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" opacity=".55"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+    <h2><a href="/2018/05/08/%E9%86%92%E6%9D%A5%E5%95%8A%EF%BC%8C%E9%BA%A6%E5%85%8B%E7%99%BD/">醒来啊，麦克白</a></h2>
+    <p>有幸在《见字如面》中看到王耀庆和张国立 来朗读 这两封信，大赞。 家宝公： 来信收到。我们从故乡回京刚十天，过一周左右又得去香港两个…</p>
+    <div class="info"><time datetime="2018-05-08T15:02:10.000Z">2018-05-08</time><span>6 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M48 70H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/><path d="M48 112H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/><path d="M48 154H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/>
+    <path d="M48 124h66l16-34 26 72 28-116 24 92 14-30h30l12 16h88" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="46" r="9" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+    <h2><a href="/2018/04/08/%E5%88%9D%E8%AF%95Locust/">初试 Locust</a></h2>
+    <p>Locust是开源、使用Python开发、基于事件、支持分布式并且提供Web UI进行测试执行和结果展示的性能测试工具。</p>
+    <div class="info"><time datetime="2018-04-08T12:47:23.000Z">2018-04-08</time><span>1 分钟</span></div>
+  </div>
+</article>
+
+    </div>
+    
+<nav class="pager" aria-label="翻页"><a class="extend prev" rel="prev" href="/page/4/">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/4/">4</a><span class="page-number current">5</span><a class="page-number" href="/page/6/">6</a><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/6/">下一页</a></nav>
 
 
-  <section class="posts">
-    <article class="post-item">
-  <h2><a href="/2022/01/18/59%E6%9D%A1%E7%BC%96%E7%A8%8B%E8%AF%AD%E5%BD%95/">59条编程语录</a></h2>
-  <p>59条搞笑但却真实无比的编程语录 英文原文：59 Hilarious but True Programming Quotes for Software Developers 收集了很多编程语录…</p>
-  <div class="info">
-    <time datetime="2022-01-18T12:56:40.000Z">2022-01-18</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>13 分钟</span>
   </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/12/08/Python%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6/">Python测试框架</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-12-08T13:13:45.000Z">2021-12-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/11/08/App%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">App自动化测试</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-11-08T13:13:45.000Z">2021-11-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/11/08/Web%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">Web自动化测试</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-11-08T13:13:45.000Z">2021-11-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/11/08/%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%A5%E5%8F%A3%E6%B5%8B%E8%AF%95/">服务端接口测试</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-11-08T13:13:45.000Z">2021-11-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/11/08/%E8%87%AA%E5%8A%A8%E9%81%8D%E5%8E%86%E6%B5%8B%E8%AF%95/">自动遍历测试</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-11-08T13:13:45.000Z">2021-11-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/10/08/OpenSTF%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6%E8%AE%BE%E5%A4%87/">OpenSTF 远程控制设备</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-10-08T13:13:45.000Z">2021-10-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2021/09/08/%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">客户端专项测试</a></h2>
-  <p></p>
-  <div class="info">
-    <time datetime="2021-09-08T13:13:45.000Z">2021-09-08</time>
-    <a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/">自动化测试</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2018/11/02/%E7%94%BB%E5%9B%BE%E5%B7%A5%E5%85%B7%E6%8E%A8%E8%8D%90/">画图工具推荐</a></h2>
-  <p>作为一个程序员要画啥图？UML类图？时序图？流程图？系统架构图？ 不仅仅如此，有时候我还会用思维导图记录一些东西 大学时期画的一个类图😷 画图工具千千万，在此分享我常用的几个画图工具，大家有…</p>
-  <div class="info">
-    <time datetime="2018-11-01T19:09:23.000Z">2018-11-02</time>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-    <span>1 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2018/11/01/%E5%85%B3%E4%BA%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3&%E5%93%A5%E5%BE%B7%E5%B7%B4%E8%B5%AB%E7%8C%9C%E6%83%B3&%E8%B4%A8%E6%95%B0%E7%9A%84%E7%A5%9E%E7%A7%98/">关于黎曼猜想&amp;哥德巴赫猜想&amp;质数的神秘</a></h2>
-  <p>黎曼猜想 哥德巴赫猜想任一大于2的偶数，都可表示成两个素数之和。 从欧拉乘积 到调和级数 再到黎曼函数。 为什么 当s=-1时， 当s=2时， 欧式几何 罗氏几何 黎曼几何 23条定义1. 点…</p>
-  <div class="info">
-    <time datetime="2018-10-31T17:00:29.000Z">2018-11-01</time>
-    <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-    <span>3 分钟</span>
-  </div>
-</article>
-
-  </section>
-  
-<nav class="pager" aria-label="翻页"><a class="extend prev" rel="prev" href="/page/4/">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/4/">4</a><span class="page-number current">5</span><a class="page-number" href="/page/6/">6</a><span class="space">&hellip;</span><a class="page-number" href="/page/8/">8</a><a class="extend next" rel="next" href="/page/6/">下一页</a></nav>
-
+  <aside class="side" aria-label="关于这个博客">
+  <section class="win me"><div class="win-bar"><i></i><i></i><i></i><span>about.md</span></div><div class="win-body">
+    <a href="/about/"><img src="/images/avatar.jpg" alt="头像" width="86" height="86"></a>
+    <b>俞元 ScofieldYu</b>
+    <p>测试开发，在杭州。写 Agent 怎么测、平台怎么做，也写自己做的小工具。</p>
+    <dl><div><dt>文章</dt><dd>75</dd></div><div><dt>分类</dt><dd>6</dd></div><div><dt>写了</dt><dd>11 年</dd></div></dl>
+    <p class="links"><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://scofieldsu.github.io/resume-deck/">简历</a></p>
+  </div></section>
+  <nav class="box" aria-label="分类"><h2>分类</h2><a href="/categories/%E7%BC%96%E7%A8%8B/"><span>编程</span><small>17</small></a><a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/"><span>自动化测试</span><small>17</small></a><a href="/categories/%E9%9A%8F%E7%AC%94/"><span>随笔</span><small>17</small></a><a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/"><span>测试工程</span><small>14</small></a><a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/"><span>专项测试</span><small>5</small></a><a href="/categories/AI-%E4%B8%8E-Agent/"><span>AI 与 Agent</span><small>5</small></a></nav>
+  <nav class="box" aria-label="项目"><h2>项目</h2><a href="https://github.com/Scofieldsu/agent-interrupt-eval"><span>Agent 中断恢复评测</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/skill-eval-reports"><span>Skill 实测报告</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/agent-eval-handbook"><span>Agent 评测实战手册</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/at-web"><span>AT Web</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/at-web-theme-kit"><span>AT Web 主题包</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/mengzhua-cards"><span>萌爪卡盒</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/tiny-sticky"><span>Tiny Sticky</span><small aria-hidden="true">↗</small></a></nav>
+</aside>
 
 </div>
 

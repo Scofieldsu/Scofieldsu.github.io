@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2025-02-20T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.985Z">
+<meta property="article:modified_time" content="2025-02-20T12:00:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="自动化">
 <meta property="article:tag" content="设备农场">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="App 测试绕不开&#34;设备矩阵&#34;：Android 高低端 × 不同 ROM × iOS，单台机器上的设备池撑不住回归规模。2025 年把设备池从 5 台扩到 50 台，调度层完全重做，这篇讲设备农场的架构和几个绕不开的坑。 一、设备池的抽象：…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2025/02/20/%E6%89%8B%E6%9C%BA%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA%EF%BC%9A%E4%BB%8E5%E5%8F%B0%E5%88%B050%E5%8F%B0%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E8%B0%83%E5%BA%A6/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>手机设备农场：从 5 台到 50 台的自动化调度</h1>
-      <div class="info">
-        <time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time>
-        <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-        <span>998 字，约 3 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E8%AE%BE%E5%A4%87%E6%B1%A0%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AE%BE%E5%A4%87-%E8%B5%84%E6%BA%90%E4%B8%8D%E6%98%AF%E6%89%8B%E6%9C%BA"><span class="toc-text"> 一、设备池的抽象：设备 &#x3D; 资源，不是&quot;手机&quot;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E8%B0%83%E5%BA%A6%E4%B8%89%E7%BB%B4%E5%8C%B9%E9%85%8D-%E4%BA%B2%E5%92%8C%E6%80%A7"><span class="toc-text"> 二、调度：三维匹配 + 亲和性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E4%B8%BB%E5%8A%A8%E5%B7%A1%E6%A3%80%E4%B8%8D%E6%98%AF%E7%AD%89%E7%94%A8%E4%BE%8B%E6%8C%82"><span class="toc-text"> 三、设备健康：主动巡检，不是等用例挂</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-50-%E5%8F%B0%E4%B9%8B%E5%90%8E%E6%89%8D%E6%9A%B4%E9%9C%B2%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 四、50 台之后才暴露的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></details>
-    <div class="prose"><p>App 测试绕不开&quot;设备矩阵&quot;：Android 高低端 × 不同 ROM × iOS，单台机器上的设备池撑不住回归规模。2025 年把设备池从 5 台扩到 50 台，调度层完全重做，这篇讲设备农场的架构和几个绕不开的坑。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>手机设备农场：从5台到50台的自动化调度.md</span></div><div class="win-body">
+      <header>
+        <h1>手机设备农场：从 5 台到 50 台的自动化调度</h1>
+        <div class="info">
+          <time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time>
+          <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+          <span>998 字，约 3 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E8%AE%BE%E5%A4%87%E6%B1%A0%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AE%BE%E5%A4%87-%E8%B5%84%E6%BA%90%E4%B8%8D%E6%98%AF%E6%89%8B%E6%9C%BA"><span class="toc-text"> 一、设备池的抽象：设备 &#x3D; 资源，不是&quot;手机&quot;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E8%B0%83%E5%BA%A6%E4%B8%89%E7%BB%B4%E5%8C%B9%E9%85%8D-%E4%BA%B2%E5%92%8C%E6%80%A7"><span class="toc-text"> 二、调度：三维匹配 + 亲和性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E4%B8%BB%E5%8A%A8%E5%B7%A1%E6%A3%80%E4%B8%8D%E6%98%AF%E7%AD%89%E7%94%A8%E4%BE%8B%E6%8C%82"><span class="toc-text"> 三、设备健康：主动巡检，不是等用例挂</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-50-%E5%8F%B0%E4%B9%8B%E5%90%8E%E6%89%8D%E6%9A%B4%E9%9C%B2%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 四、50 台之后才暴露的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></details>
+      <div class="prose"><p>App 测试绕不开&quot;设备矩阵&quot;：Android 高低端 × 不同 ROM × iOS，单台机器上的设备池撑不住回归规模。2025 年把设备池从 5 台扩到 50 台，调度层完全重做，这篇讲设备农场的架构和几个绕不开的坑。</p>
 <h2 id="一-设备池的抽象设备-资源不是手机"><a class="markdownIt-Anchor" href="#一-设备池的抽象设备-资源不是手机"></a> 一、设备池的抽象：设备 = 资源，不是&quot;手机&quot;</h2>
 <p>第一原则：<strong>调度中心眼里只有&quot;设备句柄&quot;，不关心它是 ADB 序列号还是 USB 口还是云真机</strong>。</p>
 <figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="meta">@dataclass</span></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Device</span>:</span></span><br><span class="line">    handle: <span class="built_in">str</span>          <span class="comment"># adb:R5CT123AB / usb:001 / cloud:vm-7</span></span><br><span class="line">    platform: <span class="built_in">str</span>        <span class="comment"># android / ios</span></span><br><span class="line">    spec: <span class="built_in">dict</span>           <span class="comment"># &#123;rom, resolution, cpu_tier: low/mid/high, ram&#125;</span></span><br><span class="line">    location: <span class="built_in">str</span>        <span class="comment"># rack-a / rack-b / cloud</span></span><br><span class="line">    state: DeviceState   <span class="comment"># idle / busy / install / fault / maintenance</span></span><br><span class="line">    capabilities: <span class="built_in">list</span>   <span class="comment"># [gps_mock, multi_open, root]</span></span><br></pre></td></tr></table></figure>
@@ -125,26 +138,27 @@
 <h2 id="五-小结"><a class="markdownIt-Anchor" href="#五-小结"></a> 五、小结</h2>
 <p>设备农场的三个层次：<strong>抽象</strong>（设备 = 带标签的句柄，新设备零代码接入）、<strong>调度</strong>（能力硬约束 + 亲和性 + 负载）、<strong>健康</strong>（主动巡检 + degraded 降级）。规模从 5 到 50 台，代码量翻了 3 倍，但用例层零改动——抽象做对了，扩容就是加标签的事。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/">#自动化</a><a href="/tags/%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA/">#设备农场</a><a href="/tags/%E8%B0%83%E5%BA%A6/">#调度</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2025/01/10/Flaky%E7%94%A8%E4%BE%8B%E6%B2%BB%E7%90%86%EF%BC%9A%E6%8A%8A%E6%97%B6%E5%A5%BD%E6%97%B6%E5%9D%8F%E4%BB%8E%E6%96%87%E5%8C%96%E9%97%AE%E9%A2%98%E5%8F%98%E6%88%90%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98/"><small>新一篇</small>Flaky 用例治理：把&#34;时好时坏&#34;从文化问题变成工程问题</a>
-        <a rel="prev" href="/2025/04/16/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%A2%AB%E5%BF%BD%E7%95%A5%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A8%E5%91%98%E4%BD%93%E9%AA%8C/"><small>旧一篇</small>可访问性与多语言测试：被忽略的两个&#34;全员体验&#34;</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/02/20/%E6%89%8B%E6%9C%BA%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA%EF%BC%9A%E4%BB%8E5%E5%8F%B0%E5%88%B050%E5%8F%B0%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E8%B0%83%E5%BA%A6/" data-id="手机设备农场：从5台到50台的自动化调度">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E8%AE%BE%E5%A4%87%E6%B1%A0%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AE%BE%E5%A4%87-%E8%B5%84%E6%BA%90%E4%B8%8D%E6%98%AF%E6%89%8B%E6%9C%BA"><span class="toc-text"> 一、设备池的抽象：设备 &#x3D; 资源，不是&quot;手机&quot;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E8%B0%83%E5%BA%A6%E4%B8%89%E7%BB%B4%E5%8C%B9%E9%85%8D-%E4%BA%B2%E5%92%8C%E6%80%A7"><span class="toc-text"> 二、调度：三维匹配 + 亲和性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E4%B8%BB%E5%8A%A8%E5%B7%A1%E6%A3%80%E4%B8%8D%E6%98%AF%E7%AD%89%E7%94%A8%E4%BE%8B%E6%8C%82"><span class="toc-text"> 三、设备健康：主动巡检，不是等用例挂</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-50-%E5%8F%B0%E4%B9%8B%E5%90%8E%E6%89%8D%E6%9A%B4%E9%9C%B2%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 四、50 台之后才暴露的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/">#自动化</a><a href="/tags/%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA/">#设备农场</a><a href="/tags/%E8%B0%83%E5%BA%A6/">#调度</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2025/01/10/Flaky%E7%94%A8%E4%BE%8B%E6%B2%BB%E7%90%86%EF%BC%9A%E6%8A%8A%E6%97%B6%E5%A5%BD%E6%97%B6%E5%9D%8F%E4%BB%8E%E6%96%87%E5%8C%96%E9%97%AE%E9%A2%98%E5%8F%98%E6%88%90%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98/"><small>新一篇</small>Flaky 用例治理：把&#34;时好时坏&#34;从文化问题变成工程问题</a>
+      <a rel="prev" href="/2025/04/16/%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%80%A7%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%A2%AB%E5%BF%BD%E7%95%A5%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%85%A8%E5%91%98%E4%BD%93%E9%AA%8C/"><small>旧一篇</small>可访问性与多语言测试：被忽略的两个&#34;全员体验&#34;</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2025/02/20/%E6%89%8B%E6%9C%BA%E8%AE%BE%E5%A4%87%E5%86%9C%E5%9C%BA%EF%BC%9A%E4%BB%8E5%E5%8F%B0%E5%88%B050%E5%8F%B0%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E8%B0%83%E5%BA%A6/" data-id="手机设备农场：从5台到50台的自动化调度">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E8%AE%BE%E5%A4%87%E6%B1%A0%E7%9A%84%E6%8A%BD%E8%B1%A1%E8%AE%BE%E5%A4%87-%E8%B5%84%E6%BA%90%E4%B8%8D%E6%98%AF%E6%89%8B%E6%9C%BA"><span class="toc-text"> 一、设备池的抽象：设备 &#x3D; 资源，不是&quot;手机&quot;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E8%B0%83%E5%BA%A6%E4%B8%89%E7%BB%B4%E5%8C%B9%E9%85%8D-%E4%BA%B2%E5%92%8C%E6%80%A7"><span class="toc-text"> 二、调度：三维匹配 + 亲和性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E4%B8%BB%E5%8A%A8%E5%B7%A1%E6%A3%80%E4%B8%8D%E6%98%AF%E7%AD%89%E7%94%A8%E4%BE%8B%E6%8C%82"><span class="toc-text"> 三、设备健康：主动巡检，不是等用例挂</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-50-%E5%8F%B0%E4%B9%8B%E5%90%8E%E6%89%8D%E6%9A%B4%E9%9C%B2%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text"> 四、50 台之后才暴露的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 五、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

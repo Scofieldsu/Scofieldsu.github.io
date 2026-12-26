@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2026-08-20T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.985Z">
+<meta property="article:modified_time" content="2026-08-20T12:00:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="质量工程">
 <meta property="article:tag" content="度量">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="“质量怎么样？”——测试团队被问得最多、答得最虚的问题。答&#34;用例都过了&#34;没意义（覆盖多少？什么级别的用例？），答&#34;覆盖率 85%&#34;更没意义（行数而已）。度量体系的终点不是仪表盘好看，是让&#34;质量好不好&#34;变成一个有数据支撑、可追踪、可归因的回答…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>测试度量体系：用数据回答&#34;质量到底好不好&#34;</h1>
-      <div class="info">
-        <time datetime="2026-08-20T12:00:00.000Z">2026-08-20</time>
-        <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-        <span>2.2k 字，约 8 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E6%8C%87%E6%A0%87%E5%88%86%E5%B1%82%E4%B8%8D%E5%90%8C%E8%A7%92%E8%89%B2%E7%9C%8B%E4%B8%8D%E5%90%8C%E5%B1%82"><span class="toc-text"> 一、指标分层：不同角色看不同层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E6%A0%B8%E5%BF%83%E6%8C%87%E6%A0%87%E5%AE%9A%E4%B9%89%E6%AF%8F%E4%B8%AA%E9%83%BD%E6%9C%89%E5%85%AC%E5%BC%8F%E5%92%8C%E9%99%B7%E9%98%B1"><span class="toc-text"> 二、核心指标定义（每个都有公式和陷阱）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%BA%BF%E4%B8%8A%E7%BC%BA%E9%99%B7%E7%8E%87l0-%E6%A0%B8%E5%BF%83"><span class="toc-text"> 1. 线上缺陷率（L0 核心）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%91%E5%B8%83%E6%88%90%E5%8A%9F%E7%8E%87l0"><span class="toc-text"> 2. 发布成功率（L0）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-mttrl0%E7%BC%BA%E9%99%B7%E4%BB%8E%E5%8F%91%E7%8E%B0%E5%88%B0%E5%85%B3%E9%97%AD"><span class="toc-text"> 3. MTTR（L0，缺陷从发现到关闭）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-flaky-%E7%8E%87l1%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E5%81%A5%E5%BA%B7%E5%BA%A6"><span class="toc-text"> 4. flaky 率（L1，测试系统健康度）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87l1%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 5. 风险覆盖率（L1，测得值不值）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E7%BC%BA%E9%99%B7%E5%8F%91%E7%8E%B0%E9%98%B6%E6%AE%B5%E5%88%86%E5%B8%83l1%E5%B7%A6%E7%A7%BB%E6%88%90%E6%95%88"><span class="toc-text"> 6. 缺陷发现阶段分布（L1，左移成效）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-%E9%97%A8%E7%A6%81%E6%8B%A6%E6%88%AA%E7%8E%87l1%E6%9C%BA%E5%88%B6%E4%BA%A7%E5%87%BA"><span class="toc-text"> 7. 门禁拦截率（L1，机制产出）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E9%98%B2%E5%88%B7%E5%88%86%E5%BA%A6%E9%87%8F%E4%BC%9A%E5%A1%91%E9%80%A0%E8%A1%8C%E4%B8%BA%E5%8F%A4%E5%BE%B7%E5%93%88%E7%89%B9%E5%AE%9A%E5%BE%8B"><span class="toc-text"> 三、防刷分：度量会塑造行为（古德哈特定律）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8C%87%E6%A0%87%E6%88%90%E5%AF%B9%E5%87%BA%E7%8E%B0%E7%9F%9B%E5%92%8C%E7%9B%BE%E5%90%8C%E6%97%B6%E7%9C%8B"><span class="toc-text"> 1. 指标成对出现（矛和盾同时看）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8C%87%E6%A0%87%E5%8F%AA%E8%80%83%E6%A0%B8%E8%B6%8B%E5%8A%BF%E4%B8%8D%E8%80%83%E6%A0%B8%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 指标只考核趋势不考核绝对值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%B8%8B%E9%92%BB%E9%98%B2%E6%B1%87%E6%8A%A5%E6%95%B0%E5%AD%97%E5%92%8C%E7%9C%9F%E5%AE%9E%E6%95%B0%E5%AD%97%E4%B8%A4%E5%BC%A0%E7%9A%AE"><span class="toc-text"> 3. 数据可下钻（防&quot;汇报数字&quot;和&quot;真实数字&quot;两张皮）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%BA%A6%E9%87%8F%E6%95%B0%E6%8D%AE%E8%87%AA%E5%8A%A8%E9%87%87%E9%9B%86%E7%A6%81%E6%AD%A2%E6%89%8B%E5%A1%AB"><span class="toc-text"> 4. 度量数据自动采集，禁止手填</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E6%95%B0%E6%8D%AE%E5%87%BA%E5%8F%A3%E5%BA%A6%E9%87%8F%E4%B8%8D%E5%8F%AA%E6%98%AF%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 四、数据出口：度量不只是看板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%90%BD%E5%9C%B0%E8%B7%AF%E7%BA%BF3-%E4%B8%AA%E6%9C%88"><span class="toc-text"> 五、落地路线（3 个月）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%81%9A%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 六、度量体系永远不该做的三件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 七、小结</span></a></li></ol></details>
-    <div class="prose"><p>“质量怎么样？”——测试团队被问得最多、答得最虚的问题。答&quot;用例都过了&quot;没意义（覆盖多少？什么级别的用例？），答&quot;覆盖率 85%&quot;更没意义（行数而已）。<strong>度量体系的终点不是仪表盘好看，是让&quot;质量好不好&quot;变成一个有数据支撑、可追踪、可归因的回答</strong>。这篇讲度量体系的完整设计：指标分层、防刷分机制、数据出口。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>测试度量体系：用数据回答质量到底好不好.md</span></div><div class="win-body">
+      <header>
+        <h1>测试度量体系：用数据回答&#34;质量到底好不好&#34;</h1>
+        <div class="info">
+          <time datetime="2026-08-20T12:00:00.000Z">2026-08-20</time>
+          <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+          <span>2.2k 字，约 8 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E6%8C%87%E6%A0%87%E5%88%86%E5%B1%82%E4%B8%8D%E5%90%8C%E8%A7%92%E8%89%B2%E7%9C%8B%E4%B8%8D%E5%90%8C%E5%B1%82"><span class="toc-text"> 一、指标分层：不同角色看不同层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E6%A0%B8%E5%BF%83%E6%8C%87%E6%A0%87%E5%AE%9A%E4%B9%89%E6%AF%8F%E4%B8%AA%E9%83%BD%E6%9C%89%E5%85%AC%E5%BC%8F%E5%92%8C%E9%99%B7%E9%98%B1"><span class="toc-text"> 二、核心指标定义（每个都有公式和陷阱）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%BA%BF%E4%B8%8A%E7%BC%BA%E9%99%B7%E7%8E%87l0-%E6%A0%B8%E5%BF%83"><span class="toc-text"> 1. 线上缺陷率（L0 核心）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%91%E5%B8%83%E6%88%90%E5%8A%9F%E7%8E%87l0"><span class="toc-text"> 2. 发布成功率（L0）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-mttrl0%E7%BC%BA%E9%99%B7%E4%BB%8E%E5%8F%91%E7%8E%B0%E5%88%B0%E5%85%B3%E9%97%AD"><span class="toc-text"> 3. MTTR（L0，缺陷从发现到关闭）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-flaky-%E7%8E%87l1%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E5%81%A5%E5%BA%B7%E5%BA%A6"><span class="toc-text"> 4. flaky 率（L1，测试系统健康度）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87l1%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 5. 风险覆盖率（L1，测得值不值）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E7%BC%BA%E9%99%B7%E5%8F%91%E7%8E%B0%E9%98%B6%E6%AE%B5%E5%88%86%E5%B8%83l1%E5%B7%A6%E7%A7%BB%E6%88%90%E6%95%88"><span class="toc-text"> 6. 缺陷发现阶段分布（L1，左移成效）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-%E9%97%A8%E7%A6%81%E6%8B%A6%E6%88%AA%E7%8E%87l1%E6%9C%BA%E5%88%B6%E4%BA%A7%E5%87%BA"><span class="toc-text"> 7. 门禁拦截率（L1，机制产出）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E9%98%B2%E5%88%B7%E5%88%86%E5%BA%A6%E9%87%8F%E4%BC%9A%E5%A1%91%E9%80%A0%E8%A1%8C%E4%B8%BA%E5%8F%A4%E5%BE%B7%E5%93%88%E7%89%B9%E5%AE%9A%E5%BE%8B"><span class="toc-text"> 三、防刷分：度量会塑造行为（古德哈特定律）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8C%87%E6%A0%87%E6%88%90%E5%AF%B9%E5%87%BA%E7%8E%B0%E7%9F%9B%E5%92%8C%E7%9B%BE%E5%90%8C%E6%97%B6%E7%9C%8B"><span class="toc-text"> 1. 指标成对出现（矛和盾同时看）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8C%87%E6%A0%87%E5%8F%AA%E8%80%83%E6%A0%B8%E8%B6%8B%E5%8A%BF%E4%B8%8D%E8%80%83%E6%A0%B8%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 指标只考核趋势不考核绝对值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%B8%8B%E9%92%BB%E9%98%B2%E6%B1%87%E6%8A%A5%E6%95%B0%E5%AD%97%E5%92%8C%E7%9C%9F%E5%AE%9E%E6%95%B0%E5%AD%97%E4%B8%A4%E5%BC%A0%E7%9A%AE"><span class="toc-text"> 3. 数据可下钻（防&quot;汇报数字&quot;和&quot;真实数字&quot;两张皮）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%BA%A6%E9%87%8F%E6%95%B0%E6%8D%AE%E8%87%AA%E5%8A%A8%E9%87%87%E9%9B%86%E7%A6%81%E6%AD%A2%E6%89%8B%E5%A1%AB"><span class="toc-text"> 4. 度量数据自动采集，禁止手填</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E6%95%B0%E6%8D%AE%E5%87%BA%E5%8F%A3%E5%BA%A6%E9%87%8F%E4%B8%8D%E5%8F%AA%E6%98%AF%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 四、数据出口：度量不只是看板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%90%BD%E5%9C%B0%E8%B7%AF%E7%BA%BF3-%E4%B8%AA%E6%9C%88"><span class="toc-text"> 五、落地路线（3 个月）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%81%9A%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 六、度量体系永远不该做的三件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 七、小结</span></a></li></ol></details>
+      <div class="prose"><p>“质量怎么样？”——测试团队被问得最多、答得最虚的问题。答&quot;用例都过了&quot;没意义（覆盖多少？什么级别的用例？），答&quot;覆盖率 85%&quot;更没意义（行数而已）。<strong>度量体系的终点不是仪表盘好看，是让&quot;质量好不好&quot;变成一个有数据支撑、可追踪、可归因的回答</strong>。这篇讲度量体系的完整设计：指标分层、防刷分机制、数据出口。</p>
 <h2 id="一-指标分层不同角色看不同层"><a class="markdownIt-Anchor" href="#一-指标分层不同角色看不同层"></a> 一、指标分层：不同角色看不同层</h2>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">┌─ L0 管理层（月度，5 分钟看完）─────────────────┐</span><br><span class="line">│  质量结论：好 / 有风险 / 差（显式结论，不是数字堆）│</span><br><span class="line">│  3 个趋势线：线上缺陷率、发布成功率、MTTR         │</span><br><span class="line">└──────────────────────────────────────────────┘</span><br><span class="line">┌─ L1 测试 leader（周度）──────────────────────┐</span><br><span class="line">│  风险敞口：遗留缺陷×严重度、flaky 率、风险覆盖率  │</span><br><span class="line">│  机制产出：门禁拦截数、灰度拦截数、左移发现占比    │</span><br><span class="line">└──────────────────────────────────────────────┘</span><br><span class="line">┌─ L2 一线测试/研发（每日）─────────────────────┐</span><br><span class="line">│  执行状态：今天跑了什么、红了什么、谁在等环境      │</span><br><span class="line">│  个案指标：用例 flaky 分、模块缺陷密度、我的缺陷   │</span><br><span class="line">└──────────────────────────────────────────────┘</span><br></pre></td></tr></table></figure>
 <p><strong>分层的原则：每层只放&quot;该层要做的决策&quot;对应的指标</strong>。管理层看到&quot;用例执行次数&quot;是噪音，一线看到&quot;季度质量指数&quot;是玄学——指标放错层 = 两层都没用。</p>
@@ -132,26 +145,27 @@
 <h2 id="七-小结"><a class="markdownIt-Anchor" href="#七-小结"></a> 七、小结</h2>
 <p>度量体系三根支柱：<strong>分层</strong>（管理层看结论、leader 看风险、一线看执行）、<strong>防刷分</strong>（指标成对、只考趋势、可下钻、自动采集）、<strong>有出口</strong>（报告/清单/发版决策/复盘，不是孤立仪表盘）。终极检验标准：<strong>三个月后问&quot;质量怎么样&quot;，回答里每个判断都能指到一条数据，每条数据都能下钻到个案</strong>——到不了这一步，再漂亮的仪表盘都是装饰品。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/%E8%B4%A8%E9%87%8F%E5%B7%A5%E7%A8%8B/">#质量工程</a><a href="/tags/%E5%BA%A6%E9%87%8F/">#度量</a><a href="/tags/%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8/">#数据驱动</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2026/07/10/%E5%A4%9A%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86%EF%BC%9Adev/staging/prod%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86/"><small>新一篇</small>多环境管理：dev/staging/prod 的测试环境治理</a>
-        <a rel="prev" href="/2026/12/26/%E7%BB%99AI%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%BB%93%E6%9E%9C%E7%9A%84%E5%8A%9E%E6%B3%95/"><small>旧一篇</small>给 AI 一个能自己看结果的办法</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/" data-id="测试度量体系：用数据回答质量到底好不好">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E6%8C%87%E6%A0%87%E5%88%86%E5%B1%82%E4%B8%8D%E5%90%8C%E8%A7%92%E8%89%B2%E7%9C%8B%E4%B8%8D%E5%90%8C%E5%B1%82"><span class="toc-text"> 一、指标分层：不同角色看不同层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E6%A0%B8%E5%BF%83%E6%8C%87%E6%A0%87%E5%AE%9A%E4%B9%89%E6%AF%8F%E4%B8%AA%E9%83%BD%E6%9C%89%E5%85%AC%E5%BC%8F%E5%92%8C%E9%99%B7%E9%98%B1"><span class="toc-text"> 二、核心指标定义（每个都有公式和陷阱）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%BA%BF%E4%B8%8A%E7%BC%BA%E9%99%B7%E7%8E%87l0-%E6%A0%B8%E5%BF%83"><span class="toc-text"> 1. 线上缺陷率（L0 核心）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%91%E5%B8%83%E6%88%90%E5%8A%9F%E7%8E%87l0"><span class="toc-text"> 2. 发布成功率（L0）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-mttrl0%E7%BC%BA%E9%99%B7%E4%BB%8E%E5%8F%91%E7%8E%B0%E5%88%B0%E5%85%B3%E9%97%AD"><span class="toc-text"> 3. MTTR（L0，缺陷从发现到关闭）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-flaky-%E7%8E%87l1%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E5%81%A5%E5%BA%B7%E5%BA%A6"><span class="toc-text"> 4. flaky 率（L1，测试系统健康度）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87l1%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 5. 风险覆盖率（L1，测得值不值）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E7%BC%BA%E9%99%B7%E5%8F%91%E7%8E%B0%E9%98%B6%E6%AE%B5%E5%88%86%E5%B8%83l1%E5%B7%A6%E7%A7%BB%E6%88%90%E6%95%88"><span class="toc-text"> 6. 缺陷发现阶段分布（L1，左移成效）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-%E9%97%A8%E7%A6%81%E6%8B%A6%E6%88%AA%E7%8E%87l1%E6%9C%BA%E5%88%B6%E4%BA%A7%E5%87%BA"><span class="toc-text"> 7. 门禁拦截率（L1，机制产出）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E9%98%B2%E5%88%B7%E5%88%86%E5%BA%A6%E9%87%8F%E4%BC%9A%E5%A1%91%E9%80%A0%E8%A1%8C%E4%B8%BA%E5%8F%A4%E5%BE%B7%E5%93%88%E7%89%B9%E5%AE%9A%E5%BE%8B"><span class="toc-text"> 三、防刷分：度量会塑造行为（古德哈特定律）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8C%87%E6%A0%87%E6%88%90%E5%AF%B9%E5%87%BA%E7%8E%B0%E7%9F%9B%E5%92%8C%E7%9B%BE%E5%90%8C%E6%97%B6%E7%9C%8B"><span class="toc-text"> 1. 指标成对出现（矛和盾同时看）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8C%87%E6%A0%87%E5%8F%AA%E8%80%83%E6%A0%B8%E8%B6%8B%E5%8A%BF%E4%B8%8D%E8%80%83%E6%A0%B8%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 指标只考核趋势不考核绝对值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%B8%8B%E9%92%BB%E9%98%B2%E6%B1%87%E6%8A%A5%E6%95%B0%E5%AD%97%E5%92%8C%E7%9C%9F%E5%AE%9E%E6%95%B0%E5%AD%97%E4%B8%A4%E5%BC%A0%E7%9A%AE"><span class="toc-text"> 3. 数据可下钻（防&quot;汇报数字&quot;和&quot;真实数字&quot;两张皮）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%BA%A6%E9%87%8F%E6%95%B0%E6%8D%AE%E8%87%AA%E5%8A%A8%E9%87%87%E9%9B%86%E7%A6%81%E6%AD%A2%E6%89%8B%E5%A1%AB"><span class="toc-text"> 4. 度量数据自动采集，禁止手填</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E6%95%B0%E6%8D%AE%E5%87%BA%E5%8F%A3%E5%BA%A6%E9%87%8F%E4%B8%8D%E5%8F%AA%E6%98%AF%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 四、数据出口：度量不只是看板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%90%BD%E5%9C%B0%E8%B7%AF%E7%BA%BF3-%E4%B8%AA%E6%9C%88"><span class="toc-text"> 五、落地路线（3 个月）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%81%9A%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 六、度量体系永远不该做的三件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 七、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/%E8%B4%A8%E9%87%8F%E5%B7%A5%E7%A8%8B/">#质量工程</a><a href="/tags/%E5%BA%A6%E9%87%8F/">#度量</a><a href="/tags/%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8/">#数据驱动</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2026/07/10/%E5%A4%9A%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86%EF%BC%9Adev/staging/prod%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86/"><small>新一篇</small>多环境管理：dev/staging/prod 的测试环境治理</a>
+      <a rel="prev" href="/2026/12/05/%E7%BB%99AI%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%BB%93%E6%9E%9C%E7%9A%84%E5%8A%9E%E6%B3%95/"><small>旧一篇</small>给 AI 一个能自己看结果的办法</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/" data-id="测试度量体系：用数据回答质量到底好不好">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E6%8C%87%E6%A0%87%E5%88%86%E5%B1%82%E4%B8%8D%E5%90%8C%E8%A7%92%E8%89%B2%E7%9C%8B%E4%B8%8D%E5%90%8C%E5%B1%82"><span class="toc-text"> 一、指标分层：不同角色看不同层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E6%A0%B8%E5%BF%83%E6%8C%87%E6%A0%87%E5%AE%9A%E4%B9%89%E6%AF%8F%E4%B8%AA%E9%83%BD%E6%9C%89%E5%85%AC%E5%BC%8F%E5%92%8C%E9%99%B7%E9%98%B1"><span class="toc-text"> 二、核心指标定义（每个都有公式和陷阱）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E7%BA%BF%E4%B8%8A%E7%BC%BA%E9%99%B7%E7%8E%87l0-%E6%A0%B8%E5%BF%83"><span class="toc-text"> 1. 线上缺陷率（L0 核心）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%91%E5%B8%83%E6%88%90%E5%8A%9F%E7%8E%87l0"><span class="toc-text"> 2. 发布成功率（L0）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-mttrl0%E7%BC%BA%E9%99%B7%E4%BB%8E%E5%8F%91%E7%8E%B0%E5%88%B0%E5%85%B3%E9%97%AD"><span class="toc-text"> 3. MTTR（L0，缺陷从发现到关闭）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-flaky-%E7%8E%87l1%E6%B5%8B%E8%AF%95%E7%B3%BB%E7%BB%9F%E5%81%A5%E5%BA%B7%E5%BA%A6"><span class="toc-text"> 4. flaky 率（L1，测试系统健康度）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E9%A3%8E%E9%99%A9%E8%A6%86%E7%9B%96%E7%8E%87l1%E6%B5%8B%E5%BE%97%E5%80%BC%E4%B8%8D%E5%80%BC"><span class="toc-text"> 5. 风险覆盖率（L1，测得值不值）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E7%BC%BA%E9%99%B7%E5%8F%91%E7%8E%B0%E9%98%B6%E6%AE%B5%E5%88%86%E5%B8%83l1%E5%B7%A6%E7%A7%BB%E6%88%90%E6%95%88"><span class="toc-text"> 6. 缺陷发现阶段分布（L1，左移成效）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-%E9%97%A8%E7%A6%81%E6%8B%A6%E6%88%AA%E7%8E%87l1%E6%9C%BA%E5%88%B6%E4%BA%A7%E5%87%BA"><span class="toc-text"> 7. 门禁拦截率（L1，机制产出）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E9%98%B2%E5%88%B7%E5%88%86%E5%BA%A6%E9%87%8F%E4%BC%9A%E5%A1%91%E9%80%A0%E8%A1%8C%E4%B8%BA%E5%8F%A4%E5%BE%B7%E5%93%88%E7%89%B9%E5%AE%9A%E5%BE%8B"><span class="toc-text"> 三、防刷分：度量会塑造行为（古德哈特定律）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8C%87%E6%A0%87%E6%88%90%E5%AF%B9%E5%87%BA%E7%8E%B0%E7%9F%9B%E5%92%8C%E7%9B%BE%E5%90%8C%E6%97%B6%E7%9C%8B"><span class="toc-text"> 1. 指标成对出现（矛和盾同时看）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%8C%87%E6%A0%87%E5%8F%AA%E8%80%83%E6%A0%B8%E8%B6%8B%E5%8A%BF%E4%B8%8D%E8%80%83%E6%A0%B8%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 指标只考核趋势不考核绝对值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E5%8F%AF%E4%B8%8B%E9%92%BB%E9%98%B2%E6%B1%87%E6%8A%A5%E6%95%B0%E5%AD%97%E5%92%8C%E7%9C%9F%E5%AE%9E%E6%95%B0%E5%AD%97%E4%B8%A4%E5%BC%A0%E7%9A%AE"><span class="toc-text"> 3. 数据可下钻（防&quot;汇报数字&quot;和&quot;真实数字&quot;两张皮）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%BA%A6%E9%87%8F%E6%95%B0%E6%8D%AE%E8%87%AA%E5%8A%A8%E9%87%87%E9%9B%86%E7%A6%81%E6%AD%A2%E6%89%8B%E5%A1%AB"><span class="toc-text"> 4. 度量数据自动采集，禁止手填</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E6%95%B0%E6%8D%AE%E5%87%BA%E5%8F%A3%E5%BA%A6%E9%87%8F%E4%B8%8D%E5%8F%AA%E6%98%AF%E7%9C%8B%E6%9D%BF"><span class="toc-text"> 四、数据出口：度量不只是看板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E8%90%BD%E5%9C%B0%E8%B7%AF%E7%BA%BF3-%E4%B8%AA%E6%9C%88"><span class="toc-text"> 五、落地路线（3 个月）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%E6%B0%B8%E8%BF%9C%E4%B8%8D%E8%AF%A5%E5%81%9A%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B"><span class="toc-text"> 六、度量体系永远不该做的三件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 七、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

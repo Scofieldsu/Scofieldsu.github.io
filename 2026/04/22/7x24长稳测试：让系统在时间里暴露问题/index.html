@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2026-04-22T12:20:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.984Z">
+<meta property="article:modified_time" content="2026-04-22T12:20:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="长稳测试">
 <meta property="article:tag" content="泄漏检测">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="功能测试验证&#34;能不能用&#34;，长稳（soak）测试验证&#34;能不能一直用&#34;——内存泄漏、连接池耗尽、句柄泄漏、缓存膨胀，这些 bug 的触发条件是时间，跑 30 分钟的回归永远抓不到。2026 年把 7×24 长稳做成了常态化基建，这篇讲设计。 一…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2026/04/22/7x24%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%AE%A9%E7%B3%BB%E7%BB%9F%E5%9C%A8%E6%97%B6%E9%97%B4%E9%87%8C%E6%9A%B4%E9%9C%B2%E9%97%AE%E9%A2%98/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>7×24 长稳测试：让系统在时间里暴露问题</h1>
-      <div class="info">
-        <time datetime="2026-04-22T12:20:00.000Z">2026-04-22</time>
-        <a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">专项测试</a>
-        <span>1.4k 字，约 5 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E9%95%BF%E7%A8%B3-%E6%8A%8A%E5%9B%9E%E5%BD%92%E8%B7%91-24-%E5%B0%8F%E6%97%B6"><span class="toc-text"> 一、长稳 ≠ “把回归跑 24 小时”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E4%B8%AA%E5%BF%85%E9%A1%BB%E9%A2%84%E5%9F%8B%E7%9A%84%E6%8E%A2%E9%92%88"><span class="toc-text"> 二、三个必须预埋的探针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%B5%84%E6%BA%90%E9%87%87%E6%A0%B7%E5%99%A8%E6%AF%8F-60s"><span class="toc-text"> 1. 资源采样器（每 60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%B3%84%E6%BC%8F%E5%88%A4%E5%AE%9A%E7%9C%8B%E6%96%9C%E7%8E%87%E4%B8%8D%E7%9C%8B%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 泄漏判定：看&quot;斜率&quot;不看&quot;绝对值&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8A%9F%E8%83%BD%E5%93%A8%E5%85%B5%E6%AF%8F%E5%B0%8F%E6%97%B6"><span class="toc-text"> 3. 功能哨兵（每小时）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%8E%B0%E5%9C%BA%E4%BF%9D%E7%95%99%E9%95%BF%E7%A8%B3%E7%9A%84%E4%BB%B7%E5%80%BC-80-%E5%9C%A8%E5%B4%A9%E6%BA%83%E5%90%8E"><span class="toc-text"> 三、现场保留：长稳的价值 80% 在崩溃后</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B8%B8%E6%80%81%E5%8C%96%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%E4%B8%8E%E8%8A%82%E5%A5%8F"><span class="toc-text"> 四、常态化运行：成本与节奏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%AE%9E%E6%B5%8B%E6%88%98%E7%BB%A9"><span class="toc-text"> 五、实测战绩</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
-    <div class="prose"><p>功能测试验证&quot;能不能用&quot;，长稳（soak）测试验证&quot;能不能一直用&quot;——内存泄漏、连接池耗尽、句柄泄漏、缓存膨胀，这些 bug 的触发条件是<strong>时间</strong>，跑 30 分钟的回归永远抓不到。2026 年把 7×24 长稳做成了常态化基建，这篇讲设计。</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>7x24长稳测试：让系统在时间里暴露问题.md</span></div><div class="win-body">
+      <header>
+        <h1>7×24 长稳测试：让系统在时间里暴露问题</h1>
+        <div class="info">
+          <time datetime="2026-04-22T12:20:00.000Z">2026-04-22</time>
+          <a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">专项测试</a>
+          <span>1.4k 字，约 5 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E9%95%BF%E7%A8%B3-%E6%8A%8A%E5%9B%9E%E5%BD%92%E8%B7%91-24-%E5%B0%8F%E6%97%B6"><span class="toc-text"> 一、长稳 ≠ “把回归跑 24 小时”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E4%B8%AA%E5%BF%85%E9%A1%BB%E9%A2%84%E5%9F%8B%E7%9A%84%E6%8E%A2%E9%92%88"><span class="toc-text"> 二、三个必须预埋的探针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%B5%84%E6%BA%90%E9%87%87%E6%A0%B7%E5%99%A8%E6%AF%8F-60s"><span class="toc-text"> 1. 资源采样器（每 60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%B3%84%E6%BC%8F%E5%88%A4%E5%AE%9A%E7%9C%8B%E6%96%9C%E7%8E%87%E4%B8%8D%E7%9C%8B%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 泄漏判定：看&quot;斜率&quot;不看&quot;绝对值&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8A%9F%E8%83%BD%E5%93%A8%E5%85%B5%E6%AF%8F%E5%B0%8F%E6%97%B6"><span class="toc-text"> 3. 功能哨兵（每小时）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%8E%B0%E5%9C%BA%E4%BF%9D%E7%95%99%E9%95%BF%E7%A8%B3%E7%9A%84%E4%BB%B7%E5%80%BC-80-%E5%9C%A8%E5%B4%A9%E6%BA%83%E5%90%8E"><span class="toc-text"> 三、现场保留：长稳的价值 80% 在崩溃后</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B8%B8%E6%80%81%E5%8C%96%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%E4%B8%8E%E8%8A%82%E5%A5%8F"><span class="toc-text"> 四、常态化运行：成本与节奏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%AE%9E%E6%B5%8B%E6%88%98%E7%BB%A9"><span class="toc-text"> 五、实测战绩</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
+      <div class="prose"><p>功能测试验证&quot;能不能用&quot;，长稳（soak）测试验证&quot;能不能一直用&quot;——内存泄漏、连接池耗尽、句柄泄漏、缓存膨胀，这些 bug 的触发条件是<strong>时间</strong>，跑 30 分钟的回归永远抓不到。2026 年把 7×24 长稳做成了常态化基建，这篇讲设计。</p>
 <h2 id="一-长稳-把回归跑-24-小时"><a class="markdownIt-Anchor" href="#一-长稳-把回归跑-24-小时"></a> 一、长稳 ≠ “把回归跑 24 小时”</h2>
 <p>最常见的误用：把回归套件循环跑 24 小时，看最后有没有挂。这只能抓到&quot;累计执行量&quot;类问题，抓不到<strong>状态漂移</strong>类问题——长稳的核心观察对象是<strong>系统随时间的指标曲线</strong>，不是用例通过率：</p>
 <figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="comment"># soak/plan.yaml</span></span><br><span class="line"><span class="attr">name:</span> <span class="string">customer-service-soak</span></span><br><span class="line"><span class="attr">duration:</span> <span class="string">72h</span></span><br><span class="line"><span class="attr">target:</span> <span class="string">staging-full</span></span><br><span class="line"><span class="attr">traffic:</span>                       <span class="comment"># 流量模型：按线上比例混合</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">profile:</span> <span class="string">chat_mixed</span>        <span class="comment"># 会话 + 消息 + 搜索（见 Locust 那篇）</span></span><br><span class="line">    <span class="attr">weight:</span> <span class="number">70</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">profile:</span> <span class="string">ws_event_stream</span>   <span class="comment"># 长连接事件流（Mock WS 服务供帧）</span></span><br><span class="line">    <span class="attr">weight:</span> <span class="number">20</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">profile:</span> <span class="string">heavy_upload</span>      <span class="comment"># 大文件/富媒体（每 4h 一波）</span></span><br><span class="line">    <span class="attr">weight:</span> <span class="number">10</span></span><br><span class="line"><span class="attr">observe:</span>                       <span class="comment"># 观察项：这才是长稳的主体</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">memory_heap:</span> &#123; <span class="attr">threshold:</span> <span class="string">&quot;growth &gt; 300MB / 12h&quot;</span> &#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">memory_rss:</span>   &#123; <span class="attr">threshold:</span> <span class="string">&quot;abs &gt; 8GB&quot;</span> &#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">goroutine_fd:</span> &#123; <span class="attr">threshold:</span> <span class="string">&quot;growth &gt; 500 / 12h&quot;</span> &#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">p99_latency:</span>  &#123; <span class="attr">threshold:</span> <span class="string">&quot;drift &gt; 50% vs baseline&quot;</span> &#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">ws_reconnect:</span> &#123; <span class="attr">threshold:</span> <span class="string">&quot;rate &gt; 0.1%/min&quot;</span> &#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">disk_logs:</span>    &#123; <span class="attr">threshold:</span> <span class="string">&quot;abs &gt; 50GB&quot;</span> &#125;</span><br></pre></td></tr></table></figure>
@@ -131,26 +144,27 @@
 <h2 id="六-小结"><a class="markdownIt-Anchor" href="#六-小结"></a> 六、小结</h2>
 <p>长稳测试的三个支柱：<strong>流量是背景，指标斜率是主体</strong>（看回归不看绝对值）、<strong>功能哨兵保功能真相</strong>（资源健康 ≠ 功能健康）、<strong>现场自动保留</strong>（崩溃那一刻的数据决定问题能否复现）。长稳不是&quot;跑更久的回归&quot;，是<strong>用时间换 bug 维度</strong>——功能、性能、泄漏，各测各的，谁也不能代替谁。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95/">#长稳测试</a><a href="/tags/%E6%B3%84%E6%BC%8F%E6%A3%80%E6%B5%8B/">#泄漏检测</a><a href="/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/">#稳定性</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2026/02/20/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB%E5%AE%9E%E8%B7%B5%EF%BC%9A%E5%9C%A8%E4%BB%A3%E7%A0%81%E5%90%88%E5%B9%B6%E5%89%8D%E6%B6%88%E7%81%AD60%EF%BC%85%E7%9A%84%E7%BC%BA%E9%99%B7/"><small>新一篇</small>测试左移实践：在代码合并前消灭 60% 的缺陷</a>
-        <a rel="prev" href="/2026/05/15/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86%EF%BC%9A%E4%BB%8E%E5%8F%91%E7%89%88%E9%9D%A0%E5%90%BC%E5%88%B0%E5%8F%AF%E5%AE%A1%E8%AE%A1%E7%9A%84%E5%8F%91%E5%B8%83%E6%B5%81%E6%B0%B4%E7%BA%BF/"><small>旧一篇</small>发布管理：从&#34;发版靠吼&#34;到&#34;可审计的发布流水线&#34;</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2026/04/22/7x24%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%AE%A9%E7%B3%BB%E7%BB%9F%E5%9C%A8%E6%97%B6%E9%97%B4%E9%87%8C%E6%9A%B4%E9%9C%B2%E9%97%AE%E9%A2%98/" data-id="7x24长稳测试：让系统在时间里暴露问题">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E9%95%BF%E7%A8%B3-%E6%8A%8A%E5%9B%9E%E5%BD%92%E8%B7%91-24-%E5%B0%8F%E6%97%B6"><span class="toc-text"> 一、长稳 ≠ “把回归跑 24 小时”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E4%B8%AA%E5%BF%85%E9%A1%BB%E9%A2%84%E5%9F%8B%E7%9A%84%E6%8E%A2%E9%92%88"><span class="toc-text"> 二、三个必须预埋的探针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%B5%84%E6%BA%90%E9%87%87%E6%A0%B7%E5%99%A8%E6%AF%8F-60s"><span class="toc-text"> 1. 资源采样器（每 60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%B3%84%E6%BC%8F%E5%88%A4%E5%AE%9A%E7%9C%8B%E6%96%9C%E7%8E%87%E4%B8%8D%E7%9C%8B%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 泄漏判定：看&quot;斜率&quot;不看&quot;绝对值&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8A%9F%E8%83%BD%E5%93%A8%E5%85%B5%E6%AF%8F%E5%B0%8F%E6%97%B6"><span class="toc-text"> 3. 功能哨兵（每小时）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%8E%B0%E5%9C%BA%E4%BF%9D%E7%95%99%E9%95%BF%E7%A8%B3%E7%9A%84%E4%BB%B7%E5%80%BC-80-%E5%9C%A8%E5%B4%A9%E6%BA%83%E5%90%8E"><span class="toc-text"> 三、现场保留：长稳的价值 80% 在崩溃后</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B8%B8%E6%80%81%E5%8C%96%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%E4%B8%8E%E8%8A%82%E5%A5%8F"><span class="toc-text"> 四、常态化运行：成本与节奏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%AE%9E%E6%B5%8B%E6%88%98%E7%BB%A9"><span class="toc-text"> 五、实测战绩</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95/">#长稳测试</a><a href="/tags/%E6%B3%84%E6%BC%8F%E6%A3%80%E6%B5%8B/">#泄漏检测</a><a href="/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/">#稳定性</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2026/02/20/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB%E5%AE%9E%E8%B7%B5%EF%BC%9A%E5%9C%A8%E4%BB%A3%E7%A0%81%E5%90%88%E5%B9%B6%E5%89%8D%E6%B6%88%E7%81%AD60%EF%BC%85%E7%9A%84%E7%BC%BA%E9%99%B7/"><small>新一篇</small>测试左移实践：在代码合并前消灭 60% 的缺陷</a>
+      <a rel="prev" href="/2026/05/15/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86%EF%BC%9A%E4%BB%8E%E5%8F%91%E7%89%88%E9%9D%A0%E5%90%BC%E5%88%B0%E5%8F%AF%E5%AE%A1%E8%AE%A1%E7%9A%84%E5%8F%91%E5%B8%83%E6%B5%81%E6%B0%B4%E7%BA%BF/"><small>旧一篇</small>发布管理：从&#34;发版靠吼&#34;到&#34;可审计的发布流水线&#34;</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2026/04/22/7x24%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%AE%A9%E7%B3%BB%E7%BB%9F%E5%9C%A8%E6%97%B6%E9%97%B4%E9%87%8C%E6%9A%B4%E9%9C%B2%E9%97%AE%E9%A2%98/" data-id="7x24长稳测试：让系统在时间里暴露问题">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E9%95%BF%E7%A8%B3-%E6%8A%8A%E5%9B%9E%E5%BD%92%E8%B7%91-24-%E5%B0%8F%E6%97%B6"><span class="toc-text"> 一、长稳 ≠ “把回归跑 24 小时”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%89%E4%B8%AA%E5%BF%85%E9%A1%BB%E9%A2%84%E5%9F%8B%E7%9A%84%E6%8E%A2%E9%92%88"><span class="toc-text"> 二、三个必须预埋的探针</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%B5%84%E6%BA%90%E9%87%87%E6%A0%B7%E5%99%A8%E6%AF%8F-60s"><span class="toc-text"> 1. 资源采样器（每 60s）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%B3%84%E6%BC%8F%E5%88%A4%E5%AE%9A%E7%9C%8B%E6%96%9C%E7%8E%87%E4%B8%8D%E7%9C%8B%E7%BB%9D%E5%AF%B9%E5%80%BC"><span class="toc-text"> 2. 泄漏判定：看&quot;斜率&quot;不看&quot;绝对值&quot;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8A%9F%E8%83%BD%E5%93%A8%E5%85%B5%E6%AF%8F%E5%B0%8F%E6%97%B6"><span class="toc-text"> 3. 功能哨兵（每小时）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-%E7%8E%B0%E5%9C%BA%E4%BF%9D%E7%95%99%E9%95%BF%E7%A8%B3%E7%9A%84%E4%BB%B7%E5%80%BC-80-%E5%9C%A8%E5%B4%A9%E6%BA%83%E5%90%8E"><span class="toc-text"> 三、现场保留：长稳的价值 80% 在崩溃后</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E5%B8%B8%E6%80%81%E5%8C%96%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%E4%B8%8E%E8%8A%82%E5%A5%8F"><span class="toc-text"> 四、常态化运行：成本与节奏</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-%E5%AE%9E%E6%B5%8B%E6%88%98%E7%BB%A9"><span class="toc-text"> 五、实测战绩</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

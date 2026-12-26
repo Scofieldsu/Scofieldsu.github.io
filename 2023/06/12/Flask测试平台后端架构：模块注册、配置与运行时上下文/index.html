@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2023-06-12T13:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T10:09:17.984Z">
+<meta property="article:modified_time" content="2023-06-12T13:30:00.000Z">
 <meta property="article:author" content="俞元">
 <meta property="article:tag" content="Flask">
 <meta property="article:tag" content="架构">
@@ -22,16 +22,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="用 Flask 搭了一个自动化测试平台（Web 控制台 + 执行引擎 + 实时日志），踩过的架构坑值得复盘。核心矛盾：Flask 的 request 上下文 vs 平台的后台线程——任务执行、定时调度、SSE 推流都活在 request 之…">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/2023/06/12/Flask%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%A8%A1%E5%9D%97%E6%B3%A8%E5%86%8C%E3%80%81%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6%E4%B8%8A%E4%B8%8B%E6%96%87/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -52,26 +52,39 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
     </div>
   </div>
 </header>
 
+<div class="wallpaper" aria-hidden="true"><svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+</div>
 <main id="main">
 
 
-<div class="article-grid has-toc">
-  <article class="article">
-    <header>
-      <h1>Flask 测试平台后端架构：模块注册、配置与运行时上下文</h1>
-      <div class="info">
-        <time datetime="2023-06-12T13:30:00.000Z">2023-06-12</time>
-        <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
-        <span>963 字，约 4 分钟</span>
-      </div>
-    </header>
-    <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%BA%94%E7%94%A8%E5%B7%A5%E5%8E%82-%E6%A8%A1%E5%9D%97%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%86%8C"><span class="toc-text"> 一、应用工厂 + 模块自动注册</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E9%85%8D%E7%BD%AEyaml-%E4%B8%BA%E6%BA%90%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%8F%AF%E8%A6%86%E7%9B%96"><span class="toc-text"> 二、配置：YAML 为源，环境变量可覆盖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-runtime-%E6%A8%A1%E5%9D%97request-%E4%B9%8B%E5%A4%96%E7%9A%84%E5%8D%95%E4%BE%8B%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text"> 三、runtime 模块：request 之外的单例上下文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%BB%9F%E4%B8%80%E9%89%B4%E6%9D%83before_request-%E4%B8%80%E6%8A%8A%E9%97%B8"><span class="toc-text"> 四、统一鉴权：before_request 一把闸</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-sse-%E5%AE%9E%E6%97%B6%E6%97%A5%E5%BF%97generator-%E6%B3%A8%E5%86%8C%E8%A1%A8"><span class="toc-text"> 五、SSE 实时日志：generator + 注册表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
-    <div class="prose"><p>用 Flask 搭了一个自动化测试平台（Web 控制台 + 执行引擎 + 实时日志），踩过的架构坑值得复盘。核心矛盾：<strong>Flask 的 request 上下文 vs 平台的后台线程</strong>——任务执行、定时调度、SSE 推流都活在 request 之外，怎么让所有代码取到同一份配置和状态？</p>
+<div class="wrap reading has-toc">
+  <div>
+    <article class="win article"><div class="win-bar"><i></i><i></i><i></i><span>Flask测试平台后端架构：模块注册、配置与运行时上下文.md</span></div><div class="win-body">
+      <header>
+        <h1>Flask 测试平台后端架构：模块注册、配置与运行时上下文</h1>
+        <div class="info">
+          <time datetime="2023-06-12T13:30:00.000Z">2023-06-12</time>
+          <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a>
+          <span>963 字，约 4 分钟</span>
+        </div>
+      </header>
+      <details class="toc-mobile"><summary>目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%BA%94%E7%94%A8%E5%B7%A5%E5%8E%82-%E6%A8%A1%E5%9D%97%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%86%8C"><span class="toc-text"> 一、应用工厂 + 模块自动注册</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E9%85%8D%E7%BD%AEyaml-%E4%B8%BA%E6%BA%90%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%8F%AF%E8%A6%86%E7%9B%96"><span class="toc-text"> 二、配置：YAML 为源，环境变量可覆盖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-runtime-%E6%A8%A1%E5%9D%97request-%E4%B9%8B%E5%A4%96%E7%9A%84%E5%8D%95%E4%BE%8B%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text"> 三、runtime 模块：request 之外的单例上下文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%BB%9F%E4%B8%80%E9%89%B4%E6%9D%83before_request-%E4%B8%80%E6%8A%8A%E9%97%B8"><span class="toc-text"> 四、统一鉴权：before_request 一把闸</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-sse-%E5%AE%9E%E6%97%B6%E6%97%A5%E5%BF%97generator-%E6%B3%A8%E5%86%8C%E8%A1%A8"><span class="toc-text"> 五、SSE 实时日志：generator + 注册表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></details>
+      <div class="prose"><p>用 Flask 搭了一个自动化测试平台（Web 控制台 + 执行引擎 + 实时日志），踩过的架构坑值得复盘。核心矛盾：<strong>Flask 的 request 上下文 vs 平台的后台线程</strong>——任务执行、定时调度、SSE 推流都活在 request 之外，怎么让所有代码取到同一份配置和状态？</p>
 <h2 id="一-应用工厂-模块自动注册"><a class="markdownIt-Anchor" href="#一-应用工厂-模块自动注册"></a> 一、应用工厂 + 模块自动注册</h2>
 <p>平台有十几个功能模块（任务、机器、代理、报告……），不想让 <code>app.py</code> 长成几百行：</p>
 <figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># server/__init__.py</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">create_app</span>(<span class="params">app_config=<span class="literal">None</span></span>):</span></span><br><span class="line">    app = Flask(__name__)</span><br><span class="line">    app.config.from_mapping(</span><br><span class="line">        PROJECT_ROOT=<span class="built_in">str</span>(app_config.paths.project_root),</span><br><span class="line">        CURRENT_ENV=app_config.current_env,</span><br><span class="line">        WEB_USERS=<span class="built_in">list</span>(app_config.web_users.users),</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">from</span> .modules <span class="keyword">import</span> register_all</span><br><span class="line">    register_all(app)        <span class="comment"># 自动扫描 modules/ 注册所有 Blueprint</span></span><br><span class="line">    <span class="keyword">return</span> app</span><br></pre></td></tr></table></figure>
@@ -94,26 +107,27 @@
 <h2 id="六-小结"><a class="markdownIt-Anchor" href="#六-小结"></a> 六、小结</h2>
 <p>Flask 做平台后端，四个决定决定了后续所有开发的顺逆：<strong>工厂 + 模块自注册</strong>（扩展不改核心）、<strong>配置分层</strong>（环境差异不落盘）、<strong>runtime 单例</strong>（线程安全上下文）、<strong>进程内注册表</strong>（实时推送不过度设计）。Flask 的&quot;小&quot;在这里不是缺点，恰恰是可控性。</p>
 </div>
-    <footer>
-      <p class="tags"><a href="/tags/Flask/">#Flask</a><a href="/tags/%E6%9E%B6%E6%9E%84/">#架构</a><a href="/tags/Python/">#Python</a></p>
-      
-      <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
-        <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
-      </details>
-      
-      <nav class="prev-next" aria-label="前后文章">
-        <a rel="next" href="/2023/03/15/Playwright%E5%89%8D%E7%AB%AF%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E6%88%98%EF%BC%9A%E4%BB%8ESelenium%E8%BF%81%E7%A7%BB%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%9D%E8%B7%AF/"><small>新一篇</small>Playwright 前端自动化实战：从 Selenium 迁移的完整思路</a>
-        <a rel="prev" href="/2023/06/28/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%9A%E4%BB%8E%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%88%B0%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/"><small>旧一篇</small>用例设计方法论：从&#34;需求翻译&#34;到&#34;风险驱动&#34;</a>
-      </nav>
-      
-      <section id="comments">
-        <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2023/06/12/Flask%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%A8%A1%E5%9D%97%E6%B3%A8%E5%86%8C%E3%80%81%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6%E4%B8%8A%E4%B8%8B%E6%96%87/" data-id="Flask测试平台后端架构：模块注册、配置与运行时上下文">显示评论（Disqus，需要能访问国外网络）</button>
-        <div id="disqus_thread"></div>
-      </section>
-      
-    </footer>
-  </article>
-  <aside class="toc-side" aria-label="目录"><p>目录</p><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%BA%94%E7%94%A8%E5%B7%A5%E5%8E%82-%E6%A8%A1%E5%9D%97%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%86%8C"><span class="toc-text"> 一、应用工厂 + 模块自动注册</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E9%85%8D%E7%BD%AEyaml-%E4%B8%BA%E6%BA%90%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%8F%AF%E8%A6%86%E7%9B%96"><span class="toc-text"> 二、配置：YAML 为源，环境变量可覆盖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-runtime-%E6%A8%A1%E5%9D%97request-%E4%B9%8B%E5%A4%96%E7%9A%84%E5%8D%95%E4%BE%8B%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text"> 三、runtime 模块：request 之外的单例上下文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%BB%9F%E4%B8%80%E9%89%B4%E6%9D%83before_request-%E4%B8%80%E6%8A%8A%E9%97%B8"><span class="toc-text"> 四、统一鉴权：before_request 一把闸</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-sse-%E5%AE%9E%E6%97%B6%E6%97%A5%E5%BF%97generator-%E6%B3%A8%E5%86%8C%E8%A1%A8"><span class="toc-text"> 五、SSE 实时日志：generator + 注册表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></aside>
+      <footer>
+        <p class="tags"><a href="/tags/Flask/">#Flask</a><a href="/tags/%E6%9E%B6%E6%9E%84/">#架构</a><a href="/tags/Python/">#Python</a></p>
+        
+        <details class="donate"><summary>觉得有用，请我喝杯咖啡</summary>
+          <div><figure><img src="/images/donate/alipayimg.png" alt="支付宝收款码" loading="lazy" width="200"><figcaption>支付宝</figcaption></figure><figure><img src="/images/donate/weipayimg.png" alt="微信收款码" loading="lazy" width="200"><figcaption>微信</figcaption></figure></div>
+        </details>
+        
+      </footer>
+    </div></article>
+    <nav class="prev-next" aria-label="前后文章">
+      <a rel="next" href="/2023/03/15/Playwright%E5%89%8D%E7%AB%AF%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E6%88%98%EF%BC%9A%E4%BB%8ESelenium%E8%BF%81%E7%A7%BB%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%9D%E8%B7%AF/"><small>新一篇</small>Playwright 前端自动化实战：从 Selenium 迁移的完整思路</a>
+      <a rel="prev" href="/2023/06/28/%E7%94%A8%E4%BE%8B%E8%AE%BE%E8%AE%A1%E6%96%B9%E6%B3%95%E8%AE%BA%EF%BC%9A%E4%BB%8E%E9%9C%80%E6%B1%82%E7%BF%BB%E8%AF%91%E5%88%B0%E9%A3%8E%E9%99%A9%E9%A9%B1%E5%8A%A8/"><small>旧一篇</small>用例设计方法论：从&#34;需求翻译&#34;到&#34;风险驱动&#34;</a>
+    </nav>
+    
+    <section id="comments">
+      <button type="button" data-shortname="hush-1" data-url="https://scofieldsu.github.io/2023/06/12/Flask%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E5%90%8E%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BC%9A%E6%A8%A1%E5%9D%97%E6%B3%A8%E5%86%8C%E3%80%81%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6%E4%B8%8A%E4%B8%8B%E6%96%87/" data-id="Flask测试平台后端架构：模块注册、配置与运行时上下文">显示评论（Disqus，需要能访问国外网络）</button>
+      <div id="disqus_thread"></div>
+    </section>
+    
+  </div>
+  <aside class="win toc-side"><div class="win-bar"><i></i><i></i><i></i><span>目录</span></div><div class="win-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80-%E5%BA%94%E7%94%A8%E5%B7%A5%E5%8E%82-%E6%A8%A1%E5%9D%97%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%86%8C"><span class="toc-text"> 一、应用工厂 + 模块自动注册</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C-%E9%85%8D%E7%BD%AEyaml-%E4%B8%BA%E6%BA%90%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%8F%AF%E8%A6%86%E7%9B%96"><span class="toc-text"> 二、配置：YAML 为源，环境变量可覆盖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-runtime-%E6%A8%A1%E5%9D%97request-%E4%B9%8B%E5%A4%96%E7%9A%84%E5%8D%95%E4%BE%8B%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text"> 三、runtime 模块：request 之外的单例上下文</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-%E7%BB%9F%E4%B8%80%E9%89%B4%E6%9D%83before_request-%E4%B8%80%E6%8A%8A%E9%97%B8"><span class="toc-text"> 四、统一鉴权：before_request 一把闸</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94-sse-%E5%AE%9E%E6%97%B6%E6%97%A5%E5%BF%97generator-%E6%B3%A8%E5%86%8C%E8%A1%A8"><span class="toc-text"> 五、SSE 实时日志：generator + 注册表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD-%E5%B0%8F%E7%BB%93"><span class="toc-text"> 六、小结</span></a></li></ol></div></aside>
 </div>
 
 </main>

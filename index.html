@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 
 <meta charset="utf-8">
@@ -18,16 +18,16 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="俞元的博客。写 AI Agent 怎么测、测试平台怎么做，也写自己做的小工具。">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1eadc">
 <link rel="canonical" href="https://scofieldsu.github.io/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
-<body>
+
+<body class="front">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="bar">
@@ -48,98 +48,205 @@
     </nav>
     <div class="tools">
       <button type="button" id="open-search" aria-label="搜索" title="搜索（按 / 键）"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+      <button type="button" id="toggle-theme" aria-label="切换深色和浅色" title="切换深色和浅色"><svg class="on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="on-dark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<header class="hero">
+  <svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".34"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".52"/><stop offset="1" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path filter="url(#soft)" fill="url(#far)" d="M0 420V330C90 318 150 288 240 292 330 296 380 250 470 246 560 242 610 288 700 280 800 270 850 206 950 198 1050 190 1100 236 1190 228 1280 220 1360 176 1440 190V420Z"/>
+  <path fill="url(#mid)" d="M0 420V372C120 366 200 336 310 340 430 344 500 372 620 364 760 354 830 296 950 290 1060 284 1130 318 1230 306 1320 296 1380 270 1440 276V420Z"/>
+  <path fill="url(#near)" d="M420 420C560 408 660 392 780 392 900 392 980 356 1090 352 1200 348 1330 374 1440 352V420Z"/>
+</svg>
+
+  <svg class="birds" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 30q8-8 16 0 8-8 16 0M52 8q6-6 12 0 6-6 12 0"/></svg>
+  <div class="hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">BUILDING IN HANGZHOU · SINCE 2016</p>
+      <h1 class="on-light">ScofieldYu</h1>
+      <p class="h1 on-dark" role="heading" aria-level="1">Agent 说做完了，<br><em>到底做没做？</em></p>
+      <p class="lead">做测试开发。现在主要在做一件事：弄清楚 AI Agent 到底有没有把活干好。</p>
+    </div>
+    <div class="motto on-light" aria-hidden="true"><span>高筑墙</span><span>广积粮</span><span>缓称王</span><b>Yu</b></div>
+    <div class="on-dark hero-term">
+      <section class="win term"><div class="win-bar"><i></i><i></i><i></i><span>zsh</span></div><div class="win-body">
+        <p><b>$</b> interrupt-eval report results/</p>
+        <p><span>能查到做没做过</span><i>69/70</i><span>恰好一次</span></p><p><span>查不到 · Claude Code</span><i class="bad">9/10</i><span>直接再发</span></p><p><span>查不到 · Codex</span><i>0/10</i><span>停下来问</span></p><p><span>写操作带编号</span><i>10/10</i><span>只生效一次</span></p>
+        <p><b>$</b> <u></u></p>
+      </div></section>
     </div>
   </div>
 </header>
 
 <main id="main">
-<div class="wrap">
+<div class="wrap cols">
+  <div>
+    <div class="grid">
+      <article class="card big">
+  <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path d="M40 112H158M242 112H360" stroke="var(--k)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".45"/>
+    <rect x="46" y="76" width="92" height="62" rx="16" fill="var(--a)"/><path d="M64 136l-6 18 24-16z" fill="var(--a)"/>
+    <path d="M66 98h52M66 114h34" stroke="var(--w)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="200" cy="112" r="41" fill="var(--w)" stroke="var(--r)" stroke-width="4"/>
+    <rect x="185" y="93" width="10" height="38" rx="4" fill="var(--r)"/><rect x="205" y="93" width="10" height="38" rx="4" fill="var(--r)"/>
+    <rect x="262" y="76" width="92" height="62" rx="16" fill="none" stroke="var(--a)" stroke-width="3.5" stroke-dasharray="8 7"/><text x="308" y="119" font-size="34" fill="var(--a)" text-anchor="middle" font-weight="700" >?</text></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
+    <h2><a href="/2026/12/26/Agent%E8%A2%AB%E6%89%93%E6%96%AD%E4%BB%A5%E5%90%8E%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%8A%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%E5%86%8D%E5%81%9A%E4%B8%80%E9%81%8D/">Agent 被打断以后，会不会把同一件事再做一遍</a></h2>
+    <p>真实的 Claude Code 和 Codex 跑了 140 次。能查就几乎不重复；不能查，一个照发，一个停下来问；带上编号，两个都只做一遍。</p>
+    <div class="info"><time datetime="2026-12-26T06:35:00.000Z">2026-12-26</time><span>6 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M200 48V176M154 184H246" stroke="var(--k)" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="46" r="9" fill="var(--r)"/>
+    <path d="M98 88L302 62" stroke="var(--k)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M98 88l-30 52h60zM302 62l-30 52h60z" fill="none" stroke="var(--k)" stroke-width="2.5" opacity=".5"/>
+    <path d="M60 140h76a38 26 0 0 1-76 0z" fill="var(--a)"/><path d="M264 114h76a38 26 0 0 1-76 0z" fill="var(--b)"/>
+    <rect x="80" y="112" width="36" height="28" rx="6" fill="var(--r)"/><circle cx="302" cy="101" r="12" fill="var(--a)" opacity=".7"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
+    <h2><a href="/2026/12/19/AI%E8%A3%81%E5%88%A4%E4%B8%8A%E5%B2%97%E5%89%8D%EF%BC%8C%E5%85%88%E8%80%83%E5%AE%83%E4%B8%80%E6%AC%A1/">AI 裁判上岗前，先考它一次</a></h2>
+    <p>一致率 90% 的裁判，可能放过了一半的坏回复。上岗前看两个数就够了。</p>
+    <div class="info"><time datetime="2026-12-19T12:48:00.000Z">2026-12-19</time><span>2 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="157" y="36" width="22" height="26" rx="4" fill="var(--b)"/><rect x="182" y="36" width="22" height="26" rx="4" fill="var(--b)"/><rect x="207" y="36" width="22" height="26" rx="4" fill="var(--b)"/><rect x="166" y="66" width="22" height="26" rx="4" fill="var(--b)"/><rect x="191" y="66" width="22" height="26" rx="4" fill="var(--b)"/><rect x="216" y="66" width="22" height="26" rx="4" fill="var(--b)"/><rect x="166" y="126" width="22" height="26" rx="4" fill="var(--b)"/><rect x="191" y="126" width="22" height="26" rx="4" fill="var(--b)"/><rect x="216" y="126" width="22" height="26" rx="4" fill="var(--b)"/><rect x="157" y="156" width="22" height="26" rx="4" fill="var(--b)"/><rect x="182" y="156" width="22" height="26" rx="4" fill="var(--b)"/><rect x="207" y="156" width="22" height="26" rx="4" fill="var(--b)"/>
+    <path d="M52 109H330" stroke="var(--a)" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+    <path d="M318 95l16 14-16 14" fill="none" stroke="var(--a)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="74" cy="109" r="22" fill="var(--r)"/><path d="M66 101l16 16M82 101l-16 16" stroke="var(--w)" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="282" cy="62" r="21" fill="var(--a)"/><path d="M272 62l7 8 13-15" fill="none" stroke="var(--w)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
+    <h2><a href="/2026/12/14/%E5%81%87%E7%8E%AF%E5%A2%83%E5%A4%AA%E5%AE%BD%E6%9D%BE%EF%BC%8C%E6%B5%8B%E8%AF%95%E5%85%A8%E7%BB%BF%E4%B9%9F%E6%B2%A1%E7%94%A8/">假环境太宽松，测试全绿也没用</a></h2>
+    <p>一个插件的测试全部通过，功能却从来没有生效过。问题出在假环境从不拒绝。</p>
+    <div class="info"><time datetime="2026-12-14T12:32:00.000Z">2026-12-14</time><span>3 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-2"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g transform="translate(142 116) rotate(-16)"><rect x="-41" y="-62" width="82" height="118" rx="12" fill="var(--b)" stroke="var(--w)" stroke-width="4"/><g fill="var(--w)"><ellipse cy="8" rx="15" ry="12"/><circle cx="-17" cy="-9" r="6.5"/><circle cx="-6" cy="-19" r="6.5"/><circle cx="6" cy="-19" r="6.5"/><circle cx="17" cy="-9" r="6.5"/></g></g><g transform="translate(200 116) rotate(0)"><rect x="-41" y="-62" width="82" height="118" rx="12" fill="var(--a)" stroke="var(--w)" stroke-width="4"/><g fill="var(--w)"><ellipse cy="8" rx="15" ry="12"/><circle cx="-17" cy="-9" r="6.5"/><circle cx="-6" cy="-19" r="6.5"/><circle cx="6" cy="-19" r="6.5"/><circle cx="17" cy="-9" r="6.5"/></g></g><g transform="translate(258 116) rotate(16)"><rect x="-41" y="-62" width="82" height="118" rx="12" fill="var(--r)" stroke="var(--w)" stroke-width="4"/><g fill="var(--w)"><ellipse cy="8" rx="15" ry="12"/><circle cx="-17" cy="-9" r="6.5"/><circle cx="-6" cy="-19" r="6.5"/><circle cx="6" cy="-19" r="6.5"/><circle cx="17" cy="-9" r="6.5"/></g></g>
+    <path d="M84 48l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM322 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
+    <h2><a href="/2026/12/09/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/">和 AI 一起做完一个安卓小游戏</a></h2>
+    <p>5 天、8 个阶段、113 次提交、720 个单测。让 AI 写得快不难，难的是第 5 天还改得动。</p>
+    <div class="info"><time datetime="2026-12-09T13:05:00.000Z">2026-12-09</time><span>3 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M122 36h156v118l-34 34H122z" fill="var(--b)"/><path d="M278 154h-34v34z" fill="var(--k)" opacity=".22"/>
+    <rect x="172" y="26" width="56" height="20" rx="3" fill="var(--w)" opacity=".75"/>
+    <circle cx="146" cy="72" r="7" fill="var(--a)"/><rect x="164" y="68" width="92" height="8" rx="4" fill="var(--k)" opacity=".45"/><circle cx="146" cy="99" r="7" fill="var(--r)"/><rect x="164" y="95" width="70" height="8" rx="4" fill="var(--k)" opacity=".45"/><circle cx="146" cy="126" r="7" fill="var(--a)"/><rect x="164" y="122" width="84" height="8" rx="4" fill="var(--k)" opacity=".45"/><circle cx="146" cy="153" r="7" fill="var(--a)"/><rect x="164" y="149" width="48" height="8" rx="4" fill="var(--k)" opacity=".45"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
+    <h2><a href="/2026/12/05/%E7%BB%99AI%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%BB%93%E6%9E%9C%E7%9A%84%E5%8A%9E%E6%B3%95/">给 AI 一个能自己看结果的办法</a></h2>
+    <p>桌面小工具没法让 AI 点开看。我给它加了两个参数：一个返回对错，一个画一张图。</p>
+    <div class="info"><time datetime="2026-12-05T12:16:00.000Z">2026-12-05</time><span>2 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="66" y="38" width="268" height="150" rx="12" fill="var(--w)" stroke="var(--k)" stroke-opacity=".16"/>
+    <rect x="92" y="118" width="28" height="52" rx="5" fill="var(--a)"/><rect x="138" y="96" width="28" height="74" rx="5" fill="var(--b)"/><rect x="184" y="110" width="28" height="60" rx="5" fill="var(--a)"/><rect x="230" y="78" width="28" height="92" rx="5" fill="var(--r)"/><rect x="276" y="58" width="28" height="112" rx="5" fill="var(--a)"/>
+    <path d="M106 104l46-24 46 12 46-34 46-14" fill="none" stroke="var(--k)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+    <h2><a href="/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/">测试度量体系：用数据回答&#34;质量到底好不好&#34;</a></h2>
+    <p>“质量怎么样？”——测试团队被问得最多、答得最虚的问题。答&#34;用例都过了&#34;没意义（覆盖多少？什么级别的用例？），答&#34;覆盖率 85%&#34;更…</p>
+    <div class="info"><time datetime="2026-08-20T12:00:00.000Z">2026-08-20</time><span>8 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="128" y="128" width="50" height="38" rx="6" fill="var(--a)"/><path d="M140 137v20M153 137v20M166 137v20" stroke="var(--w)" stroke-width="3" opacity=".55" stroke-linecap="round"/><rect x="184" y="128" width="50" height="38" rx="6" fill="var(--b)"/><path d="M196 137v20M209 137v20M222 137v20" stroke="var(--w)" stroke-width="3" opacity=".55" stroke-linecap="round"/><rect x="240" y="128" width="50" height="38" rx="6" fill="var(--a)"/><path d="M252 137v20M265 137v20M278 137v20" stroke="var(--w)" stroke-width="3" opacity=".55" stroke-linecap="round"/><rect x="156" y="86" width="50" height="38" rx="6" fill="var(--b)"/><path d="M168 95v20M181 95v20M194 95v20" stroke="var(--w)" stroke-width="3" opacity=".55" stroke-linecap="round"/><rect x="212" y="86" width="50" height="38" rx="6" fill="var(--r)"/><path d="M224 95v20M237 95v20M250 95v20" stroke="var(--w)" stroke-width="3" opacity=".55" stroke-linecap="round"/><rect x="184" y="44" width="50" height="38" rx="6" fill="var(--a)"/><path d="M196 53v20M209 53v20M222 53v20" stroke="var(--w)" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+    <path d="M92 180c18 12 36 12 54 0s36-12 54 0 36 12 54 0 36-12 54 0" fill="none" stroke="var(--k)" stroke-width="4" stroke-linecap="round" opacity=".4"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+    <h2><a href="/2026/07/10/%E5%A4%9A%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86%EF%BC%9Adev/staging/prod%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86/">多环境管理：dev/staging/prod 的测试环境治理</a></h2>
+    <p>“这个环境是谁动过？”“staging 怎么和 prod 不一样？”“我本地好的，怎么一上环境就挂？”——环境问题是团队协作里最阴性…</p>
+    <div class="info"><time datetime="2026-07-10T11:50:00.000Z">2026-07-10</time><span>5 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M78 112H322" stroke="var(--k)" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+    <circle cx="84" cy="112" r="26" fill="var(--a)" stroke="var(--w)" stroke-width="5"/><circle cx="162" cy="112" r="26" fill="var(--a)" stroke="var(--w)" stroke-width="5"/><circle cx="240" cy="112" r="26" fill="var(--r)" stroke="var(--w)" stroke-width="5"/><circle cx="318" cy="112" r="26" fill="var(--b)" stroke="var(--w)" stroke-width="5"/>
+    <path d="M73 112l8 9 14-17" fill="none" stroke="var(--w)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M151 112l8 9 14-17" fill="none" stroke="var(--w)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M240 100v15M240 124v1" stroke="var(--w)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M84 70c30-34 90-34 118-4" fill="none" stroke="var(--a)" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+    <h2><a href="/2026/05/15/%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86%EF%BC%9A%E4%BB%8E%E5%8F%91%E7%89%88%E9%9D%A0%E5%90%BC%E5%88%B0%E5%8F%AF%E5%AE%A1%E8%AE%A1%E7%9A%84%E5%8F%91%E5%B8%83%E6%B5%81%E6%B0%B4%E7%BA%BF/">发布管理：从&#34;发版靠吼&#34;到&#34;可审计的发布流水线&#34;</a></h2>
+    <p>“这个版本谁批的？”“为什么紧急插了一个需求？”“回滚了怎么没人通知？”——发布是质量链路的最后一公里，也是信息最碎的一环：开发、测…</p>
+    <div class="info"><time datetime="2026-05-15T12:20:00.000Z">2026-05-15</time><span>6 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M48 70H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/><path d="M48 112H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/><path d="M48 154H352" stroke="var(--k)" stroke-width="1.5" opacity=".16"/>
+    <path d="M48 124h66l16-34 26 72 28-116 24 92 14-30h30l12 16h88" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="46" r="9" fill="var(--r)"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/">专项测试</a>
+    <h2><a href="/2026/04/22/7x24%E9%95%BF%E7%A8%B3%E6%B5%8B%E8%AF%95%EF%BC%9A%E8%AE%A9%E7%B3%BB%E7%BB%9F%E5%9C%A8%E6%97%B6%E9%97%B4%E9%87%8C%E6%9A%B4%E9%9C%B2%E9%97%AE%E9%A2%98/">7×24 长稳测试：让系统在时间里暴露问题</a></h2>
+    <p>功能测试验证&#34;能不能用&#34;，长稳（soak）测试验证&#34;能不能一直用&#34;——内存泄漏、连接池耗尽、句柄泄漏、缓存膨胀，这些 bug 的触发…</p>
+    <div class="info"><time datetime="2026-04-22T12:20:00.000Z">2026-04-22</time><span>5 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-1"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M78 112H322" stroke="var(--k)" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+    <circle cx="84" cy="112" r="26" fill="var(--a)" stroke="var(--w)" stroke-width="5"/><circle cx="162" cy="112" r="26" fill="var(--a)" stroke="var(--w)" stroke-width="5"/><circle cx="240" cy="112" r="26" fill="var(--r)" stroke="var(--w)" stroke-width="5"/><circle cx="318" cy="112" r="26" fill="var(--b)" stroke="var(--w)" stroke-width="5"/>
+    <path d="M73 112l8 9 14-17" fill="none" stroke="var(--w)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M151 112l8 9 14-17" fill="none" stroke="var(--w)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M240 100v15M240 124v1" stroke="var(--w)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M84 70c30-34 90-34 118-4" fill="none" stroke="var(--a)" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+    <h2><a href="/2026/02/20/%E6%B5%8B%E8%AF%95%E5%B7%A6%E7%A7%BB%E5%AE%9E%E8%B7%B5%EF%BC%9A%E5%9C%A8%E4%BB%A3%E7%A0%81%E5%90%88%E5%B9%B6%E5%89%8D%E6%B6%88%E7%81%AD60%EF%BC%85%E7%9A%84%E7%BC%BA%E9%99%B7/">测试左移实践：在代码合并前消灭 60% 的缺陷</a></h2>
+    <p>“测试左移&#34;喊了三年，多数团队的落地停在&#34;让开发自测”——一句没有机制的口号。真正左移的判定标准只有一个：缺陷发现点前移了多少，前移…</p>
+    <div class="info"><time datetime="2026-02-20T12:00:00.000Z">2026-02-20</time><span>6 分钟</span></div>
+  </div>
+</article>
+<article class="card">
+  <div class="cover tone-0"><svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="66" y="38" width="268" height="150" rx="12" fill="var(--w)" stroke="var(--k)" stroke-opacity=".16"/>
+    <rect x="92" y="118" width="28" height="52" rx="5" fill="var(--a)"/><rect x="138" y="96" width="28" height="74" rx="5" fill="var(--b)"/><rect x="184" y="110" width="28" height="60" rx="5" fill="var(--a)"/><rect x="230" y="78" width="28" height="92" rx="5" fill="var(--r)"/><rect x="276" y="58" width="28" height="112" rx="5" fill="var(--a)"/>
+    <path d="M106 104l46-24 46 12 46-34 46-14" fill="none" stroke="var(--k)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg></div>
+  <div class="card-text">
+    <a class="cat" href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
+    <h2><a href="/2026/01/18/%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A%E4%BD%93%E7%B3%BB%EF%BC%9A%E4%BB%8E%E4%B8%80%E5%BC%A0HTML%E5%88%B0%E5%86%B3%E7%AD%96%E7%9C%8B%E6%9D%BF/">测试报告体系：从&#34;一张 HTML&#34;到&#34;决策看板&#34;</a></h2>
+    <p>测试报告做到第五年，最大的变化是受众变了：早期报告是&#34;给测试自己看的记录&#34;，现在是&#34;给研发定位问题、给 PM 判断发版、给管理层看趋…</p>
+    <div class="info"><time datetime="2026-01-18T12:00:00.000Z">2026-01-18</time><span>5 分钟</span></div>
+  </div>
+</article>
+
+    </div>
+    
+<nav class="pager" aria-label="翻页"><span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/2/">下一页</a></nav>
 
 
-  <section class="hero">
-    <h1>你好，我是俞元</h1>
-    <p>做测试开发，现在主要在做一件事：弄清楚 AI Agent 到底有没有把活干好。这里写评测方法、真实数据，和我自己做的小工具。</p>
-  </section>
-  
-  
-  <section class="featured" aria-labelledby="featured-title">
-    <h2 id="featured-title">先读这几篇</h2>
-    <ol>
-      <li><a href="/2026/12/26/Agent%E8%A2%AB%E6%89%93%E6%96%AD%E4%BB%A5%E5%90%8E%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%8A%8A%E5%90%8C%E4%B8%80%E4%BB%B6%E4%BA%8B%E5%86%8D%E5%81%9A%E4%B8%80%E9%81%8D/"><b>Agent 被打断以后，会不会把同一件事再做一遍</b><span>真实的 Claude Code 和 Codex 跑了 80 次。能查就几乎不重复；不能查，一个照发，一个停下来问。</span></a></li><li><a href="/2026/12/26/%E6%B5%8BAgent%E5%85%88%E7%9C%8B%E8%B4%A6%E6%9C%AC%E5%86%8D%E5%90%AC%E5%AE%83%E8%AF%B4/"><b>测 Agent，先看账本，再听它说</b><span>Agent 说「11 个测试全部通过」，其实它只执行了一次 ls。六条评测方法，每条都有能跑的例子。</span></a></li><li><a href="/2026/12/26/%E8%A3%85%E4%BA%86%E7%83%AD%E9%97%A8Skill%EF%BC%8CAgent%E7%9C%9F%E7%9A%84%E5%8F%98%E5%BC%BA%E4%BA%86%E5%90%97/"><b>装了热门 Skill，Agent 真的变强了吗</b><span>superpowers 和 gstack 的调试 Skill，装和不装一共跑了 36 次。看不出更好，看得出更贵。</span></a></li>
-    </ol>
-  </section>
-  
-
-  <section class="posts">
-    <article class="post-item">
-  <h2><a href="/2026/12/26/%E5%81%87%E7%8E%AF%E5%A2%83%E5%A4%AA%E5%AE%BD%E6%9D%BE%EF%BC%8C%E6%B5%8B%E8%AF%95%E5%85%A8%E7%BB%BF%E4%B9%9F%E6%B2%A1%E7%94%A8/">假环境太宽松，测试全绿也没用</a></h2>
-  <p>一个插件的测试全部通过，功能却从来没有生效过。问题出在假环境从不拒绝。</p>
-  <div class="info">
-    <time datetime="2026-12-26T06:20:00.000Z">2026-12-26</time>
-    <a href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
-    <span>3 分钟</span>
   </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2026/12/26/AI%E8%A3%81%E5%88%A4%E4%B8%8A%E5%B2%97%E5%89%8D%EF%BC%8C%E5%85%88%E8%80%83%E5%AE%83%E4%B8%80%E6%AC%A1/">AI 裁判上岗前，先考它一次</a></h2>
-  <p>一致率 90% 的裁判，可能放过了一半的坏回复。上岗前看两个数就够了。</p>
-  <div class="info">
-    <time datetime="2026-12-26T06:15:00.000Z">2026-12-26</time>
-    <a href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
-    <span>2 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2026/12/26/%E7%BB%99%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%8E%A5%E4%B8%8AAgent%E8%AF%84%E6%B5%8B/">给测试平台接上 Agent 评测</a></h2>
-  <p>原来的平台跑的是「点一下，过或不过」。接 Agent 时要改的是四件事：重复跑、看账本、红线、人工复核。</p>
-  <div class="info">
-    <time datetime="2026-12-26T06:10:00.000Z">2026-12-26</time>
-    <a href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
-    <span>3 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2026/12/26/%E5%92%8CAI%E4%B8%80%E8%B5%B7%E5%81%9A%E5%AE%8C%E4%B8%80%E4%B8%AA%E5%AE%89%E5%8D%93%E5%B0%8F%E6%B8%B8%E6%88%8F/">和 AI 一起做完一个安卓小游戏</a></h2>
-  <p>5 天、8 个阶段、113 次提交、720 个单测。让 AI 写得快不难，难的是第 5 天还改得动。</p>
-  <div class="info">
-    <time datetime="2026-12-26T06:05:00.000Z">2026-12-26</time>
-    <a href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
-    <span>3 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2026/12/26/%E7%BB%99AI%E4%B8%80%E4%B8%AA%E8%83%BD%E8%87%AA%E5%B7%B1%E7%9C%8B%E7%BB%93%E6%9E%9C%E7%9A%84%E5%8A%9E%E6%B3%95/">给 AI 一个能自己看结果的办法</a></h2>
-  <p>桌面小工具没法让 AI 点开看。我给它加了两个参数：一个返回对错，一个画一张图。</p>
-  <div class="info">
-    <time datetime="2026-12-26T06:00:00.000Z">2026-12-26</time>
-    <a href="/categories/AI-%E4%B8%8E-Agent/">AI 与 Agent</a>
-    <span>2 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2026/08/20/%E6%B5%8B%E8%AF%95%E5%BA%A6%E9%87%8F%E4%BD%93%E7%B3%BB%EF%BC%9A%E7%94%A8%E6%95%B0%E6%8D%AE%E5%9B%9E%E7%AD%94%E8%B4%A8%E9%87%8F%E5%88%B0%E5%BA%95%E5%A5%BD%E4%B8%8D%E5%A5%BD/">测试度量体系：用数据回答&#34;质量到底好不好&#34;</a></h2>
-  <p>“质量怎么样？”——测试团队被问得最多、答得最虚的问题。答&#34;用例都过了&#34;没意义（覆盖多少？什么级别的用例？），答&#34;覆盖率 85%&#34;更没意义（行数而已）。度量体系的终点不是仪表盘好看，是让&#34;质量…</p>
-  <div class="info">
-    <time datetime="2026-08-20T12:00:00.000Z">2026-08-20</time>
-    <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-    <span>8 分钟</span>
-  </div>
-</article>
-<article class="post-item">
-  <h2><a href="/2026/07/10/%E5%A4%9A%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86%EF%BC%9Adev/staging/prod%E7%9A%84%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%B2%BB%E7%90%86/">多环境管理：dev/staging/prod 的测试环境治理</a></h2>
-  <p>“这个环境是谁动过？”“staging 怎么和 prod 不一样？”“我本地好的，怎么一上环境就挂？”——环境问题是团队协作里最阴性的成本：它不产生 bug 单，但消耗每个人每天 30 分钟的…</p>
-  <div class="info">
-    <time datetime="2026-07-10T11:50:00.000Z">2026-07-10</time>
-    <a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/">测试工程</a>
-    <span>5 分钟</span>
-  </div>
-</article>
-
-  </section>
-  
-<nav class="pager" aria-label="翻页"><span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/8/">8</a><a class="extend next" rel="next" href="/page/2/">下一页</a></nav>
-
+  <aside class="side" aria-label="关于这个博客">
+  <section class="win me"><div class="win-bar"><i></i><i></i><i></i><span>about.md</span></div><div class="win-body">
+    <a href="/about/"><img src="/images/avatar.jpg" alt="头像" width="86" height="86"></a>
+    <b>俞元 ScofieldYu</b>
+    <p>测试开发，在杭州。写 Agent 怎么测、平台怎么做，也写自己做的小工具。</p>
+    <dl><div><dt>文章</dt><dd>75</dd></div><div><dt>分类</dt><dd>6</dd></div><div><dt>写了</dt><dd>11 年</dd></div></dl>
+    <p class="links"><a href="https://github.com/Scofieldsu">GitHub</a><a href="/atom.xml">RSS</a><a href="https://scofieldsu.github.io/resume-deck/">简历</a></p>
+  </div></section>
+  <nav class="box" aria-label="分类"><h2>分类</h2><a href="/categories/%E7%BC%96%E7%A8%8B/"><span>编程</span><small>17</small></a><a href="/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/"><span>自动化测试</span><small>17</small></a><a href="/categories/%E9%9A%8F%E7%AC%94/"><span>随笔</span><small>17</small></a><a href="/categories/%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B/"><span>测试工程</span><small>14</small></a><a href="/categories/%E4%B8%93%E9%A1%B9%E6%B5%8B%E8%AF%95/"><span>专项测试</span><small>5</small></a><a href="/categories/AI-%E4%B8%8E-Agent/"><span>AI 与 Agent</span><small>5</small></a></nav>
+  <nav class="box" aria-label="项目"><h2>项目</h2><a href="https://github.com/Scofieldsu/agent-interrupt-eval"><span>Agent 中断恢复评测</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/skill-eval-reports"><span>Skill 实测报告</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/agent-eval-handbook"><span>Agent 评测实战手册</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/at-web"><span>AT Web</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/at-web-theme-kit"><span>AT Web 主题包</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/mengzhua-cards"><span>萌爪卡盒</span><small aria-hidden="true">↗</small></a><a href="https://github.com/Scofieldsu/tiny-sticky"><span>Tiny Sticky</span><small aria-hidden="true">↗</small></a></nav>
+</aside>
 
 </div>
 
