@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 
 <meta charset="utf-8">
@@ -22,11 +22,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="测试平台的实时性需求很朴素：任务在跑，浏览器要现在看到日志和进度。技术选型时 WebSocket 是惯性答案，但我们的场景（单向推送 + HTTP 基建 + 内网环境）用 SSE 更简单更稳。这篇是 Flask + SSE 的完整实践：从事…">
-<meta name="theme-color" content="#f1eadc">
+<meta name="theme-color" content="#0c0e15">
 <link rel="canonical" href="https://scofieldsu.github.io/2025/11/06/SSE%E5%AE%9E%E6%97%B6%E6%8E%A8%E6%B5%81%EF%BC%9A%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%97%A5%E5%BF%97%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8E%A8%E9%80%81%E7%9A%84%E5%AE%8C%E6%95%B4%E5%AE%9E%E8%B7%B5/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
+<script>(function(d){try{if(localStorage.getItem('theme')==='light'){d.documentElement.dataset.theme='light';d.querySelector('meta[name=theme-color]').content='#fcfcfc'}}catch(e){}})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 
 <meta charset="utf-8">
@@ -22,11 +22,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="2023 年把 Web 端自动化从 Selenium 整体迁到 Playwright，迁移本身 2 周，但迁移带来的稳定性提升才是真正目的：等待问题消失、选择器更聪明、并发免费。这篇记录迁移的完整思路和踩过的坑。 一、为什么迁：Seleni…">
-<meta name="theme-color" content="#f1eadc">
+<meta name="theme-color" content="#0c0e15">
 <link rel="canonical" href="https://scofieldsu.github.io/2023/03/15/Playwright%E5%89%8D%E7%AB%AF%E8%87%AA%E5%8A%A8%E5%8C%96%E5%AE%9E%E6%88%98%EF%BC%9A%E4%BB%8ESelenium%E8%BF%81%E7%A7%BB%E7%9A%84%E5%AE%8C%E6%95%B4%E6%80%9D%E8%B7%AF/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
+<script>(function(d){try{if(localStorage.getItem('theme')==='light'){d.documentElement.dataset.theme='light';d.querySelector('meta[name=theme-color]').content='#fcfcfc'}}catch(e){}})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>

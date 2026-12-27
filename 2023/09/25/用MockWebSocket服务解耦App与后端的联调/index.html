@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 
 <meta charset="utf-8">
@@ -22,11 +22,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://scofieldsu.github.io/images/avatar.jpg">
 <meta name="description" content="App 端测试最大的依赖不是后端接口，而是长连接——客服会话、消息推送、状态同步全走 WebSocket。后端一挂或环境一脏，App 用例全陪葬。解法是做一个 Mock WebSocket 服务：协议兼容、消息可编程、客户端可批量制造。 一…">
-<meta name="theme-color" content="#f1eadc">
+<meta name="theme-color" content="#0c0e15">
 <link rel="canonical" href="https://scofieldsu.github.io/2023/09/25/%E7%94%A8MockWebSocket%E6%9C%8D%E5%8A%A1%E8%A7%A3%E8%80%A6App%E4%B8%8E%E5%90%8E%E7%AB%AF%E7%9A%84%E8%81%94%E8%B0%83/">
 <link rel="alternate" href="/atom.xml" title="ScofieldYu" type="application/atom+xml">
 <link rel="icon" href="/favicon.png">
-<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}t=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.documentElement.dataset.theme=t;if(t==='dark')d.querySelector('meta[name=theme-color]').content='#0c0e15'})(document)</script>
+<script>(function(d){try{if(localStorage.getItem('theme')==='light'){d.documentElement.dataset.theme='light';d.querySelector('meta[name=theme-color]').content='#fcfcfc'}}catch(e){}})(document)</script>
 <link rel="stylesheet" href="/css/main.css">
 
 <meta name="generator" content="Hexo 6.0.0"></head>
