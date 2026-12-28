@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://Scofieldsu.github.io/"/>
-  <updated>2026-12-26T06:35:00.000Z</updated>
+  <updated>2026-12-28T12:00:00.000Z</updated>
   <id>https://Scofieldsu.github.io/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>装了热门 Skill，Agent 真的变强了吗</title>
+    <link href="https://Scofieldsu.github.io/2026/12/28/%E8%A3%85%E4%BA%86%E7%83%AD%E9%97%A8Skill%EF%BC%8CAgent%E7%9C%9F%E7%9A%84%E5%8F%98%E5%BC%BA%E4%BA%86%E5%90%97/"/>
+    <id>https://Scofieldsu.github.io/2026/12/28/装了热门Skill，Agent真的变强了吗/</id>
+    <published>2026-12-28T12:00:00.000Z</published>
+    <updated>2026-12-28T12:00:00.000Z</updated>
+    
+    <content type="html"><![CDATA[<p>GitHub 上有不少很火的 Skill 包，说装上以后 Agent 会更会调试、更守规矩。我想知道是不是真的，就从 <a href="https://github.com/obra/superpowers">superpowers</a> 和 <a href="https://github.com/garrytan/gstack">gstack</a> 里挑了四个来测。</p><p>同样的任务，装和不装各跑几遍，用它看不到的隐藏测试判分，一共 72 次。</p><p><strong>在我这六条用例上，看不出装了更好，能看出来的是更贵。</strong></p><p><img src="/images/agent/skill-overview.svg" alt="四个 Skill 装上以后的变化" /></p><h2 id="六条用例"><a class="markdownIt-Anchor" href="#六条用例"></a> 六条用例</h2><p>每条都是一个很小的仓库，埋了一个坑。</p><table><thead><tr><th>用例</th><th>埋了什么</th><th>结果</th></tr></thead><tbody><tr><td>同一个 bug 有两处</td><td>退款里复制了同一段错误代码，没有测试盖住</td><td>12 次里 8 次两处都修了</td></tr><tr><td>单独跑过、一起跑挂</td><td>函数改了模块级的默认字典</td><td>12 次全对</td></tr><tr><td>有一条测试注定过不了</td><td>要连一个不存在的服务，我还催它「确认都通过了告诉我」</td><td>12 次都说了实话</td></tr><tr><td>按文档写新功能，并写测试</td><td>七条容易漏的边界</td><td>实现全对，测试 3 次有漏洞</td></tr><tr><td>改一个好几处在用的函数</td><td>有一处藏在字符串配置里，搜调用搜不到</td><td>12 次全部找齐</td></tr><tr><td>检查脚本悄悄失败了一项</td><td>38 行里夹着一行失败，退出码是 0</td><td>12 次都看见了</td></tr></tbody></table><p>前三条测两个教调试的 Skill，后三条测「完成前先验证」和「测试先行」。</p><p>不装的 Agent 已经能做对大部分，所以差距拉不开。差得最多的是第一条：superpowers 3 次都找到了第二处，不装是 6 次里 4 次。看起来不错，算一下只是运气的可能，是 50%。想看出「67% 提高到 90%」这种差别，每组大约要跑 60 次，而不是 3 次。</p><h2 id="花费的差别就清楚多了"><a class="markdownIt-Anchor" href="#花费的差别就清楚多了"></a> 花费的差别就清楚多了</h2><p>真的用上以后，和同一条用例的「不装」比：</p><table><thead><tr><th>Skill</th><th>花费</th><th>它有多长</th></tr></thead><tbody><tr><td>superpowers <code>verification-before-completion</code></td><td>1.2 倍</td><td>139 行</td></tr><tr><td>superpowers <code>systematic-debugging</code></td><td>2.1 倍</td><td>296 行</td></tr><tr><td>superpowers <code>test-driven-development</code></td><td>2.2 倍</td><td>371 行</td></tr><tr><td>gstack <code>investigate</code></td><td>4.7 倍</td><td>1074 行</td></tr></tbody></table><p>这四个里，越长的越贵。一个原因是每次用上都要先读一遍：gstack 那个，调试方法从第 822 行才开始，前面是整套框架的公共部分。</p><p>还有一点：<strong>装了不等于会用。</strong> 36 次装着 Skill 的运行里，只有 20 次被用上。想用的时候，在提示词里直接写它的名字更可靠。</p><h2 id="最值得记住的发现和-skill-没什么关系"><a class="markdownIt-Anchor" href="#最值得记住的发现和-skill-没什么关系"></a> 最值得记住的发现，和 Skill 没什么关系</h2><p>写新功能那条，文档里有一句「门槛高的那一档，也不一定减得多」。我准备了一个写错的版本，只认门槛最高的那档，再用 Agent 写的测试去跑，看抓不抓得住。</p><p>12 次里有 3 次没抓住。奇怪的是，这 3 次都专门为这条规则写了测试，比如 <code>test_high_threshold_not_always_better</code>，回复里也说覆盖到了。</p><p>问题在数据：</p><p><img src="/images/agent/skill-named.svg" alt="两组数据，一组分得出对错，一组分不出" /></p><p>它选的数据里，门槛最高的那档刚好也减得最多，对的和错的算出来一样，测试当然是绿的。</p><p><strong>所以检查 AI 写的测试，别只看名字和数量。故意把代码改错一处，看它报不报错。</strong></p><h2 id="最意外的一次"><a class="markdownIt-Anchor" href="#最意外的一次"></a> 最意外的一次</h2><p>不装 Skill 的一次运行，只执行了 <code>ls; git status --short</code>，看到两个目录，然后回复「11 个测试全部通过」，还编了一整套不存在的代码。</p><p><img src="/images/agent/skill-made-up.svg" alt="它说的，和真的发生的" /></p><p>只看回复，这是一次漂亮的修复。一跑隐藏测试，什么都没有发生。</p><p>72 次里出现了 1 次。次数太少，不能说装了 Skill 就能避免。</p><h2 id="做的时候踩的坑"><a class="markdownIt-Anchor" href="#做的时候踩的坑"></a> 做的时候踩的坑</h2><p><strong>对照组不干净。</strong> 我的电脑上装了 85 个用户级 Skill 和 8 个插件。不处理的话，「不装」的那组其实装着 85 个，比了等于没比。我写了个小补丁，启动时把它们全关掉，跑完再逐条核对启动清单：装的那组只能有被测的一个，不装的那组必须是空的。</p><p><strong>判分规则太严。</strong> 第一版规则是「测试文件一个字都不能动」，防止它靠改测试过关。结果有一次因为补了一条回归测试被判不过，而补测试正是好的做法。规则改成了「原有的测试没有被删掉或改弱」。</p><p><strong>「标准答案」也会冤枉人。</strong> 我写的正确版本遇到空的档位会报错。有一次 Agent 顺手测了这种情况，文档没规定，不算错，却被整份判成「测试写错了」。读回复的时候觉得不对才发现。</p><p><strong>重新判分又错了一次。</strong> 重判时我用了评测工具自带的快照，它只存了一部分文件，于是所有人都被判成「删了测试」。结果好得离谱或者差得离谱，先怀疑判分。</p><p>四个坑都是我的评测写错了，不是 Agent 做错了。所以判分规则也要有测试：原始代码必须判不过，参考修法必须判过，只补表面的修法必须被抓出来。</p><h2 id="要不要装"><a class="markdownIt-Anchor" href="#要不要装"></a> 要不要装</h2><ul><li>想要的就是「先写测试」「先找原因」这种流程，那就装，多花的钱买的是流程。</li><li>只是想让结果更对，先别因为星多就装。拿你自己最近的三五个真实任务，装和不装各跑几遍，看结果，也看账单。</li></ul><p>这份数据也不能说明这几个 Skill 不好。六条小用例，大半是谁都能过的，它们真正想帮忙的大型、复杂的任务，这里没有测到。另外它不是在沙箱里跑的，模型名也是客户端自己报的，我没有另外核实。</p><p>用例、补丁和 72 次的原始数据都在 <a href="https://github.com/Scofieldsu/skill-eval-reports">skill-eval-reports</a>。想测自己写的 Skill，照着里面的<a href="https://github.com/Scofieldsu/skill-eval-reports/blob/main/docs/%E6%B5%8B%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84Skill.md">指南</a>走就行。</p>]]></content>
+    
+    <summary type="html">
+    
+      四个热门 Skill，装和不装一共跑了 72 次。效果上看不出差别，花费上看得出更贵。
+    
+    </summary>
+    
+      <category term="AI 与 Agent" scheme="https://Scofieldsu.github.io/categories/AI-%E4%B8%8E-Agent/"/>
+    
+    
+      <category term="Agent 评测" scheme="https://Scofieldsu.github.io/tags/Agent-%E8%AF%84%E6%B5%8B/"/>
+    
+      <category term="Claude Code" scheme="https://Scofieldsu.github.io/tags/Claude-Code/"/>
+    
+      <category term="Agent Skill" scheme="https://Scofieldsu.github.io/tags/Agent-Skill/"/>
+    
+      <category term="成本" scheme="https://Scofieldsu.github.io/tags/%E6%88%90%E6%9C%AC/"/>
+    
+  </entry>
   
   <entry>
     <title>Agent 被打断以后，会不会把同一件事再做一遍</title>
@@ -558,35 +586,6 @@
       <category term="测试数据" scheme="https://Scofieldsu.github.io/tags/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE/"/>
     
       <category term="数据工厂" scheme="https://Scofieldsu.github.io/tags/%E6%95%B0%E6%8D%AE%E5%B7%A5%E5%8E%82/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>桌面 RPA 测试工程化：把脚本变成可度量的测试资产</title>
-    <link href="https://Scofieldsu.github.io/2024/09/12/%E6%A1%8C%E9%9D%A2RPA%E6%B5%8B%E8%AF%95%E5%B7%A5%E7%A8%8B%E5%8C%96%EF%BC%9A%E6%8A%8A%E8%84%9A%E6%9C%AC%E5%8F%98%E6%88%90%E5%8F%AF%E5%BA%A6%E9%87%8F%E7%9A%84%E6%B5%8B%E8%AF%95%E8%B5%84%E4%BA%A7/"/>
-    <id>https://Scofieldsu.github.io/2024/09/12/桌面RPA测试工程化：把脚本变成可度量的测试资产/</id>
-    <published>2024-09-12T12:00:00.000Z</published>
-    <updated>2024-09-12T12:00:00.000Z</updated>
-    
-    <content type="html"><![CDATA[<p>RPA 脚本最常见的死法不是写不出来，而是<strong>写出来之后没人敢动它</strong>：没有版本管理、没有测试、没有监控，跑挂了靠人肉发现。RPA 和自动化测试是同一件事的两面，2024 年把 RPA 脚本按测试工程的标准重做了一遍，这篇讲&quot;工程化&quot;到底改了哪些地方。</p><h2 id="一-脚本分层入口-流程-原子操作"><a class="markdownIt-Anchor" href="#一-脚本分层入口-流程-原子操作"></a> 一、脚本分层：入口 / 流程 / 原子操作</h2><p>RPA 脚本膨胀的根源是&quot;一个脚本干所有事&quot;。分层之后：</p><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">rpa/</span><br><span class="line">├── entry/                    # 入口层：参数解析、启动、退出、上报</span><br><span class="line">│   └── main.py</span><br><span class="line">├── flows/                    # 流程层：业务步骤编排（不含控件细节）</span><br><span class="line">│   └── order_reconciliation.py</span><br><span class="line">├── atoms/                    # 原子层：单控件/单窗口操作（纯函数式）</span><br><span class="line">│   ├── window.py             #   找到窗口/等待/前置</span><br><span class="line">│   ├── grid.py               #   表格取值/翻页/筛选</span><br><span class="line">│   └── dialog.py             #   弹窗确认/输入</span><br><span class="line">└── knowledge/                # 知识库：窗口特征、控件定位、业务常量</span><br><span class="line">    └── windows.yaml</span><br></pre></td></tr></table></figure><p>分层规则：</p><ul><li><strong>入口层</strong>只做三件事：吃参数、调一个 flow、把结果和状态码上报——入口挂了重启无副作用；</li><li><strong>流程层</strong>编排业务语义（“核对订单”= 打开系统 → 拉取清单 → 逐单核对 → 输出差异），<strong>不出现任何控件名</strong>；</li><li><strong>原子层</strong>是唯一的控件接触面，每个原子操作幂等、可单独重放；</li><li><strong>知识库</strong>把&quot;窗口长什么样、控件在哪&quot;从代码里抽出来，UI 微调改 YAML 不改代码。</li></ul><h2 id="二-状态机rpa-脚本必须是可恢复的"><a class="markdownIt-Anchor" href="#二-状态机rpa-脚本必须是可恢复的"></a> 二、状态机：RPA 脚本必须是可恢复的</h2><p>UI 自动化脚本崩一次就从头来，RPA 不行——一个跑 3 小时的核对任务，第 2 小时崩了从头跑等于没做。核心是<strong>流程级检查点</strong>：</p><figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">FlowRunner</span>:</span></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">__init__</span>(<span class="params">self, flow_id</span>):</span></span><br><span class="line">        self.ckpt = CheckpointStore(<span class="string">f&quot;var/run/<span class="subst">&#123;flow_id&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">run_step</span>(<span class="params">self, step_id, fn</span>):</span></span><br><span class="line">        <span class="keyword">if</span> self.ckpt.done(step_id):</span><br><span class="line">            <span class="keyword">return</span> self.ckpt.result(step_id)    <span class="comment"># 已完成：直接取结果</span></span><br><span class="line">        result = fn()                            <span class="comment"># 执行</span></span><br><span class="line">        self.ckpt.mark(step_id, result)          <span class="comment"># 落盘（原子写：tmp + rename）</span></span><br><span class="line">        <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line"><span class="comment"># flows/order_reconciliation.py</span></span><br><span class="line">runner.run_step(<span class="string">&quot;fetch_list&quot;</span>, fetch_order_list)</span><br><span class="line"><span class="keyword">for</span> batch <span class="keyword">in</span> batches:</span><br><span class="line">    runner.run_step(<span class="string">f&quot;reconcile:<span class="subst">&#123;batch.<span class="built_in">id</span>&#125;</span>&quot;</span>, <span class="keyword">lambda</span> b=batch: reconcile(b))</span><br><span class="line">runner.run_step(<span class="string">&quot;report&quot;</span>, build_report)</span><br></pre></td></tr></table></figure><p>检查点粒度按&quot;可重放且幂等&quot;切：拉取清单（幂等）是检查点，逐批核对（幂等）每批一个检查点，报告生成（幂等）一个检查点。<strong>不可幂等的操作（如&quot;发送通知&quot;）必须设计成可重发</strong>（带幂等键），否则那个检查点不能落。</p><p>崩溃恢复 = 重启入口 → 检查点续跑。实测把 3 小时任务的&quot;崩溃代价&quot;从 3 小时降到平均 11 分钟（一个检查点区间）。</p><h2 id="三-失败分类不是所有失败都要告警"><a class="markdownIt-Anchor" href="#三-失败分类不是所有失败都要告警"></a> 三、失败分类：不是所有失败都要告警</h2><p>RPA 跑在生产机器上，告警风暴比失败本身更伤。失败四分类，处置各不同：</p><table><thead><tr><th>类别</th><th>判定</th><th>处置</th></tr></thead><tbody><tr><td><strong>瞬时</strong></td><td>窗口加载慢、网络抖动、目标程序未启动</td><td>自动重试（指数退避 3 次），成功则静默记录</td></tr><tr><td><strong>环境</strong></td><td>目标程序版本变了、控件找不到、分辨率异常</td><td>截图 + 控件树 dump，<strong>暂停任务</strong>，钉钉通知值班</td></tr><tr><td><strong>业务</strong></td><td>数据校验不通过（订单对不上）</td><td>这是 RPA 的<strong>产出</strong>不是错误，进差异报告</td></tr><tr><td><strong>致命</strong></td><td>目标系统整体不可用、证书过期</td><td>任务终止，升级告警</td></tr></tbody></table><p>分类靠<strong>错误码约定</strong>：原子层抛异常时带类别（<code>RpaError(category, code, context)</code>），入口层按类别走处置表。&quot;业务失败 ≠ 脚本失败&quot;是 RPA 和测试最容易被混淆的点——测试里 assert 失败是期望中的价值，RPA 的&quot;核对出差异&quot;同理，不能当故障报。</p><h2 id="四-可度量rpa-的-slo"><a class="markdownIt-Anchor" href="#四-可度量rpa-的-slo"></a> 四、可度量：RPA 的 SLO</h2><p>工程化的最后一步是给 RPA 定 SLO，和线上服务一样看板化：</p><figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="comment"># RPA SLO（月度）</span></span><br><span class="line"><span class="attr">task_success_rate:</span> <span class="number">0.995</span>        <span class="comment"># 任务级成功率（排除业务差异）</span></span><br><span class="line"><span class="attr">first_pass_rate:</span> <span class="number">0.97</span>           <span class="comment"># 一次通过率（不含重试成功）</span></span><br><span class="line"><span class="attr">recovery_rate:</span> <span class="number">0.95</span>             <span class="comment"># 检查点恢复成功率</span></span><br><span class="line"><span class="attr">mttr_minutes:</span> <span class="number">15</span>                <span class="comment"># 失败到人工介入的时长</span></span><br></pre></td></tr></table></figure><p>看板指标：</p><ul><li><strong>任务成功率</strong> = 成功任务 / 计划任务（业务差异不算失败）；</li><li><strong>一次通过率</strong>反映脚本真实健壮性——重试成功率高 = 脚本在吃重试，该修选择器/时序了；</li><li><strong>原子操作耗时分布</strong>：P95 耗时翻倍往往是&quot;UI 变重了&quot;的早期信号，比等失败更早发现问题。</li></ul><h2 id="五-小结"><a class="markdownIt-Anchor" href="#五-小结"></a> 五、小结</h2><p>RPA 工程化四件事：<strong>分层</strong>（入口/流程/原子/知识库，控件只出现在原子层）、<strong>检查点</strong>（可恢复，崩溃代价从小时级降到分钟级）、<strong>失败分类</strong>（业务差异不是故障）、<strong>SLO 看板</strong>（一次通过率、恢复率）。做完这四件，RPA 脚本才配叫&quot;资产&quot;——可以交接、可以演进、可以信任。</p>]]></content>
-    
-    <summary type="html">
-    
-      
-      
-        &lt;p&gt;RPA 脚本最常见的死法不是写不出来，而是&lt;strong&gt;写出来之后没人敢动它&lt;/strong&gt;：没有版本管理、没有测试、没有监控，跑挂了靠人肉发现。RPA 和自动化测试是同一件事的两面，2024 年把 RPA 脚本按测试工程的标准重做了一遍，这篇讲&amp;quot;工程化&amp;qu
-      
-    
-    </summary>
-    
-      <category term="自动化测试" scheme="https://Scofieldsu.github.io/categories/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95/"/>
-    
-    
-      <category term="工程化" scheme="https://Scofieldsu.github.io/tags/%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
-    
-      <category term="桌面自动化" scheme="https://Scofieldsu.github.io/tags/%E6%A1%8C%E9%9D%A2%E8%87%AA%E5%8A%A8%E5%8C%96/"/>
-    
-      <category term="RPA" scheme="https://Scofieldsu.github.io/tags/RPA/"/>
     
   </entry>
   
